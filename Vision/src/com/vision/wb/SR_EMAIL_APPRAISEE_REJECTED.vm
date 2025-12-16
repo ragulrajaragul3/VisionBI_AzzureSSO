@@ -1,0 +1,18 @@
+Dear ${emailScheduler.staffName},
+<br/>
+<br/>
+<br/>
+This is to intimate you that the appraisee ${emailScheduler.appraiserStaffName} rejected your appraisal Process. 
+<br/>
+<br/>
+<br/>
+Kindly Take appropriate follow up action. 
+<br/>
+<br/>
+<br/>
+Go to <a href="http://mblvisionsvr01:6600/Vision">http://mblvisionsvr01:6600/Vision</a>, Performance Menu -> PM Task List
+<br/>
+<br/>
+-----------------------------------------------------------<br/> 
+This is a system generated mail, Please do not reply.<br/>
+-----------------------------------------------------------

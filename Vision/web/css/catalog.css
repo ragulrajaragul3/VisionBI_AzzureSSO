@@ -1,0 +1,358 @@
+ul.fancytree-container{
+    position:inherit !important;
+	overflow:auto !important;    
+}
+.display1 td#tcatalog{
+    font-weight: normal;
+    overflow: hidden;
+    padding-left: 5px;
+    white-space: nowrap;
+    width: 18%;
+    word-wrap: break-word;
+ }
+#column1-wrap {
+    width: 100%;
+    display:inline;
+}
+#column1 {
+    border: 1px solid #005a89;
+    float: right;
+    margin: 5px 1% 5px 5px;
+    position: absolute;
+    width: 20%;
+    background: repeating-linear-gradient(#EEEEEE,#EEEEEE 20px,#FFFFFF 20px,#FFFFFF 40px);
+}
+#column2 {
+    float: right;
+   	margin:5px;
+    width: 78%;
+    height: auto;
+    position: relative;
+    border:1px solid #005a89;
+}
+#column2:after {
+    content: ".";
+    display: block;
+    height: 0;
+    clear: both;
+    visibility: hidden;
+}
+#clear {
+    clear: both;
+}
+.aligncatalogtoolleft {
+    float: left;
+    margin-top:5px;
+    margin-left: 10px;
+    width:42%;
+}
+.aligncatalogtoolright {
+	float: right;
+    margin-top:4px;
+	margin-right:13px;
+    width: 56%;
+}
+#dialogContenttextbox{
+    width: 100%;
+}
+.dialogContentaligncatalogright {
+	float: right;
+	border:1px solid #072E83;
+	margin-right:10px;
+	width: 20%;
+    margin-top:10px;
+    overflow:auto;
+}
+.dialogContentaligncatalogleft {
+	float: right;
+	border:1px solid #005a89;
+	margin-right:10px;
+	width:76%;
+    margin-top:10px;
+}
+#aligncataloglefttab {
+	background: repeating-linear-gradient(#EEEEEE,#EEEEEE 22px,white 22px,white 44px);
+	height: 94%;
+    overflow: auto;
+    position: inherit;
+    top: 30px;
+    width: 100%;
+}
+#aligncatalogrighttab {
+	background: repeating-linear-gradient(#EEEEEE,#EEEEEE 22px,white 22px,white 44px);
+	height: 94%;
+    overflow: auto;
+    position: inherit;
+    top: 30px;
+    width: 100%;
+}
+.aligncatalogleft {
+	background: repeating-linear-gradient(#EEEEEE,#EEEEEE 22px,white 22px,white 44px);
+    border: 1px solid #005a89;
+    float: left;
+  	width: 41.5%;
+    position: absolute;
+    top: 55px;
+    left:10px;
+    bottom:10px;
+}
+.aligncatalogright {
+	background: repeating-linear-gradient(#EEEEEE,#EEEEEE 22px,white 22px,white 44px);
+    border: 1px solid #005a89;
+    bottom: 10px;
+    float: right;
+    position: absolute;
+    right: 10px;
+    top: 55px;
+    width:56%;
+}
+.catalog-head h3{
+ 	background-color: #FFFFFF;
+ 	background: linear-gradient(rgba(99, 158, 189, 1), #004E78) repeat scroll 0% 0% transparent;
+	filter: progid:DXImageTransform.Microsoft.Gradient(startColorstr='rgba(99, 158, 189, 1)', endColorstr='#004e78')  repeat scroll 0% 0% transparent;
+ 	border: 1px solid #CCC;
+    color: #FFFFFF;
+    display: block;
+    font-family: Arial;
+    font-size: 12px;
+    padding: 5px 0 5px 10px;
+    text-align: left;
+    text-decoration: none;
+}
+#textbox{
+    width: 100%;
+}
+.catalog-head{
+    height: 30px;
+    position:relative;
+    width: 100%;
+    color: #000;
+    font-family: arial;
+    font-size: 12px;
+    text-transform: none;
+}
+#dialog{
+    left: 43%;
+    top: 42%;
+    position:absolute;
+	height:94%;
+	z-index: 25;
+	display:none;
+}
+#dialog1{
+    background-color: #FFFFFF;
+    display: none;
+    position: absolute;
+    top: -13%;
+    width: 99%;
+    z-index: 25;
+    border-right:6px solid #005a89;
+    border-left:6px solid #005a89;
+    border-bottom:6px solid #005a89;
+	border-top:none;    
+}
+#dialogContent {
+    border: 6px solid #34549A;
+    height: 100%;
+    margin-left: -5px;
+    position: absolute;
+    width: 98.9%;
+    border-top:none;
+ }
+.wowwindow-title{
+	text-shadow:0px !important;
+}
+#partfooter > .x-panel-bwrap > .x-panel-body{
+	background-color:#d4eef9 !important;
+}
+ul.fancytree-container{
+	font-size:12px !important;
+	white-space: nowrap;
+}
+.resize{
+    position: absolute;
+    width: 100%;
+    height: auto;
+    max-height: 91%;
+    min-height: 91%;
+    border-bottom:1px solid #CCC;
+	background: repeating-linear-gradient(#FFFFFF,#FFFFFF 25px,#EEEEEE 25px,#EEEEEE 50px); 
+}
+.ui-sortable > tr > td{
+	line-height:30px !important;
+}
+.noneresize{
+	overflow:auto;
+	border:1px solid #CCC;
+	height:50%;
+	position: absolute;
+    width: 77%;
+}
+#dragText{
+	bottom: 5px;
+    position: absolute;
+    width: 100%;
+    color:#005a89;
+    font-weight:bold;
+}
+#dialogPop{
+    border: 2px solid #072E83;
+    width: 90%;
+    border-radius :7px;
+    margin-top:2%;
+    margin-right: 5%;
+    margin-left: 5%;
+    position:absolute;
+	height:94%;
+	z-index: 25;
+	display:none;
+	background:#FFF;
+}
+#dialog1Pop{
+    background-color: #FFFFFF;
+    display: none;
+    height: 70%;
+    position: absolute;
+    top: 15%;
+    width: 90%;
+    z-index: 25;
+    left:5%;
+    border-right:6px solid #005a89;
+    border-left:6px solid #005a89;
+    border-bottom:6px solid #005a89;
+	border-top:none;    
+}
+#dialog1Pop1{
+    background-color: #FFFFFF;
+    display: none;
+    height: auto;
+    position: absolute;
+    top: 15%;
+    width: 40%;
+    z-index: 25;
+    left:30%;
+    border-right:6px solid #005a89;
+    border-left:6px solid #005a89;
+    border-bottom:6px solid #005a89;
+	border-top:none;    
+}
+#context{
+	color: #005a89;
+    font-weight: bold;
+    margin-right: 10px;
+    margin-top: 5px;
+    text-align: right;
+}
+#adminheader {
+    height: 105px !important;
+}
+.ui-helper-hidden-accessible{
+	display:none;
+}
+input[type="search"] {
+    border: 1px solid #29abe1;
+    font-family: Arial;
+    font-size: 12px;
+}
+#dialog1Pop,#dialog1,#dialog1Pop1{
+	border:3px solid #005a89 !important;
+}
+#lightcontent{
+    z-index: 27 !important;
+}
+.display th{
+	padding-top:0px !important;
+	padding-bottom:0px !important;
+}
+#gridtableID1{
+	width: 100% !important;
+}
+.gridView{
+    border-collapse: collapse !important;
+}
+.gridView th {
+    border-left: 1px solid #dfe8f6 !important;
+    border-right: 1px solid #dfe8f6 !important;
+}
+.gridView tbody tr td {
+    border-left: 1px solid #dfe8f6 !important;
+    border-right: 1px solid #dfe8f6 !important;
+    line-height:20px;
+}
+.gridView > tbody > tr > td > .chosen-container-single .chosen-single{
+  		border:none !important;
+}
+.gridView > tbody > tr.row2,.gridView > tbody > tr#row2 {
+    background-color: #EEEEEE !important;
+}
+.dataTables_scrollHeadInner table thead tr:nth-child(2) th.ui-state-default {
+    background-image: none !important;
+    border: medium none !important;
+    padding: 0px !important;
+}
+.dataTables_scrollHeadInner table thead tr:nth-child(1) th.ui-state-default {
+    padding: 0px !important;
+}
+.ui-state-default, .ui-widget-content .ui-state-default, .ui-widget-header .ui-state-default{
+    padding: 0px !important;
+}
+div.msgBox{
+  z-index: 9996;
+}
+textarea:focus{
+    box-shadow:none !important;
+}
+.display > tbody > tr > td > select,.display > tbody > tr > td > input{
+    border: 1px solid #29abe1 !important;
+    padding-bottom: 0px !important;
+    padding-left: 2px !important;
+    padding-right: 3px !important;
+    padding-top: 0px !important;
+}
+.close{
+	margin-bottom:4px;
+}
+.dataTables_scrollBody > table > tbody > tr{
+	padding-top: 0px !important;
+	padding-bottom: 0px !important;
+	margin-top: 0px !important;
+	margin-bottom: 0px !important;
+}
+ul.fancytree-container li{
+	width:auto !important;
+	overflow-x:hidden !important;
+}
+.row2, #row2{
+	background-color:#EEEEEE;
+}
+#dialog1{
+	height:100%;
+}
+#column1{
+	height:91%;
+}
+#column2{
+	height:91%;
+}
+.resize > #gridtableID1_wrapper > .dataTables_scroll > .dataTables_scrollBody > table > tbody > tr.row1, #row1{
+	background-color:#ffffff !important;
+}
+.resize > #gridtableID1_wrapper > .dataTables_scroll > .dataTables_scrollBody > table > tbody > tr#row1{
+	height:30px !important;
+	line-height:30px !important;
+}
+.resize > #gridtableID1_wrapper > .dataTables_scroll > .dataTables_scrollBody > table > tbody > tr#row2{
+	height:30px !important;
+	line-height:30px !important;
+}
+.dataTables_scroll .dataTables_scrollBody{
+	background: repeating-linear-gradient(#FFFFFF,#FFFFFF 30px,#EEEEEE 30px,#EEEEEE 60px);
+}
+.resize > #gridtableID1_wrapper > .dataTables_scroll > .dataTables_scrollBody > table > tbody.ui-sortable > tr{
+	height:30px !important;
+	line-height:30px !important;
+}
+.resize > #gridtableID1_wrapper > .dataTables_scroll > .dataTables_scrollBody > table > tbody > tr > td > select{
+	min-width:88px;
+}
+

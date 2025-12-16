@@ -1,0 +1,1435 @@
+/**
+ * 
+ */
+package com.vision.dao;
+
+import java.io.ByteArrayOutputStream;
+import java.io.FileOutputStream;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.sql.Blob;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Vector;
+
+import oracle.sql.BLOB;
+
+import org.springframework.beans.BeansException;
+import org.springframework.context.ApplicationContext;
+import org.springframework.context.ApplicationContextAware;
+import org.springframework.jdbc.UncategorizedSQLException;
+import org.springframework.jdbc.core.RowMapper;
+import org.springframework.web.context.WebApplicationContext;
+
+import com.vision.authentication.SessionContextHolder;
+import com.vision.exception.ExceptionCode;
+import com.vision.exception.RuntimeCustomException;
+import com.vision.util.CommonUtils;
+import com.vision.util.Constants;
+import com.vision.util.ValidationUtil;
+import com.vision.vb.VisionUsersVb;
+/**
+ * @author kiran-kumar.karra
+ *
+ */
+public class VisionUsersStaffDao extends VisionUsersDao  implements ApplicationContextAware{
+	public ApplicationContext applicationContext;
+	@Override
+	protected RowMapper getMapper(){
+		
+		RowMapper mapper = new RowMapper() {
+			public Object mapRow(ResultSet rs, int rowNum) throws SQLException {
+				VisionUsersVb visionUsersVb = new VisionUsersVb();
+				visionUsersVb.setVisionId(rs.getInt("VISION_ID"));
+				if(ValidationUtil.isValid(rs.getString("USER_NAME")))
+					visionUsersVb.setUserName(rs.getString("USER_NAME"));
+				if(ValidationUtil.isValid(rs.getString("USER_LOGIN_ID")))				
+					visionUsersVb.setUserLoginId(rs.getString("USER_LOGIN_ID"));
+				if(ValidationUtil.isValid(rs.getString("STF_LE_BOOK")))
+					visionUsersVb.setStfleBook(rs.getString("STF_LE_BOOK").trim());
+				if(ValidationUtil.isValid(rs.getString("STF_COUNTRY")))
+					visionUsersVb.setStfcountry(rs.getString("STF_COUNTRY").trim());
+				if(ValidationUtil.isValid(rs.getString("STAFF_ID")))
+					visionUsersVb.setStaffId(rs.getString("STAFF_ID"));
+				if(ValidationUtil.isValid(rs.getString("STAFF_NAME")))
+					visionUsersVb.setStaffName(rs.getString("STAFF_NAME"));
+				if(ValidationUtil.isValid(rs.getString("USER_EMAIL_ID")))
+					visionUsersVb.setUserEmailId(rs.getString("USER_EMAIL_ID"));
+				if(ValidationUtil.isValid(rs.getString("USER_STATUS_DATE")))
+					visionUsersVb.setUserStatusDate(rs.getString("USER_STATUS_DATE"));
+				visionUsersVb.setUserStatusNt(rs.getInt("USER_STATUS_NT"));
+				visionUsersVb.setUserStatus(rs.getInt("USER_STATUS"));
+				visionUsersVb.setUserProfileAt(rs.getInt("USER_PROFILE_AT"));
+				if(ValidationUtil.isValid(rs.getString("USER_PROFILE")))
+					visionUsersVb.setUserProfile(rs.getString("USER_PROFILE").trim());
+				visionUsersVb.setUserGroupAt(rs.getInt("USER_GROUP_AT"));
+				if(ValidationUtil.isValid(rs.getString("USER_GROUP")))
+					visionUsersVb.setUserGroup(rs.getString("USER_GROUP").trim());
+				if(ValidationUtil.isValid(rs.getString("LAST_ACTIVITY_DATE")))
+					visionUsersVb.setLastActivityDate(rs.getString("LAST_ACTIVITY_DATE").trim());
+				if(ValidationUtil.isValid(rs.getString("UPDATE_RESTRICTION")))
+					visionUsersVb.setUpdateRestriction(rs.getString("UPDATE_RESTRICTION").trim());
+				if(ValidationUtil.isValid(rs.getString("LE_BOOK")))
+					visionUsersVb.setLeBook(rs.getString("LE_BOOK").trim());
+				if(ValidationUtil.isValid(rs.getString("COUNTRY")))
+					visionUsersVb.setCountry(rs.getString("COUNTRY").trim());
+				if(ValidationUtil.isValid(rs.getString("LEGAL_VEHICLE")))
+					visionUsersVb.setLegalVehicle(rs.getString("LEGAL_VEHICLE").trim());
+				if(ValidationUtil.isValid(rs.getString("LegalVehicleDesc")))
+					visionUsersVb.setLegalVehicleDesc(rs.getString("LegalVehicleDesc").trim());
+				if(ValidationUtil.isValid(rs.getString("PRODUCT_ATTRIBUTE")))
+					visionUsersVb.setProductAttribute(rs.getString("PRODUCT_ATTRIBUTE").trim());
+				if(ValidationUtil.isValid(rs.getString("SBU_CODE")))
+					visionUsersVb.setSbuCode(rs.getString("SBU_CODE").trim());
+				visionUsersVb.setSbuCodeAt(rs.getInt("SBU_CODE_AT"));
+				if(ValidationUtil.isValid(rs.getString("OUC_ATTRIBUTE")))
+					visionUsersVb.setOucAttribute(rs.getString("OUC_ATTRIBUTE").trim());
+				if(ValidationUtil.isValid(rs.getString("PRODUCT_SUPER_GROUP")))
+					visionUsersVb.setProductSuperGroup(rs.getString("PRODUCT_SUPER_GROUP").trim());
+				if(ValidationUtil.isValid(rs.getString("BUSINESS_GROUP")))
+					visionUsersVb.setBusinessGroup(rs.getString("BUSINESS_GROUP").trim());
+				if(ValidationUtil.isValid(rs.getString("ACCOUNT_OFFICER")))
+					visionUsersVb.setAccountOfficer(rs.getString("ACCOUNT_OFFICER").trim());
+				if(ValidationUtil.isValid(rs.getString("REGION_PROVINCE")))
+					visionUsersVb.setRegionProvince(rs.getString("REGION_PROVINCE").trim());
+				if(ValidationUtil.isValid(rs.getString("GCID_ACCESS"))){
+					visionUsersVb.setGcidAccess(rs.getString("GCID_ACCESS").trim());
+				}
+				visionUsersVb.setRecordIndicatorNt(rs.getInt("RECORD_INDICATOR_NT"));
+				visionUsersVb.setRecordIndicator(rs.getInt("RECORD_INDICATOR"));
+				visionUsersVb.setMaker(rs.getLong("MAKER"));
+				visionUsersVb.setVerifier(rs.getLong("VERIFIER"));
+				visionUsersVb.setInternalStatus(rs.getInt("INTERNAL_STATUS"));
+				if(ValidationUtil.isValid(rs.getString("DATE_CREATION")))
+					visionUsersVb.setDateCreation(rs.getString("DATE_CREATION"));
+				if(ValidationUtil.isValid(rs.getString("DATE_LAST_MODIFIED")))
+					visionUsersVb.setDateLastModified(rs.getString("DATE_LAST_MODIFIED"));
+				if(ValidationUtil.isValid(rs.getString("LAST_UNSUCCESSFUL_LOGIN_DATE")))
+					visionUsersVb.setLastUnsuccessfulLoginDate(rs.getString("LAST_UNSUCCESSFUL_LOGIN_DATE"));
+				if(ValidationUtil.isValid(rs.getString("UNSUCCESSFUL_LOGIN_ATTEMPTS")))
+					visionUsersVb.setLastUnsuccessfulLoginAttempts(rs.getString("UNSUCCESSFUL_LOGIN_ATTEMPTS"));
+				if(ValidationUtil.isValid(rs.getString("ENABLE_WIDGETS")))
+					visionUsersVb.setEnableWidgets(rs.getString("ENABLE_WIDGETS"));
+				return visionUsersVb;
+			}
+			
+		};
+		return mapper;
+	}
+	private RowMapper getMapper1(){
+		RowMapper mapper = new RowMapper() {
+			public Object mapRow(ResultSet rs, int rowNum) throws SQLException {
+				VisionUsersVb visionUsersVb = new VisionUsersVb();
+				visionUsersVb.setVisionId(rs.getInt("VISION_ID"));
+				if(ValidationUtil.isValid(rs.getString("USER_NAME")))
+					visionUsersVb.setUserName(rs.getString("USER_NAME"));
+				if(ValidationUtil.isValid(rs.getString("USER_LOGIN_ID")))				
+					visionUsersVb.setUserLoginId(rs.getString("USER_LOGIN_ID"));
+				if(ValidationUtil.isValid(rs.getString("STF_LE_BOOK")))
+					visionUsersVb.setStfleBook(rs.getString("STF_LE_BOOK").trim());
+				if(ValidationUtil.isValid(rs.getString("STF_COUNTRY")))
+					visionUsersVb.setStfcountry(rs.getString("STF_COUNTRY").trim());
+				if(ValidationUtil.isValid(rs.getString("STAFF_ID")))
+					visionUsersVb.setStaffId(rs.getString("STAFF_ID"));
+				if(ValidationUtil.isValid(rs.getString("STAFF_NAME")))
+					visionUsersVb.setStaffName(rs.getString("STAFF_NAME"));
+				if(ValidationUtil.isValid(rs.getString("USER_EMAIL_ID")))
+					visionUsersVb.setUserEmailId(rs.getString("USER_EMAIL_ID"));
+				if(ValidationUtil.isValid(rs.getString("USER_STATUS_DATE")))
+					visionUsersVb.setUserStatusDate(rs.getString("USER_STATUS_DATE"));
+				visionUsersVb.setUserStatusNt(rs.getInt("USER_STATUS_NT"));
+				visionUsersVb.setUserStatus(rs.getInt("USER_STATUS"));
+				visionUsersVb.setUserProfileAt(rs.getInt("USER_PROFILE_AT"));
+				if(ValidationUtil.isValid(rs.getString("USER_PROFILE")))
+					visionUsersVb.setUserProfile(rs.getString("USER_PROFILE").trim());
+				visionUsersVb.setUserGroupAt(rs.getInt("USER_GROUP_AT"));
+				if(ValidationUtil.isValid(rs.getString("USER_GROUP")))
+					visionUsersVb.setUserGroup(rs.getString("USER_GROUP").trim());
+				if(ValidationUtil.isValid(rs.getString("LAST_ACTIVITY_DATE")))
+					visionUsersVb.setLastActivityDate(rs.getString("LAST_ACTIVITY_DATE").trim());
+				if(ValidationUtil.isValid(rs.getString("UPDATE_RESTRICTION")))
+					visionUsersVb.setUpdateRestriction(rs.getString("UPDATE_RESTRICTION").trim());
+				if(ValidationUtil.isValid(rs.getString("LE_BOOK")))
+					visionUsersVb.setLeBook(rs.getString("LE_BOOK").trim());
+				if(ValidationUtil.isValid(rs.getString("COUNTRY")))
+					visionUsersVb.setCountry(rs.getString("COUNTRY").trim());
+				if(ValidationUtil.isValid(rs.getString("LEGAL_VEHICLE")))
+					visionUsersVb.setLegalVehicle(rs.getString("LEGAL_VEHICLE").trim());
+				if(ValidationUtil.isValid(rs.getString("LegalVehicleDesc")))
+					visionUsersVb.setLegalVehicleDesc(rs.getString("LegalVehicleDesc").trim());
+				if(ValidationUtil.isValid(rs.getString("PRODUCT_ATTRIBUTE")))
+					visionUsersVb.setProductAttribute(rs.getString("PRODUCT_ATTRIBUTE").trim());
+				if(ValidationUtil.isValid(rs.getString("SBU_CODE")))
+					visionUsersVb.setSbuCode(rs.getString("SBU_CODE").trim());
+				visionUsersVb.setSbuCodeAt(rs.getInt("SBU_CODE_AT"));
+				if(ValidationUtil.isValid(rs.getString("OUC_ATTRIBUTE")))
+					visionUsersVb.setOucAttribute(rs.getString("OUC_ATTRIBUTE").trim());
+				if(ValidationUtil.isValid(rs.getString("PRODUCT_SUPER_GROUP")))
+					visionUsersVb.setProductSuperGroup(rs.getString("PRODUCT_SUPER_GROUP").trim());
+				if(ValidationUtil.isValid(rs.getString("BUSINESS_GROUP")))
+					visionUsersVb.setBusinessGroup(rs.getString("BUSINESS_GROUP").trim());
+				if(ValidationUtil.isValid(rs.getString("ACCOUNT_OFFICER")))
+					visionUsersVb.setAccountOfficer(rs.getString("ACCOUNT_OFFICER").trim());
+				if(ValidationUtil.isValid(rs.getString("REGION_PROVINCE")))
+					visionUsersVb.setRegionProvince(rs.getString("REGION_PROVINCE").trim());
+				if(ValidationUtil.isValid(rs.getString("GCID_ACCESS"))){
+					visionUsersVb.setGcidAccess(rs.getString("GCID_ACCESS").trim());
+				}
+				visionUsersVb.setRecordIndicatorNt(rs.getInt("RECORD_INDICATOR_NT"));
+				visionUsersVb.setRecordIndicator(rs.getInt("RECORD_INDICATOR"));
+				visionUsersVb.setMaker(rs.getLong("MAKER"));
+				visionUsersVb.setVerifier(rs.getLong("VERIFIER"));
+				visionUsersVb.setInternalStatus(rs.getInt("INTERNAL_STATUS"));
+				if(ValidationUtil.isValid(rs.getString("DATE_CREATION")))
+					visionUsersVb.setDateCreation(rs.getString("DATE_CREATION"));
+				if(ValidationUtil.isValid(rs.getString("DATE_LAST_MODIFIED")))
+					visionUsersVb.setDateLastModified(rs.getString("DATE_LAST_MODIFIED"));
+				if(ValidationUtil.isValid(rs.getString("LAST_UNSUCCESSFUL_LOGIN_DATE")))
+					visionUsersVb.setLastUnsuccessfulLoginDate(rs.getString("LAST_UNSUCCESSFUL_LOGIN_DATE"));
+				if(ValidationUtil.isValid(rs.getString("UNSUCCESSFUL_LOGIN_ATTEMPTS")))
+					visionUsersVb.setLastUnsuccessfulLoginAttempts(rs.getString("UNSUCCESSFUL_LOGIN_ATTEMPTS"));
+				if(ValidationUtil.isValid(rs.getString("FILE_NAME"))){
+					visionUsersVb.setFileNmae(rs.getString("FILE_NAME"));
+					if(rs.getBlob("USER_PHOTO") !=null){
+						createImage(visionUsersVb.getFileNmae(), rs);
+					}
+				}
+				if(ValidationUtil.isValid(rs.getString("ENABLE_WIDGETS")))
+					visionUsersVb.setEnableWidgets(rs.getString("ENABLE_WIDGETS"));
+				return visionUsersVb;
+			}
+			
+		};
+		return mapper;
+	}
+	private void createImage(String fileName, ResultSet rs){
+		try{
+			String filePath = ((WebApplicationContext)applicationContext).getServletContext().getRealPath("images");
+//			System.out.print("filePath : "+filePath);
+		    Blob ph = rs.getBlob("USER_PHOTO");
+		    InputStream in = ph.getBinaryStream();
+		    ByteArrayOutputStream out = new ByteArrayOutputStream();  
+		    OutputStream outputStream = new FileOutputStream(filePath+"\\"+fileName);  
+		    int length = (int) ph.length();  
+		    int bufferSize = 1024;  
+		    byte[] buffer = new byte[bufferSize];  
+		    while ((length = in.read(buffer)) != -1) {  
+		        out.write(buffer, 0, length);     
+		    }
+		    out.writeTo(outputStream);
+		    outputStream.flush();
+		    out.flush();
+		    in.close();
+		}catch(Exception ex){
+			logger.error("Create User Profile Image Errror : "+ex.getMessage());
+		}
+	}
+	public List<VisionUsersVb> getQueryPopupResults(VisionUsersVb dObj)
+	{
+		Vector<Object> params = new Vector<Object>();
+		StringBuffer strBufApprove = new StringBuffer("Select TAppr.VISION_ID," +
+			"TAppr.USER_NAME, TAppr.USER_LOGIN_ID, TAppr.USER_EMAIL_ID,TAppr.STF_COUNTRY,TAppr.STF_LE_BOOK,TAppr.STAFF_ID,(Select STAFF_NAME FROM STAFF_ID WHERE STAFF_ID=TAppr.STAFF_ID AND COUNTRY=TAppr.STF_COUNTRY AND LE_BOOK=TAppr.STF_LE_BOOK)AS STAFF_NAME, " +
+			"Format(TAppr.LAST_ACTIVITY_DATE, 'dd-MM-yyyy HH:mm:ss') LAST_ACTIVITY_DATE, TAppr.USER_GROUP_AT," +
+			"TAppr.USER_GROUP, TAppr.USER_PROFILE_AT, TAppr.USER_PROFILE," +
+			"TAppr.UPDATE_RESTRICTION, TAppr.LEGAL_VEHICLE, (Select LV_DESCRIPTION From LEGAL_VEHICLES Where LEGAL_VEHICLE = TAppr.LEGAL_VEHICLE) AS LegalVehicleDesc," +
+			"TAppr.COUNTRY, TAppr.LE_BOOK,"+
+			"TAppr.REGION_PROVINCE, TAppr.BUSINESS_GROUP, TAppr.PRODUCT_SUPER_GROUP," +
+			"TAppr.OUC_ATTRIBUTE, TAppr.SBU_CODE, TAppr.SBU_CODE_AT, TAppr.PRODUCT_ATTRIBUTE," +
+			"TAppr.ACCOUNT_OFFICER, TAppr.GCID_ACCESS, TAppr.USER_STATUS_NT, TAppr.USER_STATUS," +
+			"Format(TAppr.USER_STATUS_DATE, 'dd-MM-yyyy HH:mm:ss') USER_STATUS_DATE, TAppr.MAKER," +
+			"TAppr.VERIFIER, TAppr.INTERNAL_STATUS, TAppr.RECORD_INDICATOR_NT," +
+			"TAppr.RECORD_INDICATOR, Format(TAppr.DATE_LAST_MODIFIED, 'dd-MM-yyyy HH:mm:ss') DATE_LAST_MODIFIED," +
+			"Format(TAppr.DATE_CREATION, 'dd-MM-yyyy HH:mm:ss') DATE_CREATION," +
+			"Format(TAppr.LAST_UNSUCCESSFUL_LOGIN_DATE, 'dd-MM-yyyy HH:mm:ss') LAST_UNSUCCESSFUL_LOGIN_DATE, TAppr.UNSUCCESSFUL_LOGIN_ATTEMPTS,  TAppr.ENABLE_WIDGETS " +
+			" From VISION_USERS TAppr ");
+		String strWhereNotExists = new String( " Not Exists (Select 'X' From VISION_USERS_PEND TPend Where TPend.VISION_ID = TAppr.VISION_ID )");	
+		StringBuffer strBufPending = new StringBuffer("Select TPend.VISION_ID," +
+			"TPend.USER_NAME, TPend.USER_LOGIN_ID, TPend.USER_EMAIL_ID,TPend.STF_COUNTRY,TPend.STF_LE_BOOK,TPend.STAFF_ID,(Select STAFF_NAME FROM STAFF_ID WHERE STAFF_ID=TPend.STAFF_ID AND COUNTRY=TPend.STF_COUNTRY AND LE_BOOK=TPend.STF_LE_BOOK)AS STAFF_NAME, " +
+			"Format(TPend.LAST_ACTIVITY_DATE, 'dd-MM-yyyy HH:mm:ss') LAST_ACTIVITY_DATE, TPend.USER_GROUP_AT," +
+			"TPend.USER_GROUP, TPend.USER_PROFILE_AT, TPend.USER_PROFILE," +
+			"TPend.UPDATE_RESTRICTION, TPend.LEGAL_VEHICLE,(Select LV_DESCRIPTION From LEGAL_VEHICLES Where LEGAL_VEHICLE = TPend.LEGAL_VEHICLE) AS LegalVehicleDesc," +
+			"TPend.COUNTRY, TPend.LE_BOOK,"+
+			"TPend.REGION_PROVINCE, TPend.BUSINESS_GROUP, TPend.PRODUCT_SUPER_GROUP," +
+			"TPend.OUC_ATTRIBUTE, TPend.SBU_CODE, TPend.SBU_CODE_AT, TPend.PRODUCT_ATTRIBUTE," +
+			"TPend.ACCOUNT_OFFICER, TPend.GCID_ACCESS, TPend.USER_STATUS_NT, TPend.USER_STATUS," +
+			"Format(TPend.USER_STATUS_DATE, 'dd-MM-yyyy HH:mm:ss') USER_STATUS_DATE, TPend.MAKER," +
+			"TPend.VERIFIER, TPend.INTERNAL_STATUS, TPend.RECORD_INDICATOR_NT," +
+			"TPend.RECORD_INDICATOR, Format(TPend.DATE_LAST_MODIFIED, 'dd-MM-yyyy HH:mm:ss') DATE_LAST_MODIFIED," +
+			"Format(TPend.DATE_CREATION, 'dd-MM-yyyy HH:mm:ss') DATE_CREATION, " +
+			"Format(TPend.LAST_UNSUCCESSFUL_LOGIN_DATE, 'dd-MM-yyyy HH:mm:ss') LAST_UNSUCCESSFUL_LOGIN_DATE, TPend.UNSUCCESSFUL_LOGIN_ATTEMPTS,  TPend.ENABLE_WIDGETS " +
+			" From VISION_USERS_PEND TPend ");
+		try
+		{
+			//check if the column [USER_STATUS] should be included in the query
+			if (dObj.getUserStatus() != -1)
+			{
+				params.addElement(new Integer(dObj.getUserStatus()));
+				CommonUtils.addToQuery("TAppr.USER_STATUS = ?", strBufApprove);
+				CommonUtils.addToQuery("TPend.USER_STATUS = ?", strBufPending);
+			}
+			if(ValidationUtil.isValid(dObj.getUserStatusDate()))
+			{	
+				String endDate=dObj.getUserStatusDate();
+				if(endDate.trim().indexOf(" ")>-1){
+					params.addElement(dObj.getUserStatusDate());
+					CommonUtils.addToQuery("TAppr.USER_STATUS_DATE = CONVERT(datetime, ?, 103) ", strBufApprove);
+					CommonUtils.addToQuery("TPend.USER_STATUS_DATE = CONVERT(datetime, ?, 103) ", strBufPending);
+				}else{
+					params.addElement(endDate.trim()+" 00:00:00");
+					params.addElement(endDate.trim()+" 23:59:59");
+					CommonUtils.addToQuery("TAppr.USER_STATUS_DATE BETWEEN CONVERT(datetime, ?, 103) AND CONVERT(datetime, ?, 103) ", strBufApprove);
+					CommonUtils.addToQuery("TPend.USER_STATUS_DATE BETWEEN CONVERT(datetime, ?, 103) AND CONVERT(datetime, ?, 103) ", strBufPending);
+				}
+			}
+			if (ValidationUtil.isValid(dObj.getLastActivityDate())) 
+			{	
+				String endDate=dObj.getLastActivityDate();
+				if(endDate.trim().indexOf(" ")>-1){
+					params.addElement(dObj.getLastActivityDate());
+					CommonUtils.addToQuery("TAppr.LAST_ACTIVITY_DATE = CONVERT(datetime, ?, 103) ", strBufApprove);
+					CommonUtils.addToQuery("TPend.LAST_ACTIVITY_DATE = CONVERT(datetime, ?, 103) ", strBufPending);
+				}else{
+					params.addElement(endDate.trim()+" 00:00:00");
+					params.addElement(endDate.trim()+" 23:59:59");
+					CommonUtils.addToQuery("TAppr.LAST_ACTIVITY_DATE BETWEEN CONVERT(datetime, ?, 103) AND CONVERT(datetime, ?, 103) ", strBufApprove);
+					CommonUtils.addToQuery("TPend.LAST_ACTIVITY_DATE BETWEEN CONVERT(datetime, ?, 103) AND CONVERT(datetime, ?, 103) ", strBufPending);
+				}
+			}
+
+			//check if the column [VISION_ID] should be included in the query
+			if (ValidationUtil.isValid(dObj.getVisionId()) && dObj.getVisionId() != 0)
+			{
+				params.addElement(new Integer(dObj.getVisionId()));
+				CommonUtils.addToQuery("TAppr.VISION_ID = ?", strBufApprove);
+				CommonUtils.addToQuery("TPend.VISION_ID = ?", strBufPending);
+			}
+
+			//check if the column [USER_NAME] should be included in the query
+			if (ValidationUtil.isValid(dObj.getUserName()))
+			{
+				params.addElement("%" + dObj.getUserName().toUpperCase() + "%");
+				CommonUtils.addToQuery("UPPER(TAppr.USER_NAME) LIKE ?", strBufApprove);
+				CommonUtils.addToQuery("UPPER(TPend.USER_NAME) LIKE ?", strBufPending);
+			}
+
+			//check if the column [USER_LOGIN_ID] should be included in the query
+			if (ValidationUtil.isValid(dObj.getUserLoginId()))
+			{
+				params.addElement("%" + dObj.getUserLoginId().toUpperCase() + "%");
+				CommonUtils.addToQuery("UPPER(TAppr.USER_LOGIN_ID) LIKE ?", strBufApprove);
+				CommonUtils.addToQuery("UPPER(TPend.USER_LOGIN_ID) LIKE ?", strBufPending);
+			}
+
+			if (ValidationUtil.isValid(dObj.getUserEmailId()))
+			{
+				params.addElement("%" + dObj.getUserEmailId().toUpperCase() + "%");
+				CommonUtils.addToQuery("UPPER(TAppr.USER_EMAIL_ID) LIKE ?", strBufApprove);
+				CommonUtils.addToQuery("UPPER(TPend.USER_EMAIL_ID) LIKE ?", strBufPending);
+			}
+
+			//check if the column [USER_GROUP] should be included in the query
+			if (ValidationUtil.isValid(dObj.getUserGroup()) && !"-1".equalsIgnoreCase(dObj.getUserGroup()))
+			{
+				params.addElement("%" + dObj.getUserGroup() + "%");
+				CommonUtils.addToQuery("TAppr.USER_GROUP LIKE ?", strBufApprove);
+				CommonUtils.addToQuery("TPend.USER_GROUP LIKE ?", strBufPending);
+			}
+
+			//check if the column [USER_PROFILE] should be included in the query
+			if (ValidationUtil.isValid(dObj.getUserProfile()) && !"-1".equalsIgnoreCase(dObj.getUserProfile()))
+			{
+				params.addElement("%" + dObj.getUserProfile() + "%");
+				CommonUtils.addToQuery("TAppr.USER_PROFILE LIKE ?", strBufApprove);
+				CommonUtils.addToQuery("TPend.USER_PROFILE LIKE ?", strBufPending);
+			}
+
+			// check if the column [UPDATE_RESTRICTION] should be included in the query
+			/*if (ValidationUtil.isValid(dObj.getUpdateRestriction()))
+			{
+			    params.addElement("%" + dObj.getUpdateRestriction() + "%");
+				CommonUtils.addToQuery("TAppr.UPDATE_RESTRICTION LIKE ?", strBufApprove);
+				CommonUtils.addToQuery("TPend.UPDATE_RESTRICTION LIKE ?", strBufPending);
+			}*/
+			// check if the column [LEGAL_VEHICLE] should be included in the query
+			if (ValidationUtil.isValid(dObj.getLegalVehicle()))
+			{
+			    params.addElement("%" + dObj.getLegalVehicle() + "%");
+				CommonUtils.addToQuery("TAppr.LEGAL_VEHICLE LIKE ?", strBufApprove);
+				CommonUtils.addToQuery("TPend.LEGAL_VEHICLE LIKE ?", strBufPending);
+			}
+			if (ValidationUtil.isValid(dObj.getStfcountry()))
+			{
+				params.addElement("%" + dObj.getStfcountry() + "%");
+				CommonUtils.addToQuery("TAppr.STF_COUNTRY LIKE ?", strBufApprove);
+				CommonUtils.addToQuery("TPend.STF_COUNTRY LIKE ?", strBufPending);
+			}
+
+			//check if the column [LE_BOOK] should be included in the query
+			if (ValidationUtil.isValid(dObj.getStfleBook()))
+			{
+				params.addElement("%" + dObj.getStfleBook() + "%");
+				CommonUtils.addToQuery("TAppr.STF_LE_BOOK LIKE ?", strBufApprove);
+				CommonUtils.addToQuery("TPend.STF_LE_BOOK LIKE ?", strBufPending);
+			}
+			if (ValidationUtil.isValid(dObj.getStaffId()))
+			{
+				params.addElement("%" + dObj.getStaffId() + "%");
+				CommonUtils.addToQuery("TAppr.STAFF_ID LIKE ?", strBufApprove);
+				CommonUtils.addToQuery("TPend.STAFF_ID LIKE ?", strBufPending);
+			}
+
+			//check if the column [COUNTRY] should be included in the query
+			if (ValidationUtil.isValid(dObj.getCountry()))
+			{
+				params.addElement("%" + dObj.getCountry() + "%");
+				CommonUtils.addToQuery("TAppr.COUNTRY LIKE ?", strBufApprove);
+				CommonUtils.addToQuery("TPend.COUNTRY LIKE ?", strBufPending);
+			}
+
+			//check if the column [LE_BOOK] should be included in the query
+			if (ValidationUtil.isValid(dObj.getLeBook()))
+			{
+				params.addElement("%" + dObj.getLeBook() + "%");
+				CommonUtils.addToQuery("TAppr.LE_BOOK LIKE ?", strBufApprove);
+				CommonUtils.addToQuery("TPend.LE_BOOK LIKE ?", strBufPending);
+			}
+			//check if the column [REGION_PROVINCE] should be included in the query
+			if (ValidationUtil.isValid(dObj.getRegionProvince()))
+			{
+				params.addElement("%" + dObj.getRegionProvince() + "%");
+				CommonUtils.addToQuery("TAppr.REGION_PROVINCE LIKE ?", strBufApprove);
+				CommonUtils.addToQuery("TPend.REGION_PROVINCE LIKE ?", strBufPending);
+			}
+			
+
+			//check if the column [BUSINESS_GROUP] should be included in the query
+			if (ValidationUtil.isValid(dObj.getBusinessGroup()))
+			{
+				params.addElement("%" + dObj.getBusinessGroup() + "%");
+				CommonUtils.addToQuery("TAppr.BUSINESS_GROUP LIKE ?", strBufApprove);
+				CommonUtils.addToQuery("TPend.BUSINESS_GROUP LIKE ?", strBufPending);
+			}
+
+			//check if the column [PRODUCT_SUPER_GROUP] should be included in the query
+			if (ValidationUtil.isValid(dObj.getProductSuperGroup()))
+			{
+				params.addElement("%" + dObj.getProductSuperGroup() + "%");
+				CommonUtils.addToQuery("TAppr.PRODUCT_SUPER_GROUP LIKE ?", strBufApprove);
+				CommonUtils.addToQuery("TPend.PRODUCT_SUPER_GROUP LIKE ?", strBufPending);
+			}
+
+			//check if the column [OUC_ATTRIBUTE] should be included in the query
+			if (ValidationUtil.isValid(dObj.getOucAttribute()))
+			{
+				params.addElement("%" + dObj.getOucAttribute() + "%");
+				CommonUtils.addToQuery("TAppr.OUC_ATTRIBUTE LIKE ?", strBufApprove);
+				CommonUtils.addToQuery("TPend.OUC_ATTRIBUTE LIKE ?", strBufPending);
+			}
+
+			//check if the column [SBU_CODE] should be included in the query
+			if (ValidationUtil.isValid(dObj.getSbuCode()) && !"-1".equalsIgnoreCase(dObj.getSbuCode()))
+			{
+				params.addElement("%" + dObj.getSbuCode() + "%");
+				CommonUtils.addToQuery("TAppr.SBU_CODE LIKE ?", strBufApprove);
+				CommonUtils.addToQuery("TPend.SBU_CODE LIKE ?", strBufPending);
+			}
+          
+			//check if the column [PRODUCT_ATTRIBUTE] should be included in the query
+			if (ValidationUtil.isValid(dObj.getProductAttribute()))
+			{
+				params.addElement("%" + dObj.getProductAttribute() + "%");
+				CommonUtils.addToQuery("TAppr.PRODUCT_ATTRIBUTE LIKE ?", strBufApprove);
+				CommonUtils.addToQuery("TPend.PRODUCT_ATTRIBUTE LIKE ?", strBufPending);
+			}
+
+			//check if the column [ACCOUNT_OFFICER] should be included in the query
+			if (ValidationUtil.isValid(dObj.getAccountOfficer()))
+			{
+				params.addElement("%" + dObj.getAccountOfficer() + "%");
+				CommonUtils.addToQuery("TAppr.ACCOUNT_OFFICER LIKE ?", strBufApprove);
+				CommonUtils.addToQuery("TPend.ACCOUNT_OFFICER LIKE ?", strBufPending);
+			}
+			if (ValidationUtil.isValid(dObj.getGcidAccess()) && !"-1".equalsIgnoreCase(dObj.getGcidAccess())){
+				params.addElement(dObj.getGcidAccess());
+				CommonUtils.addToQuery("TAppr.GCID_ACCESS = ?", strBufApprove);
+				CommonUtils.addToQuery("TPend.GCID_ACCESS = ?", strBufPending);
+			}
+			if (dObj.getRecordIndicator() != -1)
+			{
+				if (dObj.getRecordIndicator() > 3){
+					params.addElement(new Integer(0));
+					CommonUtils.addToQuery("TAppr.RECORD_INDICATOR > ?", strBufApprove);
+					CommonUtils.addToQuery("TPend.RECORD_INDICATOR > ?", strBufPending);
+				}
+				else
+				{
+					params.addElement(new Integer(dObj.getRecordIndicator()));
+					CommonUtils.addToQuery("TAppr.RECORD_INDICATOR = ?", strBufApprove);
+					CommonUtils.addToQuery("TPend.RECORD_INDICATOR = ?", strBufPending);
+				}
+			}
+
+			String orderBy=" Order By VISION_ID ";
+			return getQueryPopupResults(dObj,strBufPending, strBufApprove, strWhereNotExists, orderBy, params);
+			
+		}catch(Exception ex){
+			
+			ex.printStackTrace();
+			logger.error(((strBufApprove==null)? "strBufApprove is Null":strBufApprove.toString()));
+			logger.error("UNION");
+			logger.error(((strBufPending==null)? "strBufPending is Null":strBufPending.toString()));
+
+			if (params != null)
+				for(int i=0 ; i< params.size(); i++)
+					logger.error("objParams[" + i + "]" + params.get(i).toString());
+			return null;
+		}
+	}
+	
+    public boolean updateActivityDateByUserLoginId(VisionUsersVb visionUsersVb) {
+    	Object[] params= new Object[1];
+    	params[0] = visionUsersVb.getVisionId();
+    	int count = getJdbcTemplate().update("Update VISION_USERS SET LAST_ACTIVITY_DATE = GetDate(), " +
+    			"LAST_UNSUCCESSFUL_LOGIN_DATE = null, UNSUCCESSFUL_LOGIN_ATTEMPTS = null  WHERE VISION_ID = ?",params);
+    	return count == 1;
+    }
+	public void updateUnsuccessfulLoginAttempts(String userId) {
+		Object[] params= new Object[1];
+    	params[0] = userId.toUpperCase();
+    	getJdbcTemplate().update("Update VISION_USERS SET LAST_UNSUCCESSFUL_LOGIN_DATE = GetDate(), "+
+    			"UNSUCCESSFUL_LOGIN_ATTEMPTS = ISNULL(UNSUCCESSFUL_LOGIN_ATTEMPTS+1,ISNULL(UNSUCCESSFUL_LOGIN_ATTEMPTS,1)) WHERE UPPER(USER_LOGIN_ID) = ?", params);
+	}
+	public List<VisionUsersVb> getActiveUserByUserLoginId(VisionUsersVb dObj){
+		Object objParams[] = new Object[1];
+		StringBuffer strQueryAppr = new StringBuffer("Select TAppr.VISION_ID," +
+			"TAppr.USER_NAME, TAppr.USER_LOGIN_ID, TAppr.USER_EMAIL_ID,TAppr.STF_COUNTRY,TAppr.STF_LE_BOOK,TAppr.STAFF_ID,(Select STAFF_NAME FROM STAFF_ID WHERE STAFF_ID=TAppr.STAFF_ID AND COUNTRY=TAppr.STF_COUNTRY AND LE_BOOK=TAppr.STF_LE_BOOK)AS STAFF_NAME, " +
+			"Format(TAppr.LAST_ACTIVITY_DATE, 'dd-MM-yyyy HH:mm:ss') LAST_ACTIVITY_DATE, TAppr.USER_GROUP_AT," +
+			"TAppr.USER_GROUP, TAppr.USER_PROFILE_AT, TAppr.USER_PROFILE," +
+			"TAppr.UPDATE_RESTRICTION, TAppr.LEGAL_VEHICLE, (Select LV_DESCRIPTION From LEGAL_VEHICLES Where LEGAL_VEHICLE = TAppr.LEGAL_VEHICLE) AS LegalVehicleDesc," +
+			"TAppr.COUNTRY, TAppr.LE_BOOK,"+
+			"TAppr.REGION_PROVINCE, TAppr.BUSINESS_GROUP, TAppr.PRODUCT_SUPER_GROUP," +
+			"TAppr.OUC_ATTRIBUTE, TAppr.SBU_CODE, TAppr.SBU_CODE_AT, TAppr.PRODUCT_ATTRIBUTE," +
+			"TAppr.ACCOUNT_OFFICER, TAppr.GCID_ACCESS, TAppr.USER_STATUS_NT, TAppr.USER_STATUS," +
+			"Format(TAppr.USER_STATUS_DATE, 'dd-MM-yyyy HH:mm:ss') USER_STATUS_DATE, TAppr.MAKER," +
+			"TAppr.VERIFIER, TAppr.INTERNAL_STATUS, TAppr.RECORD_INDICATOR_NT," +
+			"TAppr.RECORD_INDICATOR, Format(TAppr.DATE_LAST_MODIFIED, 'dd-MM-yyyy HH:mm:ss') DATE_LAST_MODIFIED," +
+			"Format(TAppr.DATE_CREATION, 'dd-MM-yyyy HH:mm:ss') DATE_CREATION," +
+			"Format(TAppr.LAST_UNSUCCESSFUL_LOGIN_DATE, 'dd-MM-yyyy HH:mm:ss') LAST_UNSUCCESSFUL_LOGIN_DATE, TAppr.UNSUCCESSFUL_LOGIN_ATTEMPTS, TAppr.FILE_NAME, TAppr.USER_PHOTO,TAppr.ENABLE_WIDGETS " +
+			" From VISION_USERS TAppr WHERE RECORD_INDICATOR = 0 AND UPPER(USER_LOGIN_ID) =UPPER(?) AND (UNSUCCESSFUL_LOGIN_ATTEMPTS is NULL OR UNSUCCESSFUL_LOGIN_ATTEMPTS <= 3)");
+
+		try
+		{
+ 
+			objParams[0] = dObj.getUserLoginId();
+			return getJdbcTemplate().query(strQueryAppr.toString(),objParams,getMapper1());
+			
+		}catch(Exception ex){
+			ex.printStackTrace();
+			logger.error("Error: getQueryResults Exception :   ");
+			if (objParams != null)
+				for(int i=0 ; i< objParams.length; i++)
+					logger.error("objParams[" + i + "]" + objParams[i].toString());
+			return null;
+			
+		}
+	}
+	public List<VisionUsersVb> getQueryResults(VisionUsersVb dObj, int intStatus){
+		setServiceDefaults();
+		List<VisionUsersVb> collTemp = null;
+		final int intKeyFieldsCount = 1;
+		String strQueryAppr = new String("Select TAppr.VISION_ID," +
+			"TAppr.USER_NAME, TAppr.USER_LOGIN_ID, TAppr.USER_EMAIL_ID,TAppr.STF_COUNTRY,TAppr.STF_LE_BOOK, TAppr.STAFF_ID,(Select STAFF_NAME FROM STAFF_ID WHERE STAFF_ID=TAppr.STAFF_ID AND COUNTRY=TAppr.STF_COUNTRY AND LE_BOOK=TAppr.STF_LE_BOOK)AS STAFF_NAME, " +
+			"Format(TAppr.LAST_ACTIVITY_DATE, 'dd-MM-yyyy HH:mm:ss') LAST_ACTIVITY_DATE, TAppr.USER_GROUP_AT," +
+			"TAppr.USER_GROUP, TAppr.USER_PROFILE_AT, TAppr.USER_PROFILE," +
+			"TAppr.UPDATE_RESTRICTION, TAppr.LEGAL_VEHICLE, (Select LV_DESCRIPTION From LEGAL_VEHICLES Where LEGAL_VEHICLE = TAppr.LEGAL_VEHICLE) AS LegalVehicleDesc," +
+			"TAppr.COUNTRY, TAppr.LE_BOOK," +
+			"TAppr.REGION_PROVINCE, TAppr.BUSINESS_GROUP, TAppr.PRODUCT_SUPER_GROUP," +
+			"TAppr.OUC_ATTRIBUTE, TAppr.SBU_CODE_AT,TAppr.SBU_CODE, TAppr.PRODUCT_ATTRIBUTE," +
+			"TAppr.ACCOUNT_OFFICER, TAppr.GCID_ACCESS, TAppr.USER_STATUS_NT, TAppr.USER_STATUS," +
+			"Format(TAppr.USER_STATUS_DATE, 'dd-MM-yyyy HH:mm:ss') USER_STATUS_DATE, TAppr.MAKER," +
+			"TAppr.VERIFIER, TAppr.INTERNAL_STATUS, TAppr.RECORD_INDICATOR_NT," +
+			"TAppr.RECORD_INDICATOR, Format(TAppr.DATE_LAST_MODIFIED, 'dd-MM-yyyy HH:mm:ss') DATE_LAST_MODIFIED," +
+			"Format(TAppr.DATE_CREATION, 'dd-MM-yyyy HH:mm:ss') DATE_CREATION," +
+			"Format(TAppr.LAST_UNSUCCESSFUL_LOGIN_DATE, 'dd-MM-yyyy HH:mm:ss') LAST_UNSUCCESSFUL_LOGIN_DATE, TAppr.UNSUCCESSFUL_LOGIN_ATTEMPTS, TAppr.FILE_NAME, TAppr.USER_PHOTO, TAppr.ENABLE_WIDGETS " +
+			" From VISION_USERS TAppr " + 
+			"Where TAppr.VISION_ID = ? ");
+		String strQueryPend = new String("Select TPend.VISION_ID," +
+			"TPend.USER_NAME, TPend.USER_LOGIN_ID, TPend.USER_EMAIL_ID,TPend.STF_COUNTRY,TPend.STF_LE_BOOK, TPend.STAFF_ID,(Select STAFF_NAME FROM STAFF_ID WHERE STAFF_ID=TPend.STAFF_ID AND COUNTRY=TPend.STF_COUNTRY AND LE_BOOK=TPend.STF_LE_BOOK)AS STAFF_NAME, " +
+			"Format(TPend.LAST_ACTIVITY_DATE, 'dd-MM-yyyy HH:mm:ss') LAST_ACTIVITY_DATE, TPend.USER_GROUP_AT," +
+			"TPend.USER_GROUP, TPend.USER_PROFILE_AT, TPend.USER_PROFILE," +
+			"TPend.UPDATE_RESTRICTION, TPend.LEGAL_VEHICLE, (Select LV_DESCRIPTION From LEGAL_VEHICLES Where LEGAL_VEHICLE = TPend.LEGAL_VEHICLE) AS LegalVehicleDesc," +
+			"TPend.COUNTRY, TPend.LE_BOOK," +
+			"TPend.REGION_PROVINCE, TPend.BUSINESS_GROUP, TPend.PRODUCT_SUPER_GROUP," +
+			"TPend.OUC_ATTRIBUTE, TPend.SBU_CODE_AT,TPend.SBU_CODE, TPend.PRODUCT_ATTRIBUTE," +
+			"TPend.ACCOUNT_OFFICER, TPend.GCID_ACCESS, TPend.USER_STATUS_NT, TPend.USER_STATUS," +
+			"Format(TPend.USER_STATUS_DATE, 'dd-MM-yyyy HH:mm:ss') USER_STATUS_DATE, TPend.MAKER," +
+			"TPend.VERIFIER, TPend.INTERNAL_STATUS, TPend.RECORD_INDICATOR_NT," +
+			"TPend.RECORD_INDICATOR, Format(TPend.DATE_LAST_MODIFIED, 'dd-MM-yyyy HH:mm:ss') DATE_LAST_MODIFIED," +
+			"Format(TPend.DATE_CREATION, 'dd-MM-yyyy HH:mm:ss') DATE_CREATION," +
+			"Format(TPend.LAST_UNSUCCESSFUL_LOGIN_DATE, 'dd-MM-yyyy HH:mm:ss') LAST_UNSUCCESSFUL_LOGIN_DATE, TPend.UNSUCCESSFUL_LOGIN_ATTEMPTS, TPend.FILE_NAME, TPend.USER_PHOTO, TPend.ENABLE_WIDGETS" +
+			" From VISION_USERS_PEND TPend " + 
+			" Where TPend.VISION_ID = ? ");
+
+		Object objParams[] = new Object[intKeyFieldsCount];
+		objParams[0] = dObj.getVisionId();//[VISION_ID]
+
+		try
+		{if(!dObj.isVerificationRequired()){intStatus =0;}
+			if(intStatus == 0)
+			{
+				logger.info("Executing approved query");
+				collTemp = getJdbcTemplate().query(strQueryAppr.toString(),objParams,getMapper1());
+			}else{
+				logger.info("Executing pending query");
+				collTemp = getJdbcTemplate().query(strQueryPend.toString(),objParams,getMapper1());
+			}
+			return collTemp;
+		}catch(Exception ex){
+			ex.printStackTrace();
+			logger.error("Error: getQueryResults Exception :   ");
+			if(intStatus == 0)
+				logger.error(((strQueryAppr == null) ? "strQueryAppr is Null" : strQueryAppr.toString()));
+			else
+				logger.error(((strQueryPend == null) ? "strQueryPend is Null" : strQueryPend.toString()));
+
+			if (objParams != null)
+				for(int i=0 ; i< objParams.length; i++)
+					logger.error("objParams[" + i + "]" + objParams[i].toString());
+			return null;
+		}
+	}
+	@Override
+	protected List<VisionUsersVb> selectApprovedRecord(VisionUsersVb vObject){
+		return getQueryResults(vObject, Constants.STATUS_ZERO);
+	}
+	@Override
+	protected List<VisionUsersVb> doSelectPendingRecord(VisionUsersVb vObject){
+		return getQueryResults(vObject, Constants.STATUS_PENDING);
+	}
+	@Override
+	protected int getStatus(VisionUsersVb records){return records.getUserStatus();}
+	@Override
+	protected void setStatus(VisionUsersVb vObject,int status){vObject.setUserStatus(status);}
+	@Override
+	protected int doInsertionAppr(VisionUsersVb vObject){
+		String query = "Insert Into VISION_USERS ( VISION_ID, USER_NAME, USER_LOGIN_ID, USER_EMAIL_ID, STF_COUNTRY, STF_LE_BOOK, STAFF_ID, LAST_ACTIVITY_DATE," +
+				"USER_GROUP_AT, USER_GROUP, USER_PROFILE_AT, USER_PROFILE, UPDATE_RESTRICTION, LEGAL_VEHICLE, COUNTRY," +
+				"LE_BOOK, REGION_PROVINCE, BUSINESS_GROUP, PRODUCT_SUPER_GROUP, OUC_ATTRIBUTE, SBU_CODE_AT,SBU_CODE," +
+				"PRODUCT_ATTRIBUTE, ACCOUNT_OFFICER, GCID_ACCESS, USER_STATUS_NT, USER_STATUS, USER_STATUS_DATE," +
+				"MAKER, VERIFIER, INTERNAL_STATUS, RECORD_INDICATOR_NT, RECORD_INDICATOR, DATE_LAST_MODIFIED, DATE_CREATION,  FILE_NAME, ENABLE_WIDGETS)"+
+			"Values (?, ?, ?, ?, ?, ?, ?, CONVERT(datetime, ?, 103), ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ? ,?, ?, ?, ?, ?, ?, ?, CONVERT(datetime, ?, 103),?, ?, ?, ?, ?,GetDate(),GetDate(), ?, ?)";
+		Object[] args = {vObject.getVisionId(),vObject.getUserName(),vObject.getUserLoginId(),vObject.getUserEmailId(),
+			vObject.getStfcountry(),vObject.getStfleBook(),vObject.getStaffId(),vObject.getLastActivityDate(),
+			vObject.getUserGroupAt(), vObject.getUserGroup(),vObject.getUserProfileAt(),vObject.getUserProfile(),
+			vObject.getUpdateRestriction(),vObject.getLegalVehicle(),vObject.getCountry(),vObject.getLeBook(),vObject.getRegionProvince(),vObject.getBusinessGroup(),
+			vObject.getProductSuperGroup(),vObject.getOucAttribute(),vObject.getSbuCodeAt(),vObject.getSbuCode(),vObject.getProductAttribute(),
+			vObject.getAccountOfficer(), vObject.getGcidAccess(), vObject.getUserStatusNt(),vObject.getUserStatus(),vObject.getUserStatusDate(),
+			vObject.getMaker(),vObject.getVerifier(),vObject.getInternalStatus(),vObject.getRecordIndicatorNt(),vObject.getRecordIndicator(), vObject.getFileNmae(),vObject.getEnableWidgets()};  
+		return getJdbcTemplate().update(query,args);
+	}
+	@Override
+	protected int doInsertionPend(VisionUsersVb vObject){
+		String query = "Insert Into VISION_USERS_PEND ( VISION_ID, USER_NAME, USER_LOGIN_ID, USER_EMAIL_ID, STF_COUNTRY, STF_LE_BOOK, STAFF_ID, LAST_ACTIVITY_DATE," +
+				"USER_GROUP_AT, USER_GROUP, USER_PROFILE_AT, USER_PROFILE, UPDATE_RESTRICTION, LEGAL_VEHICLE, COUNTRY," +
+				"LE_BOOK, REGION_PROVINCE, BUSINESS_GROUP, PRODUCT_SUPER_GROUP, OUC_ATTRIBUTE, SBU_CODE_AT,SBU_CODE," +
+				"PRODUCT_ATTRIBUTE, ACCOUNT_OFFICER, GCID_ACCESS, USER_STATUS_NT, USER_STATUS, USER_STATUS_DATE," +
+				"MAKER, VERIFIER, INTERNAL_STATUS, RECORD_INDICATOR_NT, RECORD_INDICATOR, DATE_LAST_MODIFIED, DATE_CREATION, FILE_NAME, ENABLE_WIDGETS)"+
+			"Values (?, ?, ?, ?, ?, ?, ?, CONVERT(datetime, ?, 103), ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ? ,?, ?, ?, ?, ?, ?, ?, CONVERT(datetime, ?, 103),?, ?, ?, ?, ?,GetDate(),GetDate(), ?)";
+		Object[] args = {vObject.getVisionId(),vObject.getUserName(),vObject.getUserLoginId(),vObject.getUserEmailId(),
+				vObject.getStfcountry(),vObject.getStfleBook(),vObject.getStaffId(),vObject.getLastActivityDate(),
+				vObject.getUserGroupAt(), vObject.getUserGroup(),vObject.getUserProfileAt(),vObject.getUserProfile(),
+				vObject.getUpdateRestriction(),vObject.getLegalVehicle(),vObject.getCountry(),vObject.getLeBook(),vObject.getRegionProvince(),vObject.getBusinessGroup(),
+				vObject.getProductSuperGroup(),vObject.getOucAttribute(),vObject.getSbuCodeAt(),vObject.getSbuCode(),vObject.getProductAttribute(),
+				vObject.getAccountOfficer(), vObject.getGcidAccess(), vObject.getUserStatusNt(),vObject.getUserStatus(),vObject.getUserStatusDate(),
+				vObject.getMaker(),vObject.getVerifier(),vObject.getInternalStatus(),vObject.getRecordIndicatorNt(),vObject.getRecordIndicator(), vObject.getFileNmae(),vObject.getEnableWidgets()};  
+		return getJdbcTemplate().update(query,args);
+	}
+	@Override
+	protected int doInsertionPendWithDc(VisionUsersVb vObject){
+		String query = "Insert Into VISION_USERS_PEND ( VISION_ID, USER_NAME, USER_LOGIN_ID, USER_EMAIL_ID, STF_COUNTRY, STF_LE_BOOK, STAFF_ID, LAST_ACTIVITY_DATE," +
+				"USER_GROUP_AT, USER_GROUP, USER_PROFILE_AT, USER_PROFILE, UPDATE_RESTRICTION, LEGAL_VEHICLE, COUNTRY," +
+				"LE_BOOK, REGION_PROVINCE, BUSINESS_GROUP, PRODUCT_SUPER_GROUP, OUC_ATTRIBUTE, SBU_CODE_AT,SBU_CODE," +
+				"PRODUCT_ATTRIBUTE, ACCOUNT_OFFICER, GCID_ACCESS, USER_STATUS_NT, USER_STATUS, USER_STATUS_DATE," +
+				"MAKER, VERIFIER, INTERNAL_STATUS, RECORD_INDICATOR_NT, RECORD_INDICATOR, DATE_LAST_MODIFIED, DATE_CREATION, FILE_NAME, ENABLE_WIDGETS)"+
+			"Values (?, ?, ?, ?, ?, ?, ?, CONVERT(datetime, ?, 103), ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ? ,?, ?, ?, ?, ?, ?, ?, CONVERT(datetime, ?, 103),?, ?, ?, ?, ?,GetDate(),CONVERT(datetime, ?, 103), ?, ?)";
+		Object[] args = {vObject.getVisionId(),vObject.getUserName(),vObject.getUserLoginId(),vObject.getUserEmailId(),
+				vObject.getStfcountry(),vObject.getStfleBook(),vObject.getStaffId(),vObject.getLastActivityDate(),
+				vObject.getUserGroupAt(), vObject.getUserGroup(),vObject.getUserProfileAt(),vObject.getUserProfile(),
+				vObject.getUpdateRestriction(),vObject.getLegalVehicle(),vObject.getCountry(),vObject.getLeBook(),vObject.getRegionProvince(),vObject.getBusinessGroup(),
+				vObject.getProductSuperGroup(),vObject.getOucAttribute(),vObject.getSbuCodeAt(),vObject.getSbuCode(),vObject.getProductAttribute(),
+				vObject.getAccountOfficer(), vObject.getGcidAccess(), vObject.getUserStatusNt(),vObject.getUserStatus(),vObject.getUserStatusDate(),
+				vObject.getMaker(),vObject.getVerifier(),vObject.getInternalStatus(),vObject.getRecordIndicatorNt(),vObject.getRecordIndicator(),vObject.getDateCreation(), vObject.getFileNmae(),vObject.getEnableWidgets()};  
+		return getJdbcTemplate().update(query,args);
+	}
+	@Override
+	protected int doUpdateAppr(VisionUsersVb vObject){
+		String query = "Update VISION_USERS Set USER_LOGIN_ID = ?, USER_NAME = ?, USER_EMAIL_ID = ?, STF_COUNTRY=?, STF_LE_BOOK=?, STAFF_ID = ?," +
+				"LAST_ACTIVITY_DATE = CONVERT(datetime, ?, 103)," +
+				"LEGAL_VEHICLE = ?, COUNTRY = ?, LE_BOOK = ?, REGION_PROVINCE = ?, BUSINESS_GROUP = ?, PRODUCT_SUPER_GROUP = ?, " +
+				"USER_GROUP_AT = ?, USER_GROUP = ?, USER_PROFILE_AT = ?, USER_PROFILE = ?, UPDATE_RESTRICTION = ?," +
+				"OUC_ATTRIBUTE = ?, GCID_ACCESS = ?, SBU_CODE_AT = ?, SBU_CODE = ?, PRODUCT_ATTRIBUTE = ?, ACCOUNT_OFFICER = ?," +
+				"USER_STATUS_NT = ?, USER_STATUS = ?, USER_STATUS_DATE = CONVERT(datetime, ?, 103)," +
+				"MAKER = ?, VERIFIER = ?, INTERNAL_STATUS = ?, RECORD_INDICATOR_NT = ?, RECORD_INDICATOR = ?,DATE_LAST_MODIFIED = GetDate(), FILE_NAME = ?, ENABLE_WIDGETS = ? " +
+				" Where VISION_ID = ?";
+		Object[] args = {vObject.getUserLoginId(),vObject.getUserName(),vObject.getUserEmailId(),vObject.getStfcountry(),vObject.getStfleBook(),vObject.getStaffId(),vObject.getLastActivityDate(),vObject.getLegalVehicle(),
+				vObject.getCountry(),vObject.getLeBook(),vObject.getRegionProvince(),vObject.getBusinessGroup(),vObject.getProductSuperGroup(),
+				vObject.getUserGroupAt(), vObject.getUserGroup(),vObject.getUserProfileAt(),vObject.getUserProfile(),vObject.getUpdateRestriction(),
+				vObject.getOucAttribute(), vObject.getGcidAccess(), vObject.getSbuCodeAt(),vObject.getSbuCode(),vObject.getProductAttribute(),
+				vObject.getAccountOfficer(), vObject.getUserStatusNt(),vObject.getUserStatus(),vObject.getUserStatusDate(),
+				vObject.getMaker(),vObject.getVerifier(),vObject.getInternalStatus(),vObject.getRecordIndicatorNt(),
+				vObject.getRecordIndicator(), vObject.getFileNmae(),vObject.getEnableWidgets(), vObject.getVisionId()};
+		return getJdbcTemplate().update(query,args);
+	}
+	@Override
+	protected int doUpdatePend(VisionUsersVb vObject){
+		String query = "Update VISION_USERS_PEND Set USER_LOGIN_ID = ?, USER_NAME = ?, USER_EMAIL_ID = ?,STF_COUNTRY=?, STF_LE_BOOK=?, STAFF_ID = ?," +
+			"LAST_ACTIVITY_DATE = CONVERT(datetime, ?, 103)," +
+			"LEGAL_VEHICLE = ?,COUNTRY = ?, LE_BOOK = ?, REGION_PROVINCE = ?, BUSINESS_GROUP = ?, PRODUCT_SUPER_GROUP = ?, " +
+			"USER_GROUP_AT = ?, USER_GROUP = ?, USER_PROFILE_AT = ?, USER_PROFILE = ?, UPDATE_RESTRICTION = ?," +
+			"OUC_ATTRIBUTE = ?, GCID_ACCESS = ?, SBU_CODE_AT = ?, SBU_CODE = ?, PRODUCT_ATTRIBUTE = ?, ACCOUNT_OFFICER = ?," +
+			"USER_STATUS_NT = ?, USER_STATUS = ?, USER_STATUS_DATE = CONVERT(datetime, ?, 103)," +
+			"MAKER = ?, VERIFIER = ?, INTERNAL_STATUS = ?, RECORD_INDICATOR_NT = ?, RECORD_INDICATOR = ?,DATE_LAST_MODIFIED = GetDate(), FILE_NAME = ?,ENABLE_WIDGETS=? " +
+			" Where VISION_ID = ?";
+		Object[] args = {vObject.getUserLoginId(),vObject.getUserName(),vObject.getUserEmailId(),vObject.getStfcountry(),vObject.getStfleBook(),vObject.getStaffId(),
+			vObject.getLastActivityDate(), vObject.getLegalVehicle(),vObject.getCountry(), vObject.getLeBook(),vObject.getRegionProvince(),vObject.getBusinessGroup(),
+			vObject.getProductSuperGroup(), vObject.getUserGroupAt(), vObject.getUserGroup(), vObject.getUserProfileAt(), vObject.getUserProfile(),
+			vObject.getUpdateRestriction(), vObject.getOucAttribute(), vObject.getGcidAccess(), vObject.getSbuCodeAt(),vObject.getSbuCode(),vObject.getProductAttribute(),
+			vObject.getAccountOfficer(), vObject.getUserStatusNt(),vObject.getUserStatus(),vObject.getUserStatusDate(),
+			vObject.getMaker(),vObject.getVerifier(),vObject.getInternalStatus(),vObject.getRecordIndicatorNt(),
+			vObject.getRecordIndicator(),vObject.getFileNmae(),vObject.getEnableWidgets(), vObject.getVisionId()};
+		return getJdbcTemplate().update(query,args);				
+	}
+	@Override
+	protected int doDeleteAppr(VisionUsersVb vObject){
+		String query = "Delete From VISION_USERS Where VISION_ID = ?";
+		Object[] args = {vObject.getVisionId()};
+		return getJdbcTemplate().update(query,args);
+	}
+	@Override
+	protected int deletePendingRecord(VisionUsersVb vObject){
+		String query = "Delete From VISION_USERS_PEND Where VISION_ID = ?";
+		Object[] args = {vObject.getVisionId()};
+		return getJdbcTemplate().update(query,args);
+	}
+	@Override
+	protected String frameErrorMessage(VisionUsersVb vObject, String strOperation){
+		// specify all the key fields and their values first
+		String strErrMsg = new String("");
+		try{
+			strErrMsg =  strErrMsg + "VISION_ID: " + vObject.getVisionId();
+			// Now concatenate the error message that has been sent
+			if ("Approve".equalsIgnoreCase(strOperation))
+				strErrMsg = strErrMsg + " failed during approve Operation. Bulk Approval aborted !!";
+			else
+				strErrMsg = strErrMsg + " failed during reject Operation. Bulk Rejection aborted !!";
+		}catch(Exception ex){
+			strErrorDesc = ex.getMessage();
+			strErrMsg = strErrMsg + strErrorDesc;
+			logger.error(strErrMsg, ex);
+		}
+		// Return back the error message string
+		return strErrMsg;
+	}	
+	@Override
+	protected String getAuditString(VisionUsersVb vObject){
+		StringBuffer strAudit = new StringBuffer("");
+
+		strAudit.append(vObject.getVisionId());
+		strAudit.append("!|#");
+		if(vObject.getUserName() != null && !vObject.getUserName().equalsIgnoreCase(""))
+			strAudit.append(vObject.getUserName().trim());
+		else
+			strAudit.append("NULL");
+		strAudit.append("!|#");
+
+		if(vObject.getUserLoginId() != null && !vObject.getUserLoginId().equalsIgnoreCase(""))
+			strAudit.append(vObject.getUserLoginId().trim());
+		else
+			strAudit.append("NULL");
+		strAudit.append("!|#");
+
+		if(vObject.getUserEmailId() != null && !vObject.getUserEmailId().equalsIgnoreCase("") )
+			strAudit.append(vObject.getUserEmailId().trim());
+		else
+			strAudit.append("NULL");
+		strAudit.append("!|#");
+		if(vObject.getStfcountry() != null && !vObject.getStfcountry().equalsIgnoreCase(""))
+			strAudit.append(vObject.getStfcountry().trim());
+		else
+			strAudit.append("NULL");
+		strAudit.append("!|#");
+
+		if(vObject.getStfleBook() != null && !vObject.getStfleBook().equalsIgnoreCase(""))
+			strAudit.append(vObject.getStfleBook().trim());
+		else
+			strAudit.append("NULL");
+		strAudit.append("!|#");
+		if(vObject.getStaffId() != null && !vObject.getStaffId().equalsIgnoreCase(""))
+			strAudit.append(vObject.getStaffId().trim());
+		else
+			strAudit.append("NULL");
+		strAudit.append("!|#");
+
+		if(vObject.getStaffName() != null && !vObject.getStaffName().equalsIgnoreCase(""))
+			strAudit.append(vObject.getStaffName().trim());
+		else
+			strAudit.append("NULL");
+		strAudit.append("!|#");
+
+		if(vObject.getLastActivityDate() != null && !vObject.getLastActivityDate().equalsIgnoreCase(""))
+			strAudit.append(vObject.getLastActivityDate().trim());
+		else
+			strAudit.append("NULL");
+		strAudit.append("!|#");
+
+		strAudit.append(vObject.getUserGroupAt());
+		strAudit.append("!|#");
+		if(vObject.getUserGroup() != null && !vObject.getUserGroup().equalsIgnoreCase(""))
+			strAudit.append(vObject.getUserGroup().trim());
+		else
+			strAudit.append("NULL");
+		strAudit.append("!|#");
+
+		strAudit.append(vObject.getUserProfileAt());
+		strAudit.append("!|#");
+		if(vObject.getUserProfile() != null && !vObject.getUserProfile().equalsIgnoreCase(""))
+			strAudit.append(vObject.getUserProfile().trim());
+		else
+			strAudit.append("NULL");
+		strAudit.append("!|#");
+
+		if(vObject.getUpdateRestriction().equalsIgnoreCase("Y") || vObject.getUpdateRestriction().equalsIgnoreCase("N") 
+				&& !vObject.getUpdateRestriction().equalsIgnoreCase(""))
+			strAudit.append(vObject.getUpdateRestriction().trim());
+		else
+			strAudit.append("NULL");
+		strAudit.append("!|#");
+
+		if(vObject.getCountry() != null && !vObject.getCountry().equalsIgnoreCase(""))
+			strAudit.append(vObject.getCountry().trim());
+		else
+			strAudit.append("NULL");
+		strAudit.append("!|#");
+
+		if(vObject.getLeBook() != null && !vObject.getLeBook().equalsIgnoreCase(""))
+			strAudit.append(vObject.getLeBook().trim());
+		else
+			strAudit.append("NULL");
+		strAudit.append("!|#");
+
+		if(vObject.getRegionProvince() != null && !vObject.getRegionProvince().equalsIgnoreCase(""))
+			strAudit.append(vObject.getRegionProvince().trim());
+		else
+			strAudit.append("NULL");
+		strAudit.append("!|#");
+
+		if(vObject.getBusinessGroup() != null && !vObject.getBusinessGroup().equalsIgnoreCase(""))
+			strAudit.append(vObject.getBusinessGroup().trim());
+		else
+			strAudit.append("NULL");
+		strAudit.append("!|#");
+
+		if(vObject.getProductSuperGroup() != null && !vObject.getProductSuperGroup().equalsIgnoreCase(""))
+			strAudit.append(vObject.getProductSuperGroup().trim());
+		else
+			strAudit.append("NULL");
+		strAudit.append("!|#");
+
+		if(vObject.getOucAttribute() != null && !vObject.getOucAttribute().equalsIgnoreCase(""))
+			strAudit.append(vObject.getOucAttribute().trim());
+		else
+			strAudit.append("NULL");
+		strAudit.append("!|#");
+		strAudit.append(vObject.getSbuCodeAt());
+		strAudit.append("!|#");
+		
+		if(vObject.getSbuCode() != null && !vObject.getSbuCode().equalsIgnoreCase(""))
+			strAudit.append(vObject.getSbuCode().trim());
+		else
+			strAudit.append("NULL");
+		strAudit.append("!|#");
+
+		if(vObject.getProductAttribute() != null && !vObject.getProductAttribute().equalsIgnoreCase(""))
+			strAudit.append(vObject.getProductAttribute().trim());
+		else
+			strAudit.append("NULL");
+		strAudit.append("!|#");
+
+		if(vObject.getAccountOfficer() != null && !vObject.getAccountOfficer().equalsIgnoreCase(""))
+			strAudit.append(vObject.getAccountOfficer().trim());
+		else
+			strAudit.append("NULL");
+		strAudit.append("!|#");
+		if(vObject.getGcidAccess() != null && !vObject.getGcidAccess().equalsIgnoreCase(""))
+			strAudit.append(vObject.getGcidAccess().trim());
+		else
+			strAudit.append("NULL");
+		strAudit.append("!|#");
+		if(vObject.getLegalVehicle() != null && !vObject.getLegalVehicle().equalsIgnoreCase(""))
+			strAudit.append(vObject.getLegalVehicle().trim());
+		else
+			strAudit.append("NULL");
+		strAudit.append("!|#");		
+		strAudit.append(vObject.getUserStatusNt());
+		strAudit.append("!|#");
+		strAudit.append(vObject.getUserStatus());
+		strAudit.append("!|#");
+		if(vObject.getUserStatusDate() != null && !vObject.getUserStatusDate().equalsIgnoreCase(""))
+			strAudit.append(vObject.getUserStatusDate().trim());
+		else
+			strAudit.append("NULL");
+		strAudit.append("!|#");
+		strAudit.append(vObject.getRecordIndicatorNt());
+		strAudit.append("!|#");
+		if(vObject.getRecordIndicator()== -1)
+			vObject.setRecordIndicator(0);
+		strAudit.append(vObject.getRecordIndicator());
+		strAudit.append("!|#");
+
+		strAudit.append(vObject.getMaker());
+		strAudit.append("!|#");
+		strAudit.append(vObject.getVerifier());
+		strAudit.append("!|#");
+		if(vObject.getInternalStatus() != 0)
+			strAudit.append(vObject.getInternalStatus());
+		else
+			strAudit.append("NULL");
+		strAudit.append("!|#");
+
+		if(vObject.getDateLastModified() != null && !vObject.getDateLastModified().equalsIgnoreCase(""))
+			strAudit.append(vObject.getDateLastModified().trim());
+		else
+			strAudit.append("NULL");
+		strAudit.append("!|#");
+
+		if(vObject.getDateCreation() != null && !vObject.getDateCreation().equalsIgnoreCase(""))
+			strAudit.append(vObject.getDateCreation().trim());
+		else
+			strAudit.append("NULL");
+		strAudit.append("!|#");
+		return strAudit.toString();
+	}	
+	@Override
+	protected void setServiceDefaults(){
+		serviceName = "VisionUsers";
+		serviceDesc = CommonUtils.getResourceManger().getString("VisionUsers");
+		tableName = "VISION_USERS";
+		childTableName = "VISION_USERS";
+		intCurrentUserId = SessionContextHolder.getContext().getVisionId();
+	}
+	@Override
+	public void setApplicationContext(ApplicationContext arg0)
+			throws BeansException {
+		applicationContext=arg0;
+		
+	}
+	private int doUpdateImage(VisionUsersVb vObject){
+		String query = "Update VISION_USERS Set USER_PHOTO = (select USER_PHOTO from VISION_USERS_PEND where VISION_ID ="+vObject.getVisionId()+") "+
+				" Where VISION_ID = ?";
+		Object[] args = {vObject.getVisionId()};
+		return getJdbcTemplate().update(query,args);
+	}	
+	@Override
+	protected ExceptionCode doInsertApprRecordForNonTrans(VisionUsersVb vObject) throws RuntimeCustomException {
+		List<VisionUsersVb> collTemp = null;
+		ExceptionCode exceptionCode = null;
+		strCurrentOperation = "Add";
+		strApproveOperation ="Add";		
+		setServiceDefaults();
+		if("RUNNING".equalsIgnoreCase(getBuildStatus(vObject))){
+			exceptionCode = getResultObject(Constants.BUILD_IS_RUNNING);
+			throw buildRuntimeCustomException(exceptionCode);
+		}
+		vObject.setMaker(getIntCurrentUserId());
+		collTemp = selectApprovedRecord(vObject);
+		if (collTemp == null){
+			logger.error("Collection is null for Select Approved Record");
+			exceptionCode = getResultObject(Constants.ERRONEOUS_OPERATION);
+			throw buildRuntimeCustomException(exceptionCode);
+		}
+		// If record already exists in the approved table, reject the addition
+		if (collTemp.size() > 0 ){
+			int intStaticDeletionFlag = getStatus(((ArrayList<VisionUsersVb>)collTemp).get(0));
+			if (intStaticDeletionFlag == Constants.PASSIVATE){
+				logger.error("Collection size is greater than zero - Duplicate record found, but inactive");
+				exceptionCode = getResultObject(Constants.RECORD_ALREADY_PRESENT_BUT_INACTIVE);
+				throw buildRuntimeCustomException(exceptionCode);
+			}else{
+				logger.error("Collection size is greater than zero - Duplicate record found");
+				exceptionCode = getResultObject(Constants.DUPLICATE_KEY_INSERTION);
+				throw buildRuntimeCustomException(exceptionCode);
+			}
+		}
+		// Try inserting the record
+		vObject.setRecordIndicator(Constants.STATUS_ZERO);
+		vObject.setVerifier(getIntCurrentUserId());
+		retVal = doInsertionAppr(vObject);
+		if (retVal != Constants.SUCCESSFUL_OPERATION){
+			exceptionCode = getResultObject(retVal);
+			throw buildRuntimeCustomException(exceptionCode);
+		}
+		if(vObject.getFile() != null && vObject.isProilePictureChange()){
+			PreparedStatement pstmt;
+			try
+            {
+					InputStream fis = vObject.getFile().getInputStream();
+                    String query = ("update VISION_USERS set USER_PHOTO =  ?  where VISION_ID=?");
+                    pstmt = getConnection().prepareStatement(query);
+                    // Method used to insert a stream of bytes
+                    pstmt.setBinaryStream(1, fis);
+                    pstmt.setInt(2, vObject.getVisionId());
+                    pstmt.executeUpdate();
+
+			}catch(Exception ex){
+				strErrorDesc = ex.getMessage();
+				strErrorDesc = parseErrorMsg(ex);
+				exceptionCode = getResultObject(Constants.WE_HAVE_ERROR_DESCRIPTION);
+				throw buildRuntimeCustomException(exceptionCode);				
+			}
+		}		
+		String systemDate = getSystemDate();
+		vObject.setDateLastModified(systemDate);
+		vObject.setDateCreation(systemDate);
+		exceptionCode = writeAuditLog(vObject, null);
+		if(exceptionCode.getErrorCode() != Constants.SUCCESSFUL_OPERATION){
+			exceptionCode = getResultObject(Constants.AUDIT_TRAIL_ERROR);
+			throw buildRuntimeCustomException(exceptionCode);
+		}
+		return exceptionCode;
+	}
+	@Override
+	protected ExceptionCode doUpdateApprRecordForNonTrans(VisionUsersVb vObject) throws RuntimeCustomException  {
+		List<VisionUsersVb> collTemp = null;
+		VisionUsersVb vObjectlocal = null;
+		ExceptionCode exceptionCode = null;
+		strApproveOperation ="Modify";
+		strErrorDesc  = "";
+		strCurrentOperation = "Modify";
+		setServiceDefaults();
+		vObject.setMaker(getIntCurrentUserId());
+		if("RUNNING".equalsIgnoreCase(getBuildStatus(vObject))){
+			exceptionCode = getResultObject(Constants.BUILD_IS_RUNNING);
+			throw buildRuntimeCustomException(exceptionCode);
+		}
+		collTemp = selectApprovedRecord(vObject);
+		if (collTemp == null){
+			exceptionCode = getResultObject(Constants.ERRONEOUS_OPERATION);
+			throw buildRuntimeCustomException(exceptionCode);
+		}
+		vObjectlocal = ((ArrayList<VisionUsersVb>)collTemp).get(0);
+		vObject.setDateCreation(vObjectlocal.getDateCreation());
+		// Even if record is not there in Appr. table reject the record
+		if (collTemp.size() == 0){
+			exceptionCode = getResultObject(Constants.ATTEMPT_TO_MODIFY_UNEXISTING_RECORD);
+			throw buildRuntimeCustomException(exceptionCode);
+		}
+		vObject.setRecordIndicator(Constants.STATUS_ZERO);
+		vObject.setVerifier(getIntCurrentUserId());
+		retVal = doUpdateAppr(vObject);
+		if (retVal != Constants.SUCCESSFUL_OPERATION){
+			exceptionCode = getResultObject(retVal);
+			throw buildRuntimeCustomException(exceptionCode);
+		}
+		if(vObject.getFile() != null && vObject.isProilePictureChange()){
+			PreparedStatement pstmt;
+			try
+            {
+					InputStream fis = vObject.getFile().getInputStream();
+                    String query = ("update VISION_USERS set USER_PHOTO =  ?  where VISION_ID=?");
+                    pstmt = getConnection().prepareStatement(query);
+                    // Method used to insert a stream of bytes
+                    pstmt.setBinaryStream(1, fis);
+                    pstmt.setInt(2, vObject.getVisionId());
+                    pstmt.executeUpdate();
+
+			}catch(Exception ex){
+				strErrorDesc = ex.getMessage();
+				strErrorDesc = parseErrorMsg(ex);
+				exceptionCode = getResultObject(Constants.WE_HAVE_ERROR_DESCRIPTION);
+				throw buildRuntimeCustomException(exceptionCode);				
+			}
+		}	
+		String systemDate = getSystemDate();
+		vObject.setDateLastModified(systemDate);
+		exceptionCode = writeAuditLog(vObject, vObjectlocal);
+		if(exceptionCode.getErrorCode() != Constants.SUCCESSFUL_OPERATION){
+			exceptionCode = getResultObject(Constants.AUDIT_TRAIL_ERROR);
+			throw buildRuntimeCustomException(exceptionCode);
+		}
+		return exceptionCode;
+	}
+	@Override
+	protected ExceptionCode doInsertRecordForNonTrans(VisionUsersVb vObject) throws RuntimeCustomException{
+		List<VisionUsersVb> collTemp = null;
+		ExceptionCode exceptionCode = null;
+		strApproveOperation ="Add";
+		strErrorDesc  = "";
+		strCurrentOperation = "Add";
+		setServiceDefaults();
+		vObject.setMaker(getIntCurrentUserId());
+		collTemp = selectApprovedRecord(vObject);
+		if (collTemp == null){
+			logger.error("Collection is null for Select Approved Record");
+			exceptionCode = getResultObject(Constants.ERRONEOUS_OPERATION);
+			throw buildRuntimeCustomException(exceptionCode);
+		}
+		// If record already exists in the approved table, reject the addition
+		if (collTemp.size() > 0 ){
+			int staticDeletionFlag = getStatus(((ArrayList<VisionUsersVb>)collTemp).get(0));
+			if (staticDeletionFlag == Constants.PASSIVATE){
+				logger.info("Collection size is greater than zero - Duplicate record found, but inactive");
+				exceptionCode = getResultObject(Constants.RECORD_ALREADY_PRESENT_BUT_INACTIVE);
+				throw buildRuntimeCustomException(exceptionCode);
+			}
+			else
+			{
+				logger.info("Collection size is greater than zero - Duplicate record found");
+				exceptionCode = getResultObject(Constants.DUPLICATE_KEY_INSERTION);
+				throw buildRuntimeCustomException(exceptionCode);
+			}
+		}
+
+		// Try to see if the record already exists in the pending table, but not in approved table
+		collTemp = null;
+		collTemp = doSelectPendingRecord(vObject);
+
+		// The collTemp variable could not be null.  If so, there is no problem fetching data
+		// return back error code to calling routine
+		if (collTemp == null){
+			exceptionCode = getResultObject(Constants.ERRONEOUS_OPERATION);
+			throw buildRuntimeCustomException(exceptionCode);
+		}
+
+		// if record already exists in pending table, modify the record
+		if (collTemp.size() > 0){
+			VisionUsersVb vObjectLocal = ((ArrayList<VisionUsersVb>)collTemp).get(0);
+			if (vObjectLocal.getRecordIndicator() == Constants.STATUS_INSERT){
+				exceptionCode = getResultObject(Constants.PENDING_FOR_ADD_ALREADY);
+				throw buildRuntimeCustomException(exceptionCode);
+			}
+			exceptionCode = getResultObject(Constants.ERRONEOUS_OPERATION);
+			throw buildRuntimeCustomException(exceptionCode);
+		}else{
+			// Try inserting the record
+			vObject.setVerifier(0);
+			vObject.setRecordIndicator(Constants.STATUS_INSERT);
+			retVal = doInsertionPend(vObject);
+			if (retVal != Constants.SUCCESSFUL_OPERATION){
+				exceptionCode = getResultObject(retVal);
+				throw buildRuntimeCustomException(exceptionCode);
+			}
+			if(vObject.getFile() != null && vObject.isProilePictureChange()){
+				PreparedStatement pstmt;
+				try
+                {
+						InputStream fis = vObject.getFile().getInputStream();
+                        String query = ("update VISION_USERS_PEND set USER_PHOTO =  ?  where VISION_ID=?");
+                        pstmt = getConnection().prepareStatement(query);
+                        // Method used to insert a stream of bytes
+                        pstmt.setBinaryStream(1, fis);
+                        pstmt.setInt(2, vObject.getVisionId());
+                        pstmt.executeUpdate();
+ 
+				}catch(Exception ex){
+					strErrorDesc = ex.getMessage();
+					strErrorDesc = parseErrorMsg(ex);
+					exceptionCode = getResultObject(Constants.WE_HAVE_ERROR_DESCRIPTION);
+					throw buildRuntimeCustomException(exceptionCode);				
+				}
+			}
+			exceptionCode = getResultObject(retVal);
+			return exceptionCode;
+		}
+	}
+	@Override
+	protected ExceptionCode doUpdateRecordForNonTrans(VisionUsersVb vObject) throws RuntimeCustomException {
+		List<VisionUsersVb> collTemp = null;
+		VisionUsersVb vObjectlocal = null;
+		ExceptionCode exceptionCode =null;
+		strApproveOperation ="Modify";
+		strErrorDesc  = "";
+		strCurrentOperation = "Modify";
+		setServiceDefaults();
+		vObject.setMaker(getIntCurrentUserId());
+		// Search if record already exists in pending.  If it already exists, check for status
+		collTemp = doSelectPendingRecord(vObject);
+		if (collTemp == null){
+			exceptionCode = getResultObject(Constants.ERRONEOUS_OPERATION);
+			throw buildRuntimeCustomException(exceptionCode);
+		}
+		if (collTemp.size() > 0){
+			vObjectlocal = ((ArrayList<VisionUsersVb>)collTemp).get(0);
+
+			// Check if the record is pending for deletion. If so return the error
+			if (vObjectlocal.getRecordIndicator() == Constants.STATUS_DELETE){
+				exceptionCode = getResultObject(Constants.RECORD_PENDING_FOR_DELETION);
+				throw buildRuntimeCustomException(exceptionCode);
+			}
+			if (vObjectlocal.getRecordIndicator() == Constants.STATUS_INSERT){
+				vObject.setVerifier(0);
+				vObject.setRecordIndicator(Constants.STATUS_INSERT);
+				vObject.setDateCreation(vObjectlocal.getDateCreation());
+				retVal = doUpdatePend(vObject);
+			}else{
+				vObject.setVerifier(0);
+				vObject.setRecordIndicator(Constants.STATUS_UPDATE);
+				vObject.setDateCreation(vObjectlocal.getDateCreation());
+				retVal = doUpdatePend(vObject);
+			}
+			if (retVal != Constants.SUCCESSFUL_OPERATION){
+				exceptionCode = getResultObject(retVal);
+				throw buildRuntimeCustomException(exceptionCode);
+			}
+			if(vObject.getFile() != null && vObject.isProilePictureChange()){
+				PreparedStatement pstmt;
+				try
+                {
+						InputStream fis = vObject.getFile().getInputStream();
+                        String query = ("update VISION_USERS_PEND set USER_PHOTO =  ?  where VISION_ID=?");
+                        pstmt = getConnection().prepareStatement(query);
+                        // Method used to insert a stream of bytes
+                        pstmt.setBinaryStream(1, fis);
+                        pstmt.setInt(2, vObject.getVisionId());
+                        pstmt.executeUpdate();
+ 
+				}catch(Exception ex){
+					strErrorDesc = ex.getMessage();
+					strErrorDesc = parseErrorMsg(ex);
+					exceptionCode = getResultObject(Constants.WE_HAVE_ERROR_DESCRIPTION);
+					throw buildRuntimeCustomException(exceptionCode);				
+				}
+			}			
+			return getResultObject(Constants.SUCCESSFUL_OPERATION);
+		}else{
+			collTemp = null;
+			collTemp = selectApprovedRecord(vObject);
+
+			if (collTemp == null){
+				exceptionCode = getResultObject(Constants.ERRONEOUS_OPERATION);
+				throw buildRuntimeCustomException(exceptionCode);
+			}
+
+			// Even if record is not there in Appr. table reject the record
+			if (collTemp.size() == 0){
+				exceptionCode = getResultObject(Constants.ATTEMPT_TO_MODIFY_UNEXISTING_RECORD);
+				throw buildRuntimeCustomException(exceptionCode);
+			}
+			//This is required for Audit Trail.
+			if (collTemp.size() > 0){
+				vObjectlocal = ((ArrayList<VisionUsersVb>)collTemp).get(0);
+				vObject.setDateCreation(vObjectlocal.getDateCreation());
+			}
+		    vObject.setDateCreation(vObjectlocal.getDateCreation());
+		 // Record is there in approved, but not in pending.  So add it to pending
+		    vObject.setVerifier(0);
+		    vObject.setRecordIndicator(Constants.STATUS_UPDATE);
+		    retVal = doInsertionPendWithDc(vObject);
+			if (retVal != Constants.SUCCESSFUL_OPERATION){
+				exceptionCode = getResultObject(retVal);
+				throw buildRuntimeCustomException(exceptionCode);
+			}
+			if(vObject.getFile() != null && vObject.isProilePictureChange()){
+				/*try{
+					String query = "SELECT USER_PHOTO FROM VISION_USERS_PEND where VISION_ID=?  FOR UPDATE";
+					Object[] args =new Object[]{ vObject.getVisionId()}; 
+					PreparedStatement ps= getConnection().prepareStatement(query);
+					ps.setInt(1, vObject.getVisionId());
+					ResultSet rs = ps.executeQuery();
+			        int chunkSize;
+			        byte[] binaryBuffer;
+			        long position;
+			        int bytesRead = 0;
+			        int bytesWritten = 0;
+					if(rs.next()){
+						BLOB blob = (BLOB) rs.getBlob(1);
+						InputStream fis = vObject.getFile().getInputStream();
+					
+			            chunkSize = blob.getChunkSize();
+			            binaryBuffer = new byte[chunkSize];
+			            
+			            position = 1;
+			            while ((bytesRead = fis.read(binaryBuffer)) != -1) {
+			                bytesWritten = blob.putBytes(position, binaryBuffer, bytesRead);
+			                position        += bytesRead;
+			            }	            
+			            fis.close();
+					}*/
+				PreparedStatement pstmt;
+				try
+                {
+						InputStream fis = vObject.getFile().getInputStream();
+                        String query = ("update VISION_USERS_PEND set USER_PHOTO =  ?  where VISION_ID=?");
+                        pstmt = getConnection().prepareStatement(query);
+                        // Method used to insert a stream of bytes
+                        pstmt.setBinaryStream(1, fis);
+                        pstmt.setInt(2, vObject.getVisionId());
+                        pstmt.executeUpdate();
+ 
+				}catch(Exception ex){
+					strErrorDesc = ex.getMessage();
+					strErrorDesc = parseErrorMsg(ex);
+					exceptionCode = getResultObject(Constants.WE_HAVE_ERROR_DESCRIPTION);
+					throw buildRuntimeCustomException(exceptionCode);				
+				}
+			}			
+			return getResultObject(Constants.SUCCESSFUL_OPERATION);
+		}
+	}
+	@Override
+	public ExceptionCode doApproveRecord(VisionUsersVb vObject, boolean staticDelete) throws RuntimeCustomException {
+		VisionUsersVb oldContents = null;
+		VisionUsersVb vObjectlocal = null;
+		List<VisionUsersVb> collTemp = null;
+		ExceptionCode exceptionCode = null;
+		strCurrentOperation = "Approve";
+		setServiceDefaults();
+		try {
+			if("RUNNING".equalsIgnoreCase(getBuildStatus(vObject))){
+				exceptionCode = getResultObject(Constants.BUILD_IS_RUNNING_APPROVE);
+				throw buildRuntimeCustomException(exceptionCode);
+			}
+			// See if such a pending request exists in the pending table
+			vObject.setVerifier(getIntCurrentUserId());
+			vObject.setRecordIndicator(Constants.STATUS_ZERO);
+			collTemp = doSelectPendingRecord(vObject);
+			if (collTemp == null){
+				exceptionCode = getResultObject(Constants.ERRONEOUS_OPERATION);
+				throw buildRuntimeCustomException(exceptionCode);
+			}
+
+			if (collTemp.size() == 0){
+				exceptionCode = getResultObject(Constants.NO_SUCH_PENDING_RECORD);
+				throw buildRuntimeCustomException(exceptionCode);
+			}
+
+			vObjectlocal = ((ArrayList<VisionUsersVb>)collTemp).get(0);
+
+			if (vObjectlocal.getMaker() == getIntCurrentUserId()){
+				exceptionCode = getResultObject(Constants.MAKER_CANNOT_APPROVE);
+				throw buildRuntimeCustomException(exceptionCode);
+			}
+
+			// If it's NOT addition, collect the existing record contents from the
+			// Approved table and keep it aside, for writing audit information later.
+			if (vObjectlocal.getRecordIndicator() != Constants.STATUS_INSERT){
+				collTemp = selectApprovedRecord(vObject);
+				if (collTemp == null || collTemp.isEmpty()){
+					exceptionCode = getResultObject(Constants.ERRONEOUS_OPERATION);
+					throw buildRuntimeCustomException(exceptionCode);
+				}
+				oldContents = ((ArrayList<VisionUsersVb>)collTemp).get(0);
+			}
+
+			if (vObjectlocal.getRecordIndicator() == Constants.STATUS_INSERT){  // Add authorization
+				// Write the contents of the Pending table record to the Approved table
+				vObjectlocal.setRecordIndicator(Constants.STATUS_ZERO);
+				vObjectlocal.setVerifier(getIntCurrentUserId());
+				retVal = doInsertionAppr(vObjectlocal);
+				if (retVal != Constants.SUCCESSFUL_OPERATION){
+					exceptionCode = getResultObject(retVal);
+					throw buildRuntimeCustomException(exceptionCode);
+				}
+				doUpdateImage(vObject);
+				String systemDate = getSystemDate();
+				vObject.setDateLastModified(systemDate);
+				vObject.setDateCreation(systemDate);
+				strApproveOperation = "Add";
+			}else if (vObjectlocal.getRecordIndicator() == Constants.STATUS_UPDATE){ // Modify authorization
+			
+				collTemp = selectApprovedRecord(vObject);
+				if (collTemp == null || collTemp.isEmpty()){
+					exceptionCode = getResultObject(Constants.ERRONEOUS_OPERATION);
+					throw buildRuntimeCustomException(exceptionCode);
+				}	
+
+				// If record already exists in the approved table, reject the addition
+				if (collTemp.size() > 0 ){
+					//retVal = doUpdateAppr(vObjectlocal, MISConstants.ACTIVATE);
+					vObjectlocal.setVerifier(getIntCurrentUserId());
+					vObjectlocal.setRecordIndicator(Constants.STATUS_ZERO);
+					retVal = doUpdateAppr(vObjectlocal);
+				}
+				// Modify the existing contents of the record in Approved table
+				if (retVal != Constants.SUCCESSFUL_OPERATION){
+					exceptionCode = getResultObject(retVal);
+					throw buildRuntimeCustomException(exceptionCode);
+				}
+				doUpdateImage(vObject);
+				String systemDate = getSystemDate();
+				vObject.setDateLastModified(systemDate);
+				// Set the current operation to write to audit log
+				strApproveOperation = "Modify";
+			}
+			else if (vObjectlocal.getRecordIndicator() == Constants.STATUS_DELETE){ // Delete authorization
+				if(staticDelete){
+					// Update the existing record status in the Approved table to delete 
+					setStatus(vObjectlocal, Constants.PASSIVATE);
+					vObjectlocal.setRecordIndicator(Constants.STATUS_ZERO);
+					vObjectlocal.setVerifier(getIntCurrentUserId());
+					retVal = doUpdateAppr(vObjectlocal);
+					if (retVal != Constants.SUCCESSFUL_OPERATION){
+						exceptionCode = getResultObject(retVal);
+						throw buildRuntimeCustomException(exceptionCode);
+					}
+					setStatus(vObject, Constants.PASSIVATE);
+					String systemDate = getSystemDate();
+					vObject.setDateLastModified(systemDate);
+
+				}else{
+					// Delete the existing record from the Approved table 
+					retVal = doDeleteAppr(vObjectlocal);
+					if (retVal != Constants.SUCCESSFUL_OPERATION){
+						exceptionCode = getResultObject(retVal);
+						throw buildRuntimeCustomException(exceptionCode);
+					}
+					String systemDate = getSystemDate();
+					vObject.setDateLastModified(systemDate);
+				}
+				// Set the current operation to write to audit log
+				strApproveOperation = "Delete";
+			}
+			else{
+				exceptionCode = getResultObject(Constants.INVALID_STATUS_FLAG_IN_DATABASE);
+				throw buildRuntimeCustomException(exceptionCode);
+			}	     
+
+			// Delete the record from the Pending table
+			retVal = deletePendingRecord(vObjectlocal);
+
+			if (retVal != Constants.SUCCESSFUL_OPERATION){
+				exceptionCode = getResultObject(retVal);
+				throw buildRuntimeCustomException(exceptionCode);
+			}
+
+			// Set the internal status to Approved
+			vObject.setInternalStatus(0);
+			vObject.setRecordIndicator(Constants.STATUS_ZERO);
+			if (vObjectlocal.getRecordIndicator() == Constants.STATUS_DELETE && !staticDelete){
+				exceptionCode = writeAuditLog(null, oldContents);
+				vObject.setRecordIndicator(-1);
+			}
+			else
+				exceptionCode = writeAuditLog(vObjectlocal, oldContents);
+
+			if(exceptionCode.getErrorCode() != Constants.SUCCESSFUL_OPERATION){
+				exceptionCode = getResultObject(Constants.AUDIT_TRAIL_ERROR);
+				throw buildRuntimeCustomException(exceptionCode);
+			}
+			return getResultObject(Constants.SUCCESSFUL_OPERATION);
+		}catch (UncategorizedSQLException uSQLEcxception) {
+			strErrorDesc = parseErrorMsg(uSQLEcxception);
+			exceptionCode = getResultObject(Constants.WE_HAVE_ERROR_DESCRIPTION);
+			throw buildRuntimeCustomException(exceptionCode);
+		}catch(Exception ex){
+			logger.error("Error in Approve.",ex);
+			logger.error( ((vObject==null)? "vObject is Null":vObject.toString()));
+			strErrorDesc = ex.getMessage();
+			strErrorDesc = parseErrorMsg(ex);
+			exceptionCode = getResultObject(Constants.WE_HAVE_ERROR_DESCRIPTION);
+			throw buildRuntimeCustomException(exceptionCode);
+		}
+	}	
+}

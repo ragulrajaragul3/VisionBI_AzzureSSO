@@ -1,0 +1,844 @@
+<%@page import="com.vision.vb.MISFunctionsVb"%>
+<%@page import="org.apache.activemq.kaha.MapContainer"%>
+<%@page import="javax.swing.text.Document"%>
+<%@page import="com.vision.util.ValidationUtil"%>
+<%@include file="taglib_includes.jsp" %>
+<%@include file="MagnifierFunction.jsp"%>
+<%@page import="java.util.Map"%>
+<%@taglib uri="http://www.springframework.org/tags/form" prefix="form"%>
+<%@page import="com.vision.util.SpringBeanFinder"%>
+<%@page import="com.vision.vb.MISFunctionsVb"%>
+<%@page import="com.vision.vb.AlphaSubTabVb"%>
+<%@page import="com.vision.vb.NumSubTabVb"%>
+<%@page import="com.vision.exception.ExceptionCode"%>
+<%@page import="java.io.BufferedReader"%>
+<%@page import="java.io.File"%>
+<%@page import="java.io.FileReader"%>
+<%@include file="StringUtils.jsp"%>
+<%@ page errorPage="error.jsp" session="true" import="com.*, java.util.*, java.text.*"%>
+<%	/* JSP Variables Initialisation */
+  	String actionType = "Clear";
+	String tabActionType = "";
+  	String strMakerName       = "";
+  	String strResult = "";
+  	String strSeverity = "S";
+  	int Ctr =0;
+  	Boolean errorLable = false;
+	Map map = null;	
+  	String strVerifierName    = "";
+	ExceptionCode exceptionCode = null;
+	MISFunctionsVb misFunctionsVb = null;
+	NumSubTabVb vObjNumTab   = null;
+	AlphaSubTabVb vObjAlphaTab = null;
+	ArrayList dataSource= null;
+	HttpSession httpses = request.getSession();
+	int queryPopupLength = -1;
+	if(session.getAttribute("QueryPopupResult")!=null){
+		String listResult =(String) session.getAttribute("QueryPopupResult");
+		queryPopupLength = Integer.parseInt(listResult);
+	}
+	if("Clear".equalsIgnoreCase(actionType)){
+		misFunctionsVb = new MISFunctionsVb();
+	}
+	if(request.getAttribute("ExceptionCode")!=null){
+		exceptionCode = (ExceptionCode)request.getAttribute("ExceptionCode");
+		strResult = exceptionCode.getErrorMsg();
+		strResult = strResult.replace("'", "");
+		strResult = strResult.replace('"', ' ');
+		strResult = strResult.replaceAll("  ", "");
+		strResult = strResult.trim();
+		if(exceptionCode.getErrorCode() == 1){
+			strSeverity = "S";
+		}else{
+			strSeverity = "F";
+			if(strResult.indexOf("]; ORA-")>0)
+				strResult = strResult.substring(0, strResult.indexOf("]; ORA-"));
+		}
+		misFunctionsVb = (MISFunctionsVb)exceptionCode.getOtherInfo();
+		actionType = exceptionCode.getActionType();
+	}
+	if(request.getAttribute("QueryResults") != null){
+		List queryList = (ArrayList)request.getAttribute("QueryResults");
+		actionType = (String)queryList.get(0);
+		exceptionCode = (ExceptionCode)queryList.get(1);
+		tabActionType = (String)queryList.get(2);
+		misFunctionsVb = (MISFunctionsVb)exceptionCode.getOtherInfo();
+	}
+		String popup  ="";
+	String fromValue = misFunctionsVb.getFromMgtRef() == "0" ? "" : misFunctionsVb.getFromMgtRef();
+	String toValue = misFunctionsVb.getToMgtRef() == "0" ? "" : misFunctionsVb.getToMgtRef();
+
+	%>
+
+<script>
+var dbStatus = '<%=misFunctionsVb.getDbStatus()%>';
+screenVerificationReqd = '<%=misFunctionsVb.isVerificationRequired()%>';
+actionType = '<%=actionType%>';
+var varTabActionType = '<%=tabActionType%>';
+isTabScreen = true;
+actionSeverity = 'S';
+recordMaker = '<%=misFunctionsVb.getMaker()%>';
+recordIndicator = '<%=misFunctionsVb.getRecordIndicator()%>';
+actionSeverity = '<%=strSeverity%>';
+function fnClear(){
+$("#txtCsrfPreventionSalt").prop("disabled",false);
+	fnSubmitForm("clearMisFunction.html","frmMisFunction");
+}
+function fnMove(){
+	if(!fnValidateMove()){
+		return;
+	}
+	fnSubmitForm("moveMisFunction.html","frmMisFunction");
+}
+function fnCopy(){
+	if(!fnValidateCopy()){
+		return;
+	}
+	fnSubmitForm("copyMisFunction.html","frmMisFunction");
+}
+function fnDelete(){
+	if(!fnValidateDelete()){
+		return;
+	}
+	fnSubmitForm("deleteMisFunction.html","frmMisFunction");
+}
+function disableKeyFields(disableValue){}
+var ajx_req1;
+var tabs;
+function fnQuery(){
+	if(!fnValidateCopy()){
+		return;
+	}
+	fnSubmitForm("copyMisFunction.html","frmMisFunction");
+}
+function fnEnableMoveRow(){
+	$('#trMoveRange').css('visibility','visible');
+    if (document.frmMisFunction.strAll.disabled == false)
+   		document.frmMisFunction.strAll.checked = false;
+			document.frmMisFunction.strAll.value = "R";
+		document.getElementById("txtMoveStrRange").value="on";
+		document.getElementById("txtMoveStrRange").checked="checked";
+		document.frmMisFunction.fromMgtRef.value="";
+		document.frmMisFunction.toMgtRef.value="";
+}
+function fnDisableMoveRow(){
+	$('#trMoveRange').css('visibility','hidden');
+    /* if (document.frmMisFunction.strRange.disabled == false) */
+    	$('#txtMoveStrRange').val("");
+    	document.getElementById('txtMoveStrRange').checked = false;
+		/* document.frmMisFunction.strRange.checked = false;
+		document.frmMisFunction.strRange.value = ""; */
+		document.getElementById("txtMoveStrAll").value="A";
+		document.getElementById("txtMoveStrAll").checked="checked";
+		document.frmMisFunction.fromMgtRef.value="";
+		document.frmMisFunction.toMgtRef.value="";
+}
+function fnDeleteEnableMoveRow(){
+	$('#trDelete').css('visibility','visible');
+    if (document.frmMisFunction.strDltAll && document.frmMisFunction.strDltAll.disabled == false)
+   		document.frmMisFunction.strDltAll.checked = false;
+			document.frmMisFunction.strDltAll.value = "R";
+		document.getElementById("txtDeleteStrRange").value="on";
+		document.getElementById("txtDeleteStrRange").checked="checked";
+		document.getElementById("txtDeleteFromAllocationSeq").value="";
+		document.getElementById("txtDeleteToAllocationSeq").value="";
+}
+function fnDeleteDisableMoveRow(){
+	$('#trDelete').css('visibility','hidden');
+    if (document.frmMisFunction.strDeleteRange.disabled == false)
+   		document.frmMisFunction.strDeleteRange.checked = false;
+		document.frmMisFunction.strDeleteRange.value = "";
+		document.getElementById("txtDeleteStrAll").value="A";
+		document.getElementById("txtDeleteStrAll").checked="checked";
+		document.getElementById("txtDeleteFromAllocationSeq").value="";
+		document.getElementById("txtDeleteToAllocationSeq").value="";
+}
+function fnCopyEnableMoveRow(){
+	$('#trCopyRange').css('visibility','visible');
+    if (document.frmMisFunction.strCopyAll.disabled == false)
+   		document.frmMisFunction.strCopyAll.checked = false;
+			document.frmMisFunction.strCopyAll.value = "R";
+		document.getElementById("txtCopyStrRange").value="on";
+		document.getElementById("txtCopyStrRange").checked="checked";
+		document.getElementById("txtCopyFromAllocationSeq").value="";
+		document.getElementById("txtCopyToAllocationSeq").value="";
+}
+function fnCopyDisableMoveRow(){
+	$('#trCopyRange').css('visibility','hidden');
+    if (document.frmMisFunction.strCopyRange.disabled == false)
+   		document.frmMisFunction.strCopyRange.checked = false;
+		document.frmMisFunction.strCopyRange.value = "";
+		document.getElementById("txtCopyStrAll").value="A";
+		document.getElementById("txtCopyStrAll").checked="checked";
+		document.getElementById("txtCopyFromAllocationSeq").value="";
+		document.getElementById("txtCopyToAllocationSeq").value="";
+}
+function fnCheckAll(ctrlName){
+	if (document.frmMisFunction.chkMgtHeaders.disabled == false)
+		document.frmMisFunction.chkMgtHeaders.checked = document.getElementById(ctrlName).checked;
+	if(document.frmMisFunction.chkMgtBalances.disabled == false)
+		document.frmMisFunction.chkMgtBalances.checked = document.getElementById(ctrlName).checked;
+	if(document.frmMisFunction.chkMgtDetails.disabled == false)
+		document.frmMisFunction.chkMgtDetails.checked = document.getElementById(ctrlName).checked;
+	$('#trBalances').css('visibility','hidden');
+}
+function fnCheckDetails(ctrlName){
+	if(document.frmMisFunction.chkMgtDetails.disabled == false)
+		document.frmMisFunction.chkMgtDetails.checked = document.getElementById(ctrlName).checked;	
+	if(document.frmMisFunction.chkMgtBalances.disabled == false)
+		document.frmMisFunction.chkMgtBalances.checked = document.getElementById(ctrlName).checked;
+	$('#trBalances').css('visibility','hidden');
+}
+function fnCheckBalances(ctrlName){
+	if(document.frmMisFunction.chkMgtBalances.disabled == false){
+		document.frmMisFunction.chkMgtBalances.checked = document.getElementById(ctrlName).checked;
+	}
+	if(document.getElementById(ctrlName).checked && !document.frmMisFunction.chkMgtHeaders.checked && !document.frmMisFunction.chkMgtDetails.checked){
+		$('#trBalances').css('visibility','visible');
+	}else{
+		$('#trBalances').css('visibility','hidden');
+	}
+}
+function fnValidateMove(){
+	if(!stringHasValue(document.getElementById('txtYearMove').value)){
+		showAlert("<message:message code='year' javaScriptEscape='true' />", "<message:message code='alertpleaseEnterValueForYear' javaScriptEscape='true' />", 'error', 'txtYearMove');		
+		return false;
+	}
+	var minMonth= 0; 
+	var maxMonth = 12;
+	var minYear = 1900;
+	var maxYear = 2100;
+ 	if (document.getElementById('txtYearMove').value.length != 4 || parseInt(document.getElementById('txtYearMove').value) == 0 || parseInt(document.getElementById('txtYearMove').value) < minYear || parseInt(document.getElementById('txtYearMove').value) > maxYear){
+ 		document.getElementById('txtYearMove').value = "";
+ 		document.getElementById('txtYearMove').focus();
+ 		$.msgBox({
+		    title:"<message:message code='year' javaScriptEscape='true' />",
+		    content:"Please enter a valid 4 digit year between "+minYear+" and "+maxYear +" !",
+		    type:"error",
+		    afterClose: function() {document.getElementById('txtYearMove').focus();}
+		});
+		return false;
+	}
+ 	if (document.getElementById('txtMoveStrRange').checked == true){
+ 		if((document.getElementById('txtFromMgtRef').value == "")){
+ 			document.getElementById('txtFromMgtRef').focus();
+ 			showAlert("<message:message code='from' javaScriptEscape='true' />", "<message:message code='alertPleaseEnterValueFrom' javaScriptEscape='true' />", 'error', 'txtFromMgtRef');
+         return false;
+       }
+ 		if(document.getElementById('txtToMgtRef').value == ""){
+ 			showAlert("<message:message code='to' javaScriptEscape='true' />", "<message:message code='alertPleaseEnterValueTo' javaScriptEscape='true' />", 'error', 'txtToMgtRef');
+         return false;
+       }
+ 	   if(parseInt(document.getElementById('txtToMgtRef').value) <= parseInt(document.getElementById('txtFromMgtRef').value)){
+ 		 	showAlert("<message:message code='from' javaScriptEscape='true' />", "<message:message code='alertFromRangeMustBeLessThanToRange' javaScriptEscape='true' />", 'error', 'txtFromMgtRef');
+			return false;
+		}	
+    }
+	return true;
+}
+function fnErrorRecord(){
+	var queryString='';
+		queryString = $("#frmMisFunction").serialize();     
+		if(ajx_req1){
+ 	  		ajx_req1.abort();
+    	}
+ 	    fnScreenAudit("PoolCodes.htm", "ABCMENU", "ABCMENU");   ajx_req1= $.ajax({ url: 'MisFunctionsErrors.html',
+ 	    	 data:queryString,
+ 		 	 type: 'post',headers: {"Authorization": 'Bearer '+checkCookie("accessToken")+'!@#'+checkCookie("refreshToken")},
+ 		 	 beforeSend: function (){
+ 		 		document.getElementById('lightcontent').style.display='none';
+				document.getElementById('fadecontent').style.display='none';
+     			showProgressBar();
+  	  	     },complete: function (){
+	          	hideProgressBar();
+	          	document.getElementById('lightcontent').style.display='block';
+				document.getElementById('fadecontent').style.display='block';
+
+				 var w=$('#center').parent().width();
+				 var aw=(w-586)/2;
+				 $('.white_overlaycontent').css('top','5%');
+				 $('.white_overlaycontent').css('left',aw);
+				 $('.white_overlaycontent').css('right',aw);
+		 		 $('#lightcontent').css('width','586px');
+ 		     },
+ 		 	  success: function(output) {
+ 			 	 if(output!="" && output!="0"){
+ 				 	 $('#lightcontent').html(output);
+ 			      }else{
+ 			 		 $('#lightcontent').html('<p style="padding:5px;color:red;"><message:message code="sorryNoRecordsFound"/></p>');
+ 			      }
+ 	 			}
+ 		  });
+}
+function fnValidateDelete(){
+	if(!stringHasValue(document.getElementById('txtDeleteYear').value)){
+		showAlert("<message:message code='year' javaScriptEscape='true' />", "<message:message code='alertpleaseEnterValueForYear' javaScriptEscape='true' />", 'error', 'txtDeleteYear');		
+		return false;
+	}
+	var minMonth= 0; 
+	var maxMonth = 12;
+	var minYear = 1900;
+	var maxYear = 2100;
+ 	if (document.getElementById('txtDeleteYear').value.length != 4 || parseInt(document.getElementById('txtDeleteYear').value) == 0 || parseInt(document.getElementById('txtDeleteYear').value) < minYear || parseInt(document.getElementById('txtDeleteYear').value) > maxYear){
+ 		document.getElementById('txtDeleteYear').value = "";
+ 		document.getElementById('txtDeleteYear').focus();
+ 		$.msgBox({
+		    title:"<message:message code='year' javaScriptEscape='true' />",
+		    content:"Please enter a valid 4 digit year between "+minYear+" and "+maxYear +" !",
+		    type:"error",
+		    afterClose: function() {document.getElementById('txtDeleteYear').focus();}
+		});
+		return false;
+	}
+ 	if (document.getElementById('txtDeleteStrRange').checked == true){
+ 		if((document.getElementById('txtDeleteFromAllocationSeq').value == "")){
+ 			showAlert("<message:message code='from' javaScriptEscape='true' />", "<message:message code='alertPleaseEnterValueFrom' javaScriptEscape='true' />", 'error', 'txtDeleteFromAllocationSeq'); 			
+         return false;
+       	}
+ 		if(document.getElementById('txtDeleteToAllocationSeq').value == ""){
+ 			showAlert("<message:message code='to' javaScriptEscape='true' />", "<message:message code='alertPleaseEnterValueTo' javaScriptEscape='true' />", 'error', 'txtDeleteToAllocationSeq'); 			
+         return false;
+       	}
+ 	   	if(parseInt(document.getElementById('txtDeleteToAllocationSeq').value) <= parseInt(document.getElementById('txtDeleteFromAllocationSeq').value)){
+ 		 	showAlert("<message:message code='from' javaScriptEscape='true' />", "<message:message code='alertFromRangeMustBeLessThanToRange' javaScriptEscape='true' />", 'error', 'txtDeleteFromAllocationSeq');
+			return false;
+		}	
+    }
+    var headerChecked = document.getElementById('txtMgtHeaders').checked
+    var detailsChecked = document.getElementById('txtMgtDetails').checked
+    var balancesChecked = document.getElementById('txtMgtBalances').checked
+    var fromDeleteBal = document.getElementById('txtFromDeleteBal').value;
+    var toDeleteBal = document.getElementById('txtToDeleteBal').value;
+ 	if( (detailsChecked == false) && (balancesChecked == true)
+ 	 	     && (headerChecked == false) ){
+ 	 	   if( (fromDeleteBal == "" && toDeleteBal == "" )){
+ 	 	      showAlert("<message:message code='month' javaScriptEscape='true' />", "<message:message code='alertPleaseEnterValueForBalFromAndTo' javaScriptEscape='true' />", 'error', 'txtFromDeleteBal'); 	 	      
+ 	          return false;
+ 	 	    }
+ 	 	   if( (fromDeleteBal == "" && toDeleteBal != "" ) ){
+ 	 	      	showAlert("<message:message code='month' javaScriptEscape='true' />", "<message:message code='alertPleaseEnterValueForFrom' javaScriptEscape='true' />", 'error', 'txtFromDeleteBal'); 	 	      	
+ 	          	return false;
+ 	 	   }  
+ 	 	   if( (fromDeleteBal == "" && parseInt(fromDeleteBal) < minMonth && parseInt(fromDeleteBal) > maxMonth)){
+ 	 	     	showAlert("<message:message code='month' javaScriptEscape='true' />", "<message:message code='alertMonthShouldBeBetween' javaScriptEscape='true' />", 'error', 'txtFromDeleteBal'); 	 	      
+ 	          	return false;
+ 	 	    } 	    	    
+ 			if( (fromDeleteBal != "" && toDeleteBal == "" )){
+ 	 	      showAlert("<message:message code='month' javaScriptEscape='true' />", "<message:message code='alertPleaseEnterValueForTo' javaScriptEscape='true' />", 'error', 'txtToDeleteBal');
+ 	          	return false;
+ 	 	    }
+ 	 	   if((toDeleteBal == "" && parseInt(toDeleteBal) < minMonth && parseInt(toDeleteBal) > maxMonth)){
+ 	 	      showAlert("<message:message code='month' javaScriptEscape='true' />", "<message:message code='alertMonthShouldBeBetween' javaScriptEscape='true' />", 'error', 'txtFromDeleteBal'); 	 	      
+ 	          return false;
+ 	 	    } 	     
+ 	}
+    if((document.getElementById('txtMgtHeaders').checked==true) 
+    	    || (document.getElementById('txtMgtDetails').checked==true) 
+    	    || (document.getElementById('txtMgtBalances').checked==true)){
+
+    }else{
+    	showAlert("<message:message code='error' javaScriptEscape='true' />", "<message:message code='alertCheckAtleastOneTable' javaScriptEscape='true' />", 'error', '');        
+		return false;
+
+    }
+	if(headerChecked == true && detailsChecked == true && balancesChecked == true)
+		document.getElementById('idDeleteTableMode').value = 'A';
+	if(headerChecked == false && detailsChecked == true && balancesChecked == true)
+		document.getElementById('idDeleteTableMode').value = 'D';
+	if(headerChecked == false && detailsChecked == false && balancesChecked == true){
+		document.getElementById('idDeleteTableMode').value = 'B';
+	}    
+ 	return true;
+}
+function fnValidateCopy(){
+	if(!stringHasValue(document.getElementById('txtCopyYear').value)){
+		 showAlert("<message:message code='year' javaScriptEscape='true' />", "<message:message code='alertpleaseEnterValueForYear' javaScriptEscape='true' />", 'error', 'txtCopyYear');
+		return false;
+	}
+	var minMonth= 0; 
+	var maxMonth = 12;
+	var minYear = 1900;
+	var maxYear = 2100;
+ 	if (document.getElementById('txtCopyYear').value.length != 4 || parseInt(document.getElementById('txtCopyYear').value) == 0 || parseInt(document.getElementById('txtCopyYear').value) < minYear || parseInt(document.getElementById('txtCopyYear').value) > maxYear){
+ 		document.getElementById('txtCopyYear').value = "";
+ 		document.getElementById('txtCopyYear').focus();
+ 		$.msgBox({
+		    title:"<message:message code='year' javaScriptEscape='true' />",
+		    content:"Please enter a valid 4 digit year between "+minYear+" and "+maxYear +" !",
+		    type:"error",
+		    afterClose: function() {document.getElementById('txtCopyYear').focus();}
+		});
+		return false;
+	}
+ 	if (document.getElementById('txtCopyStrRange').checked == true){
+ 		if(document.getElementById('txtCopyToAllocationSeq').value == ""){
+ 			showAlert("<message:message code='to' javaScriptEscape='true' />", "<message:message code='alertPleaseEnterValueTo' javaScriptEscape='true' />", 'error', 'txtCopyToAllocationSeq');
+         	return false;
+       }
+ 		if((document.getElementById('txtCopyFromAllocationSeq').value == "")){
+ 			showAlert("<message:message code='from' javaScriptEscape='true' />", "<message:message code='alertPleaseEnterValueFrom' javaScriptEscape='true' />", 'error', 'txtCopyFromAllocationSeq');
+         return false;
+       } 
+ 	   if(parseInt(document.getElementById('txtCopyToAllocationSeq').value) <= parseInt(document.getElementById('txtCopyFromAllocationSeq').value)){
+ 		 	showAlert("<message:message code='from' javaScriptEscape='true' />", "<message:message code='alertFromRangeMustBeLessThanToRange' javaScriptEscape='true' />", 'error', 'txtCopyToAllocationSeq'); 		 	
+			return false;
+		}	
+    }
+ 	if(!stringHasValue(document.getElementById('txtCopyNewYear').value)){
+ 		showAlert("<message:message code='year' javaScriptEscape='true' />", "<message:message code='alertpleaseEnterValueForNewYear' javaScriptEscape='true' />", 'error', 'txtCopyNewYear'); 	 	
+		return false;
+	}
+	if (document.getElementById('txtCopyNewYear').value.length != 4 || parseInt(document.getElementById('txtCopyNewYear').value) == 0 || parseInt(document.getElementById('txtCopyNewYear').value) < minYear || parseInt(document.getElementById('txtCopyNewYear').value) > maxYear){
+ 		document.getElementById('txtCopyNewYear').value = "";
+ 		document.getElementById('txtCopyNewYear').focus();
+ 		$.msgBox({
+		    title:"<message:message code='newYear' javaScriptEscape='true' />",
+		    content:"Please enter a valid 4 digit year between "+minYear+" and "+maxYear +" !",
+		    type:"error",
+		    afterClose: function() {document.getElementById('txtCopyNewYear').focus();}
+		});
+		return false;
+	}
+   	return true;
+}
+$(document).ready(function() {
+	 tabs = new Ext.TabPanel({
+	        renderTo: 'tabs1',
+	        width:'100%',
+	        activeTab: 0,
+	        margin:'10 0 0 10',
+	        frame:true,
+	        defaults:{autoHeight: true},
+	        items:[
+	            {contentEl:'moveFunction', title: '<message:message code="moveFunction" javaScriptEscape="true" />',id:'tab1'},
+	            {contentEl:'deleteFunction', title: '<message:message code="deleteFunction" javaScriptEscape="true" />',id:'tab2'},
+	            {contentEl:'copyFunction', title: '<message:message code="copyFunction" javaScriptEscape="true" />',id:'tab3'}
+	        ]
+	    });
+	    
+		 document.getElementById('tabs1').style.display='block';
+		if(document.frmMisFunction.txtMoveStrAll){
+			if((document.frmMisFunction.txtMoveStrAll.value=="") || (document.frmMisFunction.txtMoveStrAll.value=="R")){
+				document.frmMisFunction.txtMoveStrAll.value="R";
+				document.frmMisFunction.txtMoveStrRange.value="on";
+				document.frmMisFunction.txtMoveStrRange.checked="checked";
+				 if (document.frmMisFunction.strAll && document.frmMisFunction.strAll.disabled == false)
+				   	document.frmMisFunction.strAll.checked = false;
+			}else{
+				$('.fromto').css('display','none');
+				document.getElementById("txtMoveStrAll").value="A";
+				document.getElementById("txtMoveStrAll").checked="checked";
+				 if (document.frmMisFunction.strRange && document.frmMisFunction.strRange.disabled == false)
+				   	document.frmMisFunction.strRange.checked = false;
+		}
+		}
+		if(document.getElementById('txtDeleteStrAll')){
+			if((document.getElementById('txtDeleteStrAll').value=="") || (document.getElementById('txtDeleteStrAll').value=="R")){
+				document.getElementById("txtDeleteStrAll").value="R";
+				document.getElementById("txtDeleteStrRange").value="on";
+				document.getElementById("txtDeleteStrRange").checked="checked";
+				 if (document.frmMisFunction.strDltAll && document.frmMisFunction.strDltAll.disabled == false)
+				   	document.frmMisFunction.strDltAll.checked = false;
+			}else{
+				$('.fromto').css('display','none');
+				document.getElementById("txtDeleteStrAll").value="A";
+				document.getElementById("txtDeleteStrAll").checked="checked";
+				document.getElementById("txtDeleteStrRange").checked="";
+				 if (document.frmMisFunction.strDeleteRange.disabled == false)
+				   	document.frmMisFunction.strDeleteRange.checked = false;
+			}
+		}
+		tabs.getItem('tab1').on('activate', function(){
+			if(varTabActionType == "")
+				setTabProfile( 'Move',currentMaker, 'Y', pModify, pDelete, actionSeverity);
+		});
+		tabs.getItem('tab2').on('activate', function(){
+			if(varTabActionType == "")
+				setTabProfile( 'Delete',currentMaker,  pAdd, pModify, 'Y', actionSeverity);
+		});
+		tabs.getItem('tab3').on('activate', function(){
+			if(varTabActionType == "")
+				setTabProfile( 'Copy',currentMaker,  pAdd, 'Y', pDelete, actionSeverity);
+		});
+		if(varTabActionType == "MoveResult"){
+			tabs.getItem('tab1').isVisible();
+			tabs.setActiveTab(0);
+			tabs.getItem('tab2').disable();
+			tabs.getItem('tab3').disable();
+		}else if(varTabActionType == "DeleteResult"){
+			tabs.getItem('tab2').isVisible();
+			tabs.setActiveTab(1);
+			tabs.getItem('tab1').disable();
+			tabs.getItem('tab3').disable();			
+		}else if(varTabActionType == "CopyResult"){
+			tabs.getItem('tab3').isVisible();
+			tabs.setActiveTab(2);
+			tabs.getItem('tab1').disable();
+			tabs.getItem('tab2').disable();
+		}
+		if(varTabActionType == "DeleteResult" && $('#txtStrSeverity').val() == "F"){
+			setTabProfile( 'Delete',currentMaker,  pAdd, pModify, 'Y', actionSeverity);
+		}
+		if(varTabActionType == "CopyResult" && $('#txtStrSeverity').val() == "F"){
+			setTabProfile( 'Copy',currentMaker,  pAdd, pModify, 'Y', actionSeverity);
+		}
+		if(varTabActionType == "MoveResult" && $('#txtStrSeverity').val() == "F"){
+			setTabProfile( 'Move',currentMaker,  pAdd, pModify, 'Y', actionSeverity);
+		}
+		
+});
+</script>
+<form  action="post" name="frmMisFunction" id="frmMisFunction">
+	<input type="hidden" id="popup" name="popup"/>
+	<input type="hidden" id="idPreviousActionType" name="previousActionType"/>
+	<input type="hidden" id="idDeleteTableMode" name="deleteTableMode"/>
+	<input type="hidden" id="txtStrSeverity" value="<%=strSeverity%>"/>
+	<input type="hidden" id="errorList" name="strTableList" value="<%=misFunctionsVb.getStrTableList()%>"/>
+   <input type="hidden" name="csrfPreventionSalt" id="txtCsrfPreventionSalt" value="<c:out value='${csrfPreventionSalt}'/>"/>
+  <div id="tabs1" style="display:none;">
+
+	<div id="moveFunction" class="x-hide-display">
+		<table width="40%" border="0" cellspacing="0" cellpadding="0" id="tableID">	
+			 <tbody>
+				<tr>
+					<td nowrap><message:message code="year"/>&nbsp;<span style="color:red;">*</span></td>
+					<td>
+					 <input class=" x-form-text x-form-field" type="text"  autocomplete="off" style="width: 113px;text-align: right" value="<%=misFunctionsVb.getYear()%>"
+		 name="year" id="txtYearMove" maxlength=4 onblur="fnOnlyInt(event, this);" onkeypress="return blockNonNumbers(this, event, false, false);">
+					<%if(misFunctionsVb.getSuccessStatus() != null && misFunctionsVb.getSuccessStatus().length() > 0 && !misFunctionsVb.getSuccessStatus().equalsIgnoreCase("C")){%>
+						<a onclick="fnErrorRecord()" style="padding-left:5px;color: red;text-decoration: underline;cursor: pointer;">Errors</a>
+					<%}%>
+					</td>
+				</tr>
+				<tr>
+					<td id="tdID" nowrap><message:message code="managementReference"/></td>
+					<td id="tdID" style="font-weight:normal">
+  					  	<input type="radio" name="txtMoveStrRange" id="txtMoveStrRange" onClick="fnEnableMoveRow()" value="<%=misFunctionsVb.getRange()%>"> 
+					  	<label for="txtMoveStrRange"><span></span><message:message code="range"/></label>
+					</td>
+					</tr>
+					<tr id="trMoveRange">
+						<td id="tdID" nowrap></td>
+						<td id="tdID" nowrap style="padding-left: 25px;width:100px;font-weight:normal;"><message:message code="from"/>
+							<input class=" x-form-text x-form-field" type="text"  autocomplete="off" style="width: 100px;margin-left: 20px;text-align:right;" value="<%=fromValue%>"
+			 				name="fromMgtRef" id="txtFromMgtRef" maxlength=12 onblur="fnOnlyInt(event, this);" onkeypress="return blockNonNumbers(this, event, false, false);"/>
+			 			</td>
+			 			<td id="tdID" nowrap style="padding-left:15px;padding-right:30px;font-weight:normal"><message:message code="to"/></td>
+						<td id="tdID" style="padding-left:10px;">
+							<input class=" x-form-text x-form-field" type="text"  autocomplete="off" style="width: 100px;margin-left: -30px;text-align:right;" 
+							value="<%= toValue%>"
+			 				name="toMgtRef" id="txtToMgtRef" maxlength=12 onblur="fnOnlyInt(event, this);" onkeypress="return blockNonNumbers(this, event, false, false);"/>
+			 			</td>						
+					</tr>
+					<tr>
+						<td  id="tdID" nowrap></td>
+						<td  id="tdID" style="font-weight:normal;padding-left:2px;">
+	  					  <input type="radio" id="txtMoveStrAll" name="strAll" onClick="fnDisableMoveRow();" value="<%=misFunctionsVb.getStrAll()%>"> 
+						  <label for="txtMoveStrAll"><span></span><message:message code="all" /></label>
+						</td>					
+					</tr>
+				</tbody>	
+			</table>
+			<% if(request.getAttribute("QueryResults") != null && "MoveResult".equalsIgnoreCase(tabActionType) && misFunctionsVb.getSuccessStatus().equalsIgnoreCase("C")){
+ 				if(misFunctionsVb.getStrTableList()!=null){%>
+	 		<table style="width:40% !important;margin:auto;" border="0" cellspacing="0" cellpadding="0" id="gridtableID" align="center" class="display1">
+	           <thead>
+	               <tr>
+			        <th style="text-align: left" class="ui-state-default" nowrap><message:message code="siNo"/></th>
+			        <th style="text-align: left" class="ui-state-default" nowrap><message:message code="tableName"/></th>
+			        <th style="text-align: left" class="ui-state-default" nowrap><message:message code="status"/></th>
+	              </tr>
+	           </thead>
+	        <%	String [] s2 = misFunctionsVb.getStrTableList().split("!"); 
+				String v = "";
+				    for( int i = 0; i < s2.length; i++){
+        				v=s2 [i];
+           				String[] k=v.split(";");
+   					    for( int j = 0; j < 1; j++){%>		
+		 		<tr <%if(i%2 ==0){%> class="row2" <%}else{%> class="row1"<%}%>>
+					<td id="tdID" style="font-weight:normal;color:#000;text-align:left;padding-left: 6px" nowrap><%=i+1%></td>
+					<td id="tdID" style="font-weight:normal;color:#000;text-align: left;padding-left: 6px" nowrap><%=k[0]%></td>
+					<td id="tdID" style="font-weight:normal;color:#000;text-align: left;padding-left: 6px" nowrap><%=k[2]%> <message:message code="rowsaffected"/></td>
+				</tr>
+		    <% }} %>
+		      </table> 
+		    <% }} %>
+	</div>
+	
+	<div id="deleteFunction" class="x-hide-display">
+		<table width="42%" border="0" cellspacing="0" cellpadding="0" id="tableID">	
+			 <tbody>
+				<tr>
+					<td nowrap><message:message code="year"/>&nbsp;<span style="color:red;">*</span></td>
+					<td>
+					 <input class=" x-form-text x-form-field" type="text"  autocomplete="off" style="width: 113px;text-align: right" value="<%=misFunctionsVb.getYear()%>"
+		 				onkeypress="return blockNonNumbers(this, event, false, false);" name="deleteYear" id="txtDeleteYear" maxlength=4>
+					<%if(misFunctionsVb.getDeleteSuccessStatus() != null && misFunctionsVb.getDeleteSuccessStatus().length() > 0 && !misFunctionsVb.getDeleteSuccessStatus().equalsIgnoreCase("C")){%>
+						<a onclick="fnErrorRecord()" style="padding-left:5px;color: red;text-decoration: underline;cursor: pointer;">Errors</a>
+					<%}%>
+					</td>
+				</tr>
+				<tr>
+					<td id="tdID" nowrap><message:message code="managementReference"/></td>
+					<td id="tdID" style="font-weight:normal">
+  					  <input type="radio" name="strDeleteRange" id="txtDeleteStrRange" onClick="fnDeleteEnableMoveRow()" checked="checked"> 
+					  <label for="txtDeleteStrRange"><span></span><message:message code="range"/></label>
+					</td>
+				</tr>
+				<tr id="trDelete">
+					<td id="tdID" nowrap></td>
+					<td id="tdID" nowrap style="padding-left: 25px;width:100px;font-weight:normal;"><message:message code="from"/>
+						<input class=" x-form-text x-form-field" type="text" onkeypress="return blockNonNumbers(this, event, false, false);" autocomplete="off" style="width: 100px;margin-left: 20px;text-align:right;" maxlength="12" value="<%= fromValue%>" name="fromDeleteAllocationSeq" id="txtDeleteFromAllocationSeq">
+		 			</td>
+		 			<td id="tdID" nowrap style="padding-left:15px;padding-right:30px;font-weight:normal;"><message:message code="to"/></td>
+					<td id="tdID" style="padding-left:10px;">
+						<input class=" x-form-text x-form-field" type="text" maxlength="12"  autocomplete="off" style="width: 100px;margin-left: -30px;text-align:right;" value="<%=toValue%>"
+		 					name="toDeleteAllocationSeq" onkeypress="return blockNonNumbers(this, event, false, false);" id="txtDeleteToAllocationSeq" maxlength=8>
+		 			</td>
+				</tr>
+				<tr>
+					<td  id="tdID" nowrap></td>
+					<td  id="tdID" style="font-weight:normal;padding-left:3px;">
+						<input type="radio" name="strDltAll" id="txtDeleteStrAll" onClick="fnDeleteDisableMoveRow();" value="<%=misFunctionsVb.getStrAll()%>">
+						<label for="txtDeleteStrAll"><span></span><message:message code="all" /></label>
+					</td>
+				</tr>
+				</tbody>	
+			</table>
+			<div style="margin-left: 150px; margin-top: 10px;">
+				<table style="display: block;" width="60%" border="0" cellspacing="0" cellpadding="0" id="tableID">	
+					<tr>
+						<td id="tdID" style="font-weight:normal;" nowrap></td>
+						<td id="tdID" nowrap style="padding-left: 25px;color:#29ABE1;width:100px;"><message:message code="tables"/>
+			 		</tr>
+				</table>
+		    </div>	
+		    <div style="margin-left: 190px;margin-bottom: 10px;">
+				<table width="45%" border="0" cellspacing="0" cellpadding="0" id="tableID">	
+					<tr>
+						<td id="tdID" style="font-weight:normal;" nowrap>
+						 <input type="checkbox" id="txtMgtHeaders" name="chkMgtHeaders" onclick="javascript:fnCheckAll('txtMgtHeaders')">
+		            	 <label for="txtMgtHeaders"><span></span></label>
+							<span style="padding-left: 5px;vertical-align: top;"><message:message code="mgtHeaders"/></span>
+						</td>
+						<td id="tdID" style="font-weight:normal;" nowrap>
+						 <input type="checkbox" id="txtMgtDetails" name="chkMgtDetails" onclick="javascript:fnCheckDetails('txtMgtDetails')">
+		            	 <label for="txtMgtDetails"><span></span></label>
+							<span style="padding-left: 5px;vertical-align: top;"><message:message code="mgtDetails"/></span>
+						</td>
+						<td id="tdID" style="font-weight:normal;" nowrap>
+						 <input type="checkbox" id="txtMgtBalances" name="chkMgtBalances" onclick="javascript:fnCheckBalances('txtMgtBalances')">
+		            	 <label for="txtMgtBalances"><span></span></label>
+							<span style="padding-left: 5px;vertical-align: top;"><message:message code="mgtBalances"/></span>
+						</td>
+					</tr>
+					<tr style="visibility: hidden;" id="trBalances">
+						<td id="tdID" style="font-weight:normal;text-align: right;" nowrap>
+							<message:message code="startMonth"/>
+						</td>
+						<td id="tdID" style="font-weight:normal;padding-left: 31px" nowrap>
+							<input type="text" style="text-align: right; width: 60px;" size="10" onkeypress="return blockNonNumbers(this, event, false, false);" 
+							onKeyUp="blockNonNumbers(this, event, false, false);" 
+							maxlength="2" id="txtFromDeleteBal" name="fromBal" class=" x-form-text x-form-field">
+						</td>
+						<td id="tdID" style="font-weight:normal;width: 10px" nowrap>
+							<message:message code="endMonth"/>
+						</td>
+						<td id="tdID" style="font-weight:normal;" nowrap>
+							<input type="text" style="text-align: right; width: 60px;" size="10" onkeypress="return blockNonNumbers(this, event, false, false);" 
+							onKeyUp="blockNonNumbers(this, event, false, false);" 
+							maxlength="2" id="txtToDeleteBal" name="toBal" class=" x-form-text x-form-field">
+						</td>						
+					</tr>
+				</table>
+		    </div>
+			<% if(request.getAttribute("QueryResults") != null && "DeleteResult".equalsIgnoreCase(tabActionType) && misFunctionsVb.getDeleteSuccessStatus().equalsIgnoreCase("C")){
+ 				if(misFunctionsVb.getStrTableList()!=null){%>
+	 		<table style="width:40% !important;margin:auto;" border="0" cellspacing="0" cellpadding="0" id="gridtableID" align="center" class="display1">
+	           <thead>
+	               <tr>
+			        <th style="text-align: left" class="ui-state-default" nowrap><message:message code="siNo"/></th>
+			        <th style="text-align: left" class="ui-state-default" nowrap><message:message code="tableName"/></th>
+			        <th style="text-align: left" class="ui-state-default" nowrap><message:message code="status"/></th>
+	              </tr>
+	           </thead>
+	        <%	String [] s2 = misFunctionsVb.getStrTableList().split("!"); 
+				String v = "";
+				    for( int i = 0; i < s2.length; i++){
+        				v=s2 [i];
+           				String[] k=v.split(";");
+   					    for( int j = 0; j < 1; j++){%>		
+		 		<tr <%if(i%2 ==0){%> class="row2" <%}else{%> class="row1"<%}%>>
+					<td id="tdID" style="font-weight:normal;color:#000;text-align:left;padding-left: 6px" nowrap><%=i+1%></td>
+					<td id="tdID" style="font-weight:normal;color:#000;text-align:left;padding-left: 6px" nowrap><%=k[0]%></td>
+					<td id="tdID" style="font-weight:normal;color:#000;text-align:left;padding-left: 6px" nowrap><%=k[2]%> <message:message code="rowsaffected"/></td>
+				</tr>
+		    <% }} %>
+		      </table> 
+		    <% }} %>
+		</div>
+		
+	<div id="copyFunction" class="x-hide-display">
+		<table width="42%" border="0" cellspacing="0" cellpadding="0" id="tableID">	
+			 <tbody>
+				<tr>
+					<td nowrap><message:message code="year"/>&nbsp;<span style="color:red;">*</span></td>
+					<td style="font-weight:normal;">
+					 <input class=" x-form-text x-form-field" type="text"  autocomplete="off" style="width: 113px;text-align: right" value="<%=misFunctionsVb.getYear()%>"
+				onkeypress="return blockNonNumbers(this, event, false, false);" name="copyyear" id="txtCopyYear" maxlength=4>
+					<%if(misFunctionsVb.getCopySuccessStatus() != null && misFunctionsVb.getCopySuccessStatus().length() > 0 && !misFunctionsVb.getCopySuccessStatus().equalsIgnoreCase("C")){%>
+						<a onclick="fnErrorRecord()" style="padding-left:5px;color: red;text-decoration: underline;cursor: pointer;">Errors</a>
+					<%}%>
+					</td>
+				</tr>
+				<tr>
+					<td id="tdID" nowrap><message:message code="managementReference"/></td>
+					<td id="tdID" style="font-weight:normal;">
+  					  <input type="radio" name="strCopyRange" id="txtCopyStrRange" onClick="fnCopyEnableMoveRow()" checked="checked"> 
+					  <label for="txtCopyStrRange"><span></span><message:message code="range"/></label>
+					</td>
+				</tr>
+				<tr id="trCopyRange">
+					<td id="tdID" style="font-weight:normal;" nowrap></td>
+					<td id="tdID" nowrap style="padding-left: 25px;font-weight:normal;width:100px;"><message:message code="from"/>
+						<input class=" x-form-text x-form-field" onkeypress="return blockNonNumbers(this, event, false, false);" type="text"  autocomplete="off" style="width: 100px;text-align:right; margin-left: 20px;" value="<%=fromValue%>" name="fromCopyAllocationSeq" id="txtCopyFromAllocationSeq" maxlength=12>
+			 		</td>
+			 		<td id="tdID" nowrap style="padding-left:15px;font-weight:normal;padding-right:30px;"><message:message code="to"/></td>
+					<td id="tdID" style="padding-left:10px;">
+						<input class=" x-form-text x-form-field" onkeypress="return blockNonNumbers(this, event, false, false);" type="text"  autocomplete="off" style="width: 100px;text-align:right; margin-left: -30px;" value="<%= toValue%>" name="toCopyAllocationSeq" id="txtCopyToAllocationSeq" maxlength=12>
+			 		</td>					
+				</tr>
+				<tr>
+					<td  id="tdID" nowrap></td>
+					<td  id="tdID" style="font-weight:normal;padding-left:3px;">
+  					  <input type="radio" name="strCopyAll" id="txtCopyStrAll" onClick="fnCopyDisableMoveRow();"> 
+					  <label for="txtCopyStrAll"><span></span><message:message code="all" /></label>
+					</td>
+				</tr>				
+				</tbody>	
+			</table>
+			 <table width="41%" border="0" cellspacing="0" cellpadding="0" id="tableID" style="margin-top:10px !important;margin-bottom:10px !important">	
+			 <tbody>
+				 <tr>
+					<td id="tdID" nowrap><message:message code="copyBy"/></td>
+					<td id="tdID" style="font-weight:normal;">
+  					  <input type="radio" name="copyByNewYear" id="txtCopyByNewYear" checked="checked"> 
+					  <label for="txtCopyByNewYear"><span></span><message:message code="year"/></label>
+					</td>
+				</tr>
+				<tr>
+					<td id="tdID" nowrap><message:message code="newYear"/>&nbsp;&nbsp;</td>
+					<td id="tdID">
+					 <input class=" x-form-text x-form-field" type="text"  autocomplete="off" style="width: 113px;text-align: right" value="<%=misFunctionsVb.getCopyNewYear()%>"
+		 			onkeypress="return blockNonNumbers(this, event, false, false);"	name="copyNewYear" id="txtCopyNewYear" maxlength=4>
+					</td>
+				</tr>
+				</tbody>	
+			</table>
+			<% if(request.getAttribute("QueryResults") != null && "CopyResult".equalsIgnoreCase(tabActionType) && misFunctionsVb.getCopySuccessStatus().equalsIgnoreCase("C") ){
+ 				if(misFunctionsVb.getStrTableList()!=null){%>
+	 		<table style="width:40% !important;margin:auto;" border="0" cellspacing="0" cellpadding="0" id="gridtableID" align="center" class="display1">
+	           <thead>
+	               <tr>
+			        <th style="text-align: left" class="ui-state-default" nowrap><message:message code="siNo"/></th>
+			        <th style="text-align: left" class="ui-state-default" nowrap><message:message code="tableName"/></th>
+			        <th style="text-align: left" class="ui-state-default" nowrap><message:message code="status"/></th>
+	              </tr>
+	           </thead>
+	        <%	String [] s2 = misFunctionsVb.getStrTableList().split("!"); 
+				String v = "";
+				    for( int i = 0; i < s2.length; i++){
+        				v=s2 [i];
+           				String[] k=v.split(";");
+   					    for( int j = 0; j < 1; j++){%>		
+		 		<tr <%if(i%2 ==0){%> class="row2" <%}else{%> class="row1"<%}%>>
+					<td id="tdID" style="font-weight:normal;color:#000;text-align:left;padding-left: 6px" nowrap><%=i+1%></td>
+					<td id="tdID" style="font-weight:normal;color:#000;text-align:left;padding-left: 6px" nowrap><%=k[0]%></td>
+					<td id="tdID" style="font-weight:normal;color:#000;text-align:left;padding-left: 6px" nowrap><%=k[2]%> <message:message code="rowsaffected"/></td>
+				</tr>
+		    <% }} %>
+		      </table> 
+		    <% }} %>
+		</div>	
+</div>
+	<% if(!"Clear".equalsIgnoreCase(actionType) && strResult.trim().length() > 0){
+		if("F".equalsIgnoreCase(strSeverity)){%>
+			<script>
+			actionType = '<%=misFunctionsVb.getPreviousActionType()%>';
+			$.msgBox({
+					title:"<message:message code='error' javaScriptEscape='true' />",
+				    content:"<%=strResult%>",
+				    type:"error"
+				});
+			</script>	
+	<%}else if("S".equalsIgnoreCase(strSeverity)){%>
+			<script>
+				$.msgBox({
+				    title:"<message:message code='success' javaScriptEscape='true'/>",
+				    content:"<%=strResult%>"
+				});
+				var limit = document.frmMisFunction.elements.length;
+				for (i = 0; i < limit; i++) {
+					document.frmMisFunction.elements[i].disabled = true;
+				}				
+			</script>
+	<%}}%>
+	<script type="text/javascript">
+		var rangeSelected = "<%=misFunctionsVb.getStrAll()%>";
+		var tabActionType = "<%=tabActionType%>";
+		if(actionType == "QueryResults" && tabActionType == "MoveResult"){
+			if(rangeSelected == 'A'){
+				fnDisableMoveRow();		
+			}
+		}else if(actionType == "QueryResults" && tabActionType == "DeleteResult"){
+			if(rangeSelected == 'A'){
+				fnDeleteDisableMoveRow();		
+			}
+		}else if(actionType == "QueryResults" && tabActionType == "CopyResult"){
+			if(rangeSelected == 'A'){
+				fnCopyDisableMoveRow();		
+			}
+		}
+		document.getElementById('idPreviousActionType').value = actionType;
+		hideProgressBar();
+	</script>
+</form>
+<style>
+ul.x-tab-strip-top{
+background-image:none !important;
+background-color:#FFFFFF !important;
+border-bottom:0px solid #8db2e3;
+}
+
+
+.x-tab-panel-header{
+border:none !important;
+}
+.bgWhite{
+	background:#fff;
+	height:100%;
+	overflow:auto;
+	
+}
+#tab3{
+	width:100% !important;
+}
+#tab3 > .x-panel-bwrap > .x-panel-body {
+	width:100% !important;
+	overflow: auto;
+}
+#tab3 > .x-panel-bwrap{
+	border:1px solid #8db2e3;
+}
+</style>
+<div id="lightcontent" class="white_overlaycontent" style="margin: auto;
+    width: 50% !important;border:3px solid #34549A !important;">
+	<div class="wowwindow-controlbar">
+		<div onclick="lightclose();" title="<message:message code="clickToClose"/>" style="cursor:pointer;background-position:0px 0px !important;margin-top:5px;" class="x-tool x-tool-toggle x-tool-collapse-west"></div>
+		<div id="show_hide"  title="<message:message code="clickToMinimize"/>"  style="margin-top:5px;cursor:pointer;" class="x-tool x-tool-toggle "></div>
+		<span class="wowwindow-title"></span>
+	</div>
+	<div class="slidingDiv" style="display: block;background-color:#000;height:500px;width:560px;">
+	</div>
+</div>
+<div id="fadecontent" class="black_overlaycontent"></div>

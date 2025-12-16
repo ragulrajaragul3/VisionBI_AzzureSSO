@@ -1,0 +1,52 @@
+/*
+    Colorbox Core Style:
+    The following CSS is consistent between example themes and should not be altered.
+*/
+#colorbox, #cboxWrapper{position:absolute; top:0; left:0; z-index:9999;}
+#cboxWrapper {max-width:none;border:6px solid #36B3D1;border-radius:10px;background-color:#FFF;}
+#framed-top{background-color: #36B3D1;text-align:center;font-weight:bold;
+   
+    padding: 15px;color:#FFF;}
+#colorbox, #cboxContent, #cboxLoadedContent{box-sizing:content-box; -moz-box-sizing:content-box; -webkit-box-sizing:content-box;}
+#languages{  margin: 10% 23%;
+    text-align: center;}
+#langtext{margin-top: -30px;color:#36B3D1; margin-bottom: 29px;text-align:center;font-weight:bold;}
+/* 
+    User Style:
+    Change the following styles to modify the appearance of Colorbox.  They are
+    ordered & tabbed in a way that represents the nesting of the generated HTML.
+*/
+#colorbox{outline:0;}
+  #log {
+    background-image: url("../themes/images/top_logo_bar.jpg");
+    background-repeat: repeat-x;
+}
+.x-body{
+ background: none repeat scroll 0 0 #DFE8F6;
+}
+#conbut{
+	background-color: #3892D3;
+    background-image: -moz-linear-gradient(center top , #4B9CD7, #3892D3 50%, #358AC8 51%, #3892D3);
+    border-radius: 3px;
+    border-style: solid;
+    border-width: 1px;
+    padding: 3px;
+}
+
+.button1 {
+    background-color: #36B3D1;
+    background-repeat: repeat-x !important;
+    border-radius: 8px;
+    box-shadow: 0 0 1px #FFFFFF inset;
+    color: #FFFFFF;
+    cursor: pointer;
+    display: inline-block;
+    font-weight: bold;
+    margin: 0 43%;
+    padding: 5px 10px;
+    position: relative;
+    text-align: center;
+    text-decoration: none !important;
+    vertical-align: baseline;
+    white-space: nowrap;
+}

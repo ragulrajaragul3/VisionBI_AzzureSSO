@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="Assembles the applications">
+    <!-- environment -->
+    <property environment="env"/>
+    <!-- allow an ad-hoc local file to override -->
+    <property file="${build-local}.properties"/>
+    <!-- allow a local file to override -->
+    <property file="build-local.properties"/>
+    <!-- load the properties from the file -->
+    <property file="build.properties"/>
+
+<!-- INIT -->
+    <target name="init" description="Initialises the build script">
+    </target>
+
+<!-- CLEAN -->
+    <target name="clean" description="Clears the configuration directory">
+        <!-- clean in an individual fashion -->
+    	<delete dir="${build.dist.dir}" />
+    	<delete dir="${build.dist.dir}/${war.file}" />
+    	<mkdir dir="${build.dist.dir}" />
+    	<mkdir dir="${build.dist.dir}/${war.file}" />
+    	<delete dir="${deploy.environment.webapp.dir}/${war.file}" />
+    	<delete file="${deploy.environment.webapp.dir}/${war.file}.war" />
+    </target>
+	<target name="filter-setup" description="sets up all the filter tokens">
+	  <echo>Filter tokens.............</echo> 
+	 <!--  the filter tokens 
+	  --> 
+	  <filter token="DTD_LOCATION" value="${DTD_LOCATION}" />
+	  <filter token="LOG_LOCATION" value="${LOG_LOCATION}" />
+  	</target>
+  
+<!--	
+	<target name="config" depends="filter-setup"  description="CONFIG">
+	  <copy todir="${project.home}/dist/config" filtering="true" overwrite="true">
+		<fileset dir="${project.home}/config"/>
+      </copy>
+	</target>
+-->	
+	<!-- ASSEMBLE common -->
+    <target name="assemble-common" description="Assembles the common assembly directory">
+        <!-- copy everything for the common jar into the common-jar dir -->
+        <copy todir="${build.dist.dir}/${war.file}">
+        	<fileset dir="${project.home}/web">
+        		<exclude name="build/" />
+        		<exclude name="dist/" />
+        	</fileset>        	
+        </copy>
+<!--		
+        <copy todir="${build.dist.dir}/${war.file}/WEB-INF/lib">
+			<fileset dir="${project.home}/lib"/>
+        </copy>
+        <copy todir="${build.dist.dir}/${war.file}/WEB-INF/classes">
+			<fileset dir="${project.home}/dist/config"/>
+        </copy>
+
+        <copy todir="${build.dist.dir}/${war.file}/WEB-INF/classes">
+			<fileset dir="${project.home}/dist/compiler"/>
+        </copy>
+-->        
+    </target>
+    
+	<target name="package-generic" depends="init" description="Wars up a webapp directory structure in a generic fashion">
+		 <war destfile="${build.dist.dir}/${war.file}.war" webxml="${build.dist.dir}/${war.file}/WEB-INF/web.xml" update="false">
+		 <fileset dir="${build.dist.dir}/${war.file}">
+		  	<exclude name="**/WEB-INF/web.xml" />
+		 	<include name="**/*" /> 
+		  </fileset>
+		  </war>
+		</target>
+	<target name="deploy-warfile-local-generic" description="Deploys the war file to the running container">
+	<!--  deploy the war file --> 
+	  <copy file="${build.dist.dir}/${war.file}.war" todir="${deploy.environment.webapp.dir}" overwrite="true" /> 
+	</target>
+
+</project>

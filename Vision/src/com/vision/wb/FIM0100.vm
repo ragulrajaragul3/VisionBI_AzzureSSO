@@ -1,0 +1,218 @@
+<xbrli:xbrl xmlns:link="http://www.xbrl.org/2003/linkbase" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:iso4217="http://www.xbrl.org/2003/iso4217" xmlns:xbrldi="http://xbrl.org/2006/xbrldi" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xbrli="http://www.xbrl.org/2003/instance" xmlns:xbrldt="http://xbrl.org/2005/xbrldt" xmlns:ref="http://www.xbrl.org/2004/ref" xmlns:bom="http://www.bom.mu/xbrl/core" xmlns:bom-part="http://www.bom.mu/xbrl/bom-part">
+<link:schemaRef xlink:type="simple" xlink:href="Taxonomy/reports/fim0100/1.0.0/fim0100-entry.xsd" />
+<xbrli:context id="fromto_${startDate}_${startDate}">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.bom.mu/">BHAB</xbrli:identifier>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:startDate>${startDateORCLFrmt}</xbrli:startDate>
+<xbrli:endDate>${startDateORCLFrmt}</xbrli:endDate>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="asof_${startDate}">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.bom.mu/">BHAB</xbrli:identifier>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:instant>${startDateORCLFrmt}</xbrli:instant>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="fromto_${startDate}_${startDate}_1">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.bom.mu/">BHAB</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:typedMember dimension="bom:DT000003"><bom-part:PT000003>1</bom-part:PT000003></xbrldi:typedMember>
+</xbrli:segment></xbrli:entity>
+<xbrli:period>
+<xbrli:startDate>${startDateORCLFrmt}</xbrli:startDate>
+<xbrli:endDate>${startDateORCLFrmt}</xbrli:endDate>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="fromto_${startDate}_${startDate}_2">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.bom.mu/">BHAB</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:typedMember dimension="bom:DT000003"><bom-part:PT000003>2</bom-part:PT000003></xbrldi:typedMember>
+</xbrli:segment></xbrli:entity>
+<xbrli:period>
+<xbrli:startDate>${startDateORCLFrmt}</xbrli:startDate>
+<xbrli:endDate>${startDateORCLFrmt}</xbrli:endDate>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="fromto_${startDate}_${startDate}_3">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.bom.mu/">BHAB</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:typedMember dimension="bom:DT000003"><bom-part:PT000003>3</bom-part:PT000003></xbrldi:typedMember>
+</xbrli:segment></xbrli:entity>
+<xbrli:period>
+<xbrli:startDate>${startDateORCLFrmt}</xbrli:startDate>
+<xbrli:endDate>${startDateORCLFrmt}</xbrli:endDate>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="fromto_${startDate}_${startDate}_DM000118_1_1">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.bom.mu/">BHAB</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="bom:DE000042">bom:DM000118</xbrldi:explicitMember>
+<xbrldi:typedMember dimension="bom:DT000003"><bom-part:PT000003>1</bom-part:PT000003></xbrldi:typedMember>
+<xbrldi:typedMember dimension="bom:DT000004"><bom-part:PT000004>1</bom-part:PT000004></xbrldi:typedMember>
+</xbrli:segment></xbrli:entity>
+<xbrli:period>
+<xbrli:startDate>${startDateORCLFrmt}</xbrli:startDate>
+<xbrli:endDate>${startDateORCLFrmt}</xbrli:endDate>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="fromto_${startDate}_${startDate}_DM000118_DM000001_DM000002_1_1">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.bom.mu/">BHAB</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="bom:DE000042">bom:DM000118</xbrldi:explicitMember>
+<xbrldi:explicitMember dimension="bom:DE000003">bom:DM000001</xbrldi:explicitMember>
+<xbrldi:explicitMember dimension="bom:DE000002">bom:DM000002</xbrldi:explicitMember>
+<xbrldi:typedMember dimension="bom:DT000003"><bom-part:PT000003>1</bom-part:PT000003></xbrldi:typedMember>
+<xbrldi:typedMember dimension="bom:DT000004"><bom-part:PT000004>1</bom-part:PT000004></xbrldi:typedMember>
+</xbrli:segment></xbrli:entity>
+<xbrli:period>
+<xbrli:startDate>${startDateORCLFrmt}</xbrli:startDate>
+<xbrli:endDate>${startDateORCLFrmt}</xbrli:endDate>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="asof_${startDate}_DM000118_DM000002_1_1">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.bom.mu/">BHAB</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="bom:DE000042">bom:DM000118</xbrldi:explicitMember>
+<xbrldi:explicitMember dimension="bom:DE000002">bom:DM000002</xbrldi:explicitMember>
+<xbrldi:typedMember dimension="bom:DT000003"><bom-part:PT000003>1</bom-part:PT000003></xbrldi:typedMember>
+<xbrldi:typedMember dimension="bom:DT000004"><bom-part:PT000004>1</bom-part:PT000004></xbrldi:typedMember>
+</xbrli:segment></xbrli:entity>
+<xbrli:period>
+<xbrli:instant>${startDateORCLFrmt}</xbrli:instant>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="fromto_${startDate}_${startDate}_DM000117_2_2">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.bom.mu/">BHAB</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="bom:DE000042">bom:DM000117</xbrldi:explicitMember>
+<xbrldi:typedMember dimension="bom:DT000003"><bom-part:PT000003>2</bom-part:PT000003></xbrldi:typedMember>
+<xbrldi:typedMember dimension="bom:DT000004"><bom-part:PT000004>2</bom-part:PT000004></xbrldi:typedMember>
+</xbrli:segment></xbrli:entity>
+<xbrli:period>
+<xbrli:startDate>${startDateORCLFrmt}</xbrli:startDate>
+<xbrli:endDate>${startDateORCLFrmt}</xbrli:endDate>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="fromto_${startDate}_${startDate}_DM000117_DM000001_DM000003_2_2">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.bom.mu/">BHAB</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="bom:DE000042">bom:DM000117</xbrldi:explicitMember>
+<xbrldi:explicitMember dimension="bom:DE000003">bom:DM000001</xbrldi:explicitMember>
+<xbrldi:explicitMember dimension="bom:DE000002">bom:DM000003</xbrldi:explicitMember>
+<xbrldi:typedMember dimension="bom:DT000003"><bom-part:PT000003>2</bom-part:PT000003></xbrldi:typedMember>
+<xbrldi:typedMember dimension="bom:DT000004"><bom-part:PT000004>2</bom-part:PT000004></xbrldi:typedMember>
+</xbrli:segment></xbrli:entity>
+<xbrli:period>
+<xbrli:startDate>${startDateORCLFrmt}</xbrli:startDate>
+<xbrli:endDate>${startDateORCLFrmt}</xbrli:endDate>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="asof_${startDate}_DM000117_DM000003_2_2">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.bom.mu/">BHAB</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="bom:DE000042">bom:DM000117</xbrldi:explicitMember>
+<xbrldi:explicitMember dimension="bom:DE000002">bom:DM000003</xbrldi:explicitMember>
+<xbrldi:typedMember dimension="bom:DT000003"><bom-part:PT000003>2</bom-part:PT000003></xbrldi:typedMember>
+<xbrldi:typedMember dimension="bom:DT000004"><bom-part:PT000004>2</bom-part:PT000004></xbrldi:typedMember>
+</xbrli:segment></xbrli:entity>
+<xbrli:period>
+<xbrli:instant>${startDateORCLFrmt}</xbrli:instant>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="fromto_${startDate}_${startDate}_DM000118_3_3">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.bom.mu/">BHAB</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="bom:DE000042">bom:DM000118</xbrldi:explicitMember>
+<xbrldi:typedMember dimension="bom:DT000003"><bom-part:PT000003>3</bom-part:PT000003></xbrldi:typedMember>
+<xbrldi:typedMember dimension="bom:DT000004"><bom-part:PT000004>3</bom-part:PT000004></xbrldi:typedMember>
+</xbrli:segment></xbrli:entity>
+<xbrli:period>
+<xbrli:startDate>${startDateORCLFrmt}</xbrli:startDate>
+<xbrli:endDate>${startDateORCLFrmt}</xbrli:endDate>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="fromto_${startDate}_${startDate}_DM000118_DM000001_DM000004_3_3">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.bom.mu/">BHAB</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="bom:DE000042">bom:DM000118</xbrldi:explicitMember>
+<xbrldi:explicitMember dimension="bom:DE000003">bom:DM000001</xbrldi:explicitMember>
+<xbrldi:explicitMember dimension="bom:DE000002">bom:DM000004</xbrldi:explicitMember>
+<xbrldi:typedMember dimension="bom:DT000003"><bom-part:PT000003>3</bom-part:PT000003></xbrldi:typedMember>
+<xbrldi:typedMember dimension="bom:DT000004"><bom-part:PT000004>3</bom-part:PT000004></xbrldi:typedMember>
+</xbrli:segment></xbrli:entity>
+<xbrli:period>
+<xbrli:startDate>${startDateORCLFrmt}</xbrli:startDate>
+<xbrli:endDate>${startDateORCLFrmt}</xbrli:endDate>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="asof_${startDate}_DM000118_DM000004_3_3">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.bom.mu/">BHAB</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="bom:DE000042">bom:DM000118</xbrldi:explicitMember>
+<xbrldi:explicitMember dimension="bom:DE000002">bom:DM000004</xbrldi:explicitMember>
+<xbrldi:typedMember dimension="bom:DT000003"><bom-part:PT000003>3</bom-part:PT000003></xbrldi:typedMember>
+<xbrldi:typedMember dimension="bom:DT000004"><bom-part:PT000004>3</bom-part:PT000004></xbrldi:typedMember>
+</xbrli:segment></xbrli:entity>
+<xbrli:period>
+<xbrli:instant>${startDateORCLFrmt}</xbrli:instant>
+</xbrli:period>
+</xbrli:context>
+<xbrli:unit id="PURE">
+<xbrli:measure>xbrli:pure</xbrli:measure>
+</xbrli:unit>
+#foreach( ${currency} in ${currencyList} )
+<xbrli:unit id="AED">
+<xbrli:measure>iso4217:${currency}</xbrli:measure>
+</xbrli:unit>
+#end
+<bom:PE000001 contextRef="fromto_${startDate}_${endDate}">${reportWriterVb.reportTitle}</bom:PE000001>
+<bom:PE000004 contextRef="fromto_${startDate}_${endDate}">${reportWriterVb.reportId}</bom:PE000004>
+<bom:PE000005 contextRef="fromto_${startDate}_${endDate}">${promptIdsVb.selectedValue1.field2}</bom:PE000005>
+<bom:PE000006 contextRef="fromto_${startDate}_${endDate}">${shortDesc}</bom:PE000006>
+<bom:PE000010 contextRef="fromto_${startDate}_${endDate}">Banks</bom:PE000010>
+<bom:PE000013 contextRef="fromto_${startDate}_${endDate}">Daily</bom:PE000013>
+<bom:PE000015 contextRef="asof_${endDate}">${endDateORCLFrmt}</bom:PE000015>
+<bom:PE000021 contextRef="fromto_${startDate}_${endDate}">1.0.0</bom:PE000021>
+<bom:PE000022 contextRef="fromto_${startDate}_${endDate}">BOM Vision</bom:PE000022>
+<bom:PE000023 contextRef="fromto_${startDate}_${endDate}">1.0.4</bom:PE000023>
+#foreach( ${institution} in ${institutionList} )
+<bom:PE000002 contextRef="fromto_${startDate}_${startDate}_${foreach.count}">${institution.captionColumn1}</bom:PE000002>
+<bom:PE000003 contextRef="fromto_${startDate}_${startDate}_${foreach.count}">${institution.captionColumn3}</bom:PE000003>
+#end
+#foreach( ${reportStgVb} in ${reportsStgList} )
+<bom:PE000002 contextRef="fromto_${startDate}_${startDate}_DM000118_${foreach.count}_1">${reportStgVb.captionColumn1}</bom:PE000002>
+<bom:PE000012 contextRef="fromto_${startDate}_${startDate}_DM000118_${foreach.count}_1">${reportStgVb.captionColumn2}</bom:PE000012>
+<bom:PE000003 contextRef="fromto_${startDate}_${startDate}_DM000118_${foreach.count}_1">${reportStgVb.captionColumn3}</bom:PE000003>
+<bom:PE000042 contextRef="fromto_${startDate}_${startDate}_DM000118_${foreach.count}_1">${reportStgVb.captionColumn4}</bom:PE000042>
+#if (${reportStgVb.dataColumn1} && ${reportStgVb.dataColumn1} !="0" && ${reportStgVb.dataColumn1}!="0.00")
+<bom:PE000043 contextRef="fromto_${startDate}_${startDate}_DM000118_DM000001_DM000002_${foreach.count}_1" unitRef="${reportStgVb.captionColumn4}" decimals="0">${reportStgVb.dataColumn1}</bom:PE000043>
+<bom:PE000018 contextRef="asof_${startDate}_DM000118_DM000002_${foreach.count}_1" unitRef="PURE" decimals="2">${reportStgVb.dataColumn2}</bom:PE000018>
+#elseif (${reportStgVb.dataColumn3} &&  ${reportStgVb.dataColumn3} !="0" && ${reportStgVb.dataColumn3}!="0.00")
+<bom:PE000043 contextRef="fromto_${startDate}_${startDate}_DM000117_DM000001_DM000003_${foreach.count}_2" unitRef="${reportStgVb.captionColumn4}" decimals="0">${reportStgVb.dataColumn3}</bom:PE000043>
+<bom:PE000019 contextRef="asof_${startDate}_DM000117_DM000003_${foreach.count}_2">${reportStgVb.dataColumn4}</bom:PE000019>
+<bom:PE000020 contextRef="asof_${startDate}_DM000117_DM000003_${foreach.count}_2">${reportStgVb.dataColumn5}</bom:PE000020>
+<bom:PE000018 contextRef="asof_${startDate}_DM000117_DM000003_${foreach.count}_2" unitRef="PURE" decimals="3">${reportStgVb.dataColumn6}</bom:PE000018>
+#elseif (${reportStgVb.dataColumn7} &&  ${reportStgVb.dataColumn7} !="0" && ${reportStgVb.dataColumn7}!="0.00")
+<bom:PE000043 contextRef="fromto_${startDate}_${startDate}_DM000117_DM000001_DM000003_${foreach.count}_2" unitRef="${reportStgVb.captionColumn4}" decimals="0">${reportStgVb.dataColumn7}</bom:PE000043>
+<bom:PE000019 contextRef="asof_${startDate}_DM000117_DM000003_${foreach.count}_3">${reportStgVb.dataColumn8}</bom:PE000019>
+<bom:PE000020 contextRef="asof_${startDate}_DM000117_DM000003_${foreach.count}_3">${reportStgVb.dataColumn9}</bom:PE000020>
+<bom:PE000018 contextRef="asof_${startDate}_DM000117_DM000003_${foreach.count}_3" unitRef="PURE" decimals="3">${reportStgVb.dataColumn10}</bom:PE000018>
+#end
+#end
+</xbrli:xbrl>

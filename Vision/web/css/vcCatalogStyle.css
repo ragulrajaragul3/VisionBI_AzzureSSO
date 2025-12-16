@@ -1,0 +1,1335 @@
+.clear:after, .clear:before{
+	display:table;
+	clear:both;
+	content:"";
+}
+.delTbl, .delCol{
+	color:#ff0000 !important;
+    right: 0;
+    position: absolute;
+    line-height: 11px;
+    cursor:pointer;
+}
+.wd100,.relMainTable{
+	width:100%;
+}
+.wd50{
+	width:50%;
+}
+a{
+	text-decoration:none;
+}
+.bldTxt{
+	font-weight:bold;
+}
+.fr{
+	float:right;
+}
+.fl{
+	float:left;
+}
+.x-panel-body{
+	background:#ebeef3;
+}
+.row{
+	margin-bottom:10px;
+}
+
+input[type="radio"]{
+	display:inline-block;
+}
+input[type="text"]{
+	height: 19px;
+}
+textarea,#data-hashDesc{
+	border:1px solid #29abe1;
+	padding:5px;
+}
+.pt10{
+	padding-top:10px;
+}
+.pt0{
+	padding-top:0 !important;
+}
+.mt3{
+	margin-top:3px;
+}
+.mr10{
+	margin-right:10px;
+}
+.mt10{
+	margin-top:10px;
+}
+.ml-10{
+	margin-left:10px;
+}
+.wd100px{
+	width:100px !important;
+}
+.classFixed{
+	position:fixed !important;
+}
+.cAlign{
+	text-align:center;
+}
+.redClr{
+	color:#ff0000;
+    font-size: 12px;
+    font-weight: bold;
+}
+.placeholderText{
+    font-size: 12px;
+    color: #8a8787;
+    padding: 10px 0;
+    font-weight: bold;
+    text-align: center;
+}
+h3.blueHead12, h3.blueHead14, h3.blueHead13, .blueHead12{
+    color: #23a0ce;
+    padding-bottom:5px;
+}
+h3.blueHead14{
+	font-size: 12px;
+	color:#FFF;
+	padding-left:10px;
+	padding-top:5px;
+}
+#rightPropSec h3.blueHead14{
+	color: #23a0ce;
+    color: #23a0ce;
+}
+h3.blueHead13{
+	font-size: 12px;
+}
+h3.blueHead12, .blueHead12{
+	font-size: 12px;
+	font-weight: normal;
+}
+#VcMainScreen{
+    padding-bottom:0;
+}
+#VcHeader, .VcBodyLeft, .VcBodyRight{
+	background: #fff;
+}
+#VcHeader{
+	margin-bottom:15px;
+	padding:10px;
+}
+.VcheaderLbl{
+	font-weight:bold;
+}
+#VcHeader>label{
+	margin-left: 15px;
+	display: block;
+	float: left;
+}
+#VcHeader>label:first-child{
+	margin:0;
+}
+span.VcInpFld, span.VcLbl {
+   	display: inline-block;
+}
+input[id^="chk"], input[type="checkbox"]{
+    position: relative;
+    top: 3px;
+    margin-right: 5px;
+}
+span.VcInpFld input[type="checkbox"], span.VcInpFld input[type="radio"]{
+	position:relative;
+	top:4px;
+}
+.vcHeadIcons{
+	font-size: 16px;
+    color: #23a0cf;
+    position: relative;
+    top: 2px;
+    margin-left: 10px;
+}
+#VcHeader .refBtn{
+	margin-left: 0;
+}
+.refBtn{
+	margin-left: -5px;
+}
+/**** Left pan style starts****/
+.activeDs{
+	color:#23a0cd !important;
+    font-weight: bold;
+}
+.treeList .blueHead13 .blueHead12{
+	color:darkorange;
+}
+.dataSourceList{
+	display:none;
+}
+.dataSourceList{
+	display:block;
+}
+.addCol{
+	margin-left: 5px;
+    color: #23a0d0;
+    cursor:pointer;
+}
+li.dataSrc, .selDataSourceListHld, .dataSourceList, .treeList. li.dataSrc a{
+	position:relative;
+}
+.treeAccordian{
+	padding-bottom:7px;
+}
+.treeList{
+	padding:0 7px;
+	display:none;
+	/* margin:5px 0 10px 0; */
+	margin:7px 0 0 0;
+}
+.treeList .subList{
+	margin-top:5px;
+	padding-left:5px;
+}
+.treeList .subList li:last-child{
+	margin-bottom:7px;
+}
+li.dataSrc a{
+	padding:5px 10px 5px 0;
+}
+.folderUl li .delTbl, .folderUl li .delCol{
+	right:12px;
+}
+li.dataSrc a, ul.selDataTreeList li a, ul.selDataViewList li a, ul.folderUl li a{
+	display:block;
+	font-size:10px;
+	color:#000;
+}
+
+.dbIcon .fa-database{
+	padding-right:3px;
+	color:#5b5c5d;
+}
+.VcRight1Foot{
+	text-align:center;
+}
+.applyBtn{
+	margin-left:0;
+}
+.selDataTreeListHld, .selDataViewListHld, .folderHld {
+/*     max-height: 150px;
+    overflow: auto; */
+    border: 1px solid #CCC;
+}
+.selDataTreeListHld, .selDataViewListHld{
+	padding:5px;
+}
+.selDataTreeListHld{
+	padding-bottom:0;
+}
+.selDataTreeList .SrcChk, .selDataTreeList .checkmark{
+	display:none;
+} 
+.treeSourceUlHld .chkcontainer{
+	pointer-events:none;
+}
+.SrcChk{
+	pointer-events:auto;
+	cursor:pointer;
+}
+.selDataTreeList .chkcontainer .itemType{
+	top:0;
+}
+ul.selDataTreeList li a, ul.selDataViewList li a, ul.folderUl li a{
+	/* padding:3px 4px; */
+}
+
+a.ib.ftreeA.collapseUl.tabTableName {
+	position: relative;
+    top: 1px;
+    padding-left: 3px;
+}
+.tabTableName:after{
+	display: inline-block;
+    clear: both;
+    content: "+";
+    height: 10px;
+    width: 10px;
+    color: #54a8eb;
+    font-weight: bold;
+    font-size: 14px;
+    padding: 0px 5px;
+    cursor:pointer;
+}
+.folderSourceUl .tabTableName:after{
+	display:none;
+}
+.leftSaveSection {
+   /*  position: absolute; */
+    bottom: 21px;
+    /* width: 96%; */
+    text-align: center;
+    margin-right:15px;
+}
+/**** Left pan style ends****/
+
+/**** Right pan style starts****/
+.VcRight1Foot{
+	margin-top:10px;
+}
+.VcheaderLblHld{
+    border: 1px solid #29abe1;
+    padding: 5px;
+    border-radius: 4px;
+    position: relative;
+    top:1px;
+    /* padding-top: 2px; */
+}
+#txtCatalogId{
+	width:100px;
+	text-transform:uppercase;
+}
+#txtCatalogDesc{
+	width:150px;
+}
+.VcHeadBtn{
+    color: #fff;
+    background: #23a0cd;
+    font-size: 12px;
+    border: none;
+    border-radius: 5px;
+    padding: 5px 20px;
+    margin-left: 15px;
+    cursor:pointer;
+}
+#VcHeader{
+	width:97.7%;
+}
+.VcBodyLeft, .VcBodyRight{
+	float:left;
+}
+.VcBodyLeft{
+    padding: 10px;
+    margin-right: 10px;
+	width:18%;
+	overflow:auto;
+	position:relative;
+}
+.VcBodyLeft .ftreeA{
+    max-width: 130px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    font-size:9px;
+}
+.VcBodyLeft .itemType{
+    position: relative;
+    top: -4px;
+    left: 0;
+    margin-left:0;
+    margin-right:0;
+}
+.folderUl>li>label .itemType{
+	top:0;
+}
+.selDataTreeListHld .VcBodyLeft .itemType{
+	top:0;
+}
+/* .subList{
+	margin-top:7px;
+} */
+li[data-datatype="V"] .subList .itemType, li[data-datatype="T"] .subList .itemType{
+	/* top:-4px !important; */
+}
+li[data-datatype="M"] .subList .tabColumnName{
+	position:relative;
+	top:2px;
+    padding-left: 3px;
+}
+.VcBodyLeft .treeList .fa{
+	font-size:12px;
+}
+.VcBodyLeft input[type="text"]{
+	width:88%;
+}
+.VcBodyRight{
+	width:79%;
+	position:relative;
+	background:#ebeef3;
+	height:415px;
+}
+.selDataSrc{
+	cursor:pointer;
+}
+.plusIcon{
+    font-size: 11px;
+    font-weight: bold;
+    top: 1px;
+    position: relative;
+    text-decoration: none;
+    color:#000;
+    display:block;
+    padding:5px;
+}
+.eyeIcon, .testIcon{
+	color: #23a0ce;
+    font-size: 15px;
+    position: relative;
+    top: 0px;
+	margin-right: 5px;
+}
+.testIcon{
+	margin-left:11px;
+}
+.dataSourceUl{
+   	padding: 5px;
+}
+.dataSourceUl li{
+	padding-bottom:8px;
+}
+.VcRight1, .VcRight2{
+	display:none;
+}
+.VcRight1{
+	width: 98%;
+    min-height: 277px;
+    padding: 10px;
+}
+.VcRight1Body {
+    overflow: auto;
+    border: 1px solid #999;
+}
+#rightContSec{
+	height:280px;
+	min-height:292px;
+}
+#clsMetaData{
+	min-height:223px;
+}
+#rightContSec, #rightPropSec{
+	position: absolute;
+	width: 100%;
+	background-color:#fff;
+	border-radius:5px;
+	transition:0.1s ease-in-out;
+	-webkit-transition:0.1s ease-in-out;
+	-moz-transition:0.1s ease-in-out;
+}
+.tblPropHead{
+    margin: 10px 10px 0 10px;
+    border: 1px solid #29abe1 !important;
+    background: url(../images/default/tabs/tab-strip-bg.gif) #cedff5 repeat-x bottom;
+}
+.rightScreen{
+	display:none;
+}
+#rightPropSec{
+/* 	display:none; */
+	bottom:0;
+	height:36px;
+	overflow: hidden;
+}
+.propSec{
+	position:relative;
+	margin:0 10px;
+    border: 1px solid #29abe1;
+    border-top:none;
+}
+.propSec .cAlign{ 
+	height:25px;
+}
+.tblColName{
+	text-transform: initial;
+}
+.flag_grp {
+    display: inline-block;
+    width: 16%;
+}
+.flag_grp label.propLblHld {
+    float: left;
+    width: 100%;
+    margin-bottom:10px;
+}
+.flag_grp label.propLblHld:last-child{
+	margin-bottom:0;
+}
+.flag_grp_hld{
+	background: #fff;
+    display: none;
+    padding:10px;
+}
+.qryDesc_vcc_hld.fl .tagname {
+    width: 52px;
+}
+
+.loaderHld{
+	position:absolute;
+	height:100%;
+	width:100%;
+	top:0;
+}
+.dataSourceUlHld{
+    background: repeating-linear-gradient(#EEEEEE,#EEEEEE 23px,#FFFFFF 23px,#FFFFFF 46px);
+    margin: 5px;
+}
+.dataSourceUl li label{
+	color:#5b5c5d;
+	font-size: 11px;
+}
+.dataSourceUl .chkcontainer, .chkFolder .chkcontainer{
+	margin-bottom:0;
+}
+/**** Tree source style starts ****/
+.r1TreHld, .selDataTreeListHld, .selDataViewListHld, .folderHld{
+	display:none;
+}
+.duplicateTreeHold{
+	padding:10px 15px;
+}
+.duplicateBtnHld{
+    position: absolute;
+    right: 50px;
+}
+.duplicateTreeUl .collapseUl{
+	padding-left:7px;
+}
+.duplicateTreeUl .subList{
+	padding-left:23px;
+}
+.treeSourceUlHld{
+	min-height:167px;
+	height:190px;
+	overflow:auto;
+	border:1px solid #999;
+	margin:5px;
+	background: repeating-linear-gradient(#EEEEEE,#EEEEEE 20px,#FFFFFF 20px,#FFFFFF 40px);
+}
+.manualQueryUl{
+    overflow: auto;
+    width: 100%;
+}
+.treeSourceUl li, .viewSourceUl li, .manualQueryUl li{
+	padding-left:23px;
+	display:block;
+}
+.treeSourceUl>li, .viewSourceUl>li{
+	padding-left:10px;
+}
+.manualQueryUl .subList{
+	padding-left:15px;
+}
+.manualQueryUl li{
+	padding-left:0;
+}
+.treeSourceUl li a, .viewSourceUl li a, .manualQueryUl li a{
+    padding: 4px 6px;
+    display: inline-block;
+    color: #000;
+    font-size: 11px;
+    position: relative;
+    top: 0px;
+}
+.subList, .treeview .subList{
+	display:none;
+}
+.itemType{
+    height: 13px;
+    width: 13px;
+    display: inline-block;
+    position: relative;
+    left: 10px;
+    top: 1px;
+    margin-right: 13px;
+    font-size: 12px;
+}
+/**** Right panR2 style starts****/
+.addTableBthHld{
+	text-align:right;
+}
+.checkedTable:last-child{
+	border-bottom:none;
+}
+.treeSubList{
+	display:none;
+    background: #fff;
+}
+.treeview .subList{
+	display:none;
+}
+.ftreeA{
+	font-size: 11px;
+    color: #000;
+    font-weight: bold;
+}
+.ftreeI{
+	font-size:13px;
+    padding-left: 8px;
+    padding-top: 3px;
+}
+
+.treeSubList>li .ftreeI{
+	padding-left:19px;
+}
+.curTbl{
+	color:#23a0ce !important;
+}
+.actSubTLst{
+	color: #0a5684 !important
+}
+/**** Right pan R2 style ends****/
+
+/******** Right pan property section style starts ********/
+.treeProp, .colProp, .folderProp, .relationsProp, .hashProp{
+	display:none;
+}
+.propRow {
+    padding: 15px;
+}
+.propLblHld{
+	margin-right:15px;
+}
+span.tagname {
+    display: inline-block;
+    margin-bottom: 5px;
+    font-weight:bold;
+}
+span.ipHld {
+    display: inline-block;
+}
+
+.flag_grp_hld span.tagname{
+	margin-left: 7px;
+    margin-top: 0px;
+    position: relative;
+    top: 4px;
+}
+
+.propRow input[type=text]{
+	width:160px;
+}
+
+.propRow select, .metaDataSrc{
+	width:165px;
+}
+.ib{
+	display:inline-block !important;
+}
+.chooseColForFolder {
+    margin: 10px;
+}
+.folderSourceUl{
+    height: 230px;
+    padding: 10px;
+}
+
+.folSubList, .folderSourceUl .delTbl, .folderSourceUl .delCol{
+	display:none;
+}
+.folSubList .chkcontainer{
+	margin-bottom:0;
+}
+.folderSourceUl .ftreeI{
+    padding-left: 12px;
+}
+.folderSourceUl .ftreeA {
+	font-weight:normal;
+    padding: 5px;
+    font-size: 10px;
+    
+}
+.folSubList{
+	padding-left:15px;
+}
+/* ul.folderSourceUl>li>label .itemType, ul.folderSourceUl a.ib.ftreeA.collapseUl.tabTableName{
+	top:0;
+} */
+ul.folderSourceUl .subList .itemType, ul.folderSourceUl a.ib.ftreeA.collapseUl.tabTableName {
+    top: 0;
+}
+ul.folderSourceUl .subList{
+	padding-left:20px;
+}
+ul.folderSourceUl .chkcontainer, .ul.folderSourceUl .rChkcontainer{
+	margin-bottom:0;
+}
+.folderSourceUl .subList .fa-tablet, ul.folderSourceUl>li>label .itemType{
+	position:relative;
+	top:2px;
+}
+.selFolderTree{
+	color:#5b5c5d;
+	text-transform:uppercase;
+	font-size:10px;
+}
+
+/***** Relationship section style starts *****/
+.relationshipHld{
+	padding:10px;
+}
+/* .fromToTblLblHld{
+	margin:5px 8px 5px 15px; 
+} */
+.fromToTblLblHld li{
+	padding:10px 8px 5px 15px; 
+    border-bottom: 1px solid #ddd;
+}
+.setRelFrmTblId, .setRelToTblId, .relTblSeperator, .delRelations{
+    position: relative;
+    font-weight: bold;
+    font-size: 9px;
+    color: #0a5684;
+    display: inline-block;
+    padding: 4px 1px;
+    max-width: 74px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+.setRelFrmTblId, .setRelToTblId, .relTblSeperator{
+	padding:0;
+}
+.delRelations{
+	display:none;
+	right:0;
+	top:-3px;
+	color:#ff0000 !important;
+	float:right;
+    font-size: 15px;
+    cursor:pointer;
+    padding-top:0;
+    padding-bottom:0;
+}
+/***** Relationship section style ends *****/
+.createFolderSec{
+	display:none;
+    padding-top: 8px;
+}
+.createFolderSec .ui-input-text{
+	display:inline-block;
+}
+.folderHld{
+	padding-top: 5px;
+	margin-left:10px;
+	border:none;
+}
+h4.setFolder{
+	padding:4px 0;
+	position:relative;
+}
+.selectedFolder .fApplyBtn{
+	margin-left:30px;
+}
+.selectedFolder .fApplyBtn, .chooseColForFolder{
+	visibility:hidden;
+}
+.r2TreeTabs{
+	border:0;
+	border-bottom:1px solid #999;
+	margin-bottom:10px;
+}
+.r2TreeTabs li{
+	display:inline-block;
+}
+/**** Right pan style ends****/
+
+/******** Custom check box style starts********/
+/* The container */
+.chkcontainer, .rChkcontainer {
+    display: inline-block;
+    position: relative;
+    padding-left: 8px;
+    margin-bottom: 7px;
+    cursor: pointer;
+    font-size: 13px;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+/* .treeview .chkcontainer{
+    height: 13px;
+    width: 13px;
+    padding: 0;
+    top: 3px;
+}
+.chkcontainer .SrcChk{
+	left:0;
+} */
+.selDataTreeList li, .folderUl{
+	position:relative;
+	padding:4px;
+}
+.selDataTreeList>li:last-child{
+	margin-bottom:0;
+}
+.selDataTreeList .chkcontainer, .selDataTreeList .rChkcontainer {
+	margin-bottom:0;
+}
+
+/* .selDataTreeList li:last-child .chkcontainer, .selDataTreeList li:last-child .rChkcontainer{
+	margin-bottom:7px;
+} */
+
+.rChkcontainer{
+	padding-left: 0;
+    margin: 0;
+    top: 0px;
+}
+/* Hide the browser's default checkbox */
+.chkcontainer .SrcChk, .rChkcontainer .SrcChk {
+    position: absolute;
+    opacity: 0;
+    left:0;
+    z-index:1;
+}
+
+/* Create a custom checkbox */
+.checkmark, .rCheckmark {
+	position: absolute;
+    top: 0;
+    left: 0;
+    height: 11px;
+    width: 11px;
+    background-color: #fff;
+    border: 1px solid #1c5184;
+}
+.rCheckmark{
+	border-radius:50%;
+}
+
+/* On mouse-over, add a grey background color */
+.chkcontainer:hover .SrcChk ~ .checkmark {
+    background-color: #fff;
+}
+
+/* When the checkbox is checked, add a blue background */
+.chkcontainer .SrcChk:checked ~ .checkmark, .rChkcontainer .SrcChk:checked ~ .checkmark {
+    background-color: #fff;
+}
+
+/* Create the checkmark/indicator (hidden when not checked) */
+.checkmark:after, .rCheckmark:after {
+    content: "";
+    position: absolute;
+    display: none;
+}
+
+/* Show the checkmark when checked */
+.chkcontainer .SrcChk:checked ~ .checkmark:after, .rChkcontainer .SrcChk:checked ~ .rCheckmark:after {
+    display: block;
+}
+
+/* Style the checkmark/indicator */
+.chkcontainer .checkmark:after {
+    left: 3px;
+    top: 0;
+    width: 3px;
+    height: 7px;
+    border: solid #32a41b;
+    border-width: 0 2px 2px 0;
+    -webkit-transform: rotate(45deg);
+    -ms-transform: rotate(45deg);
+    transform: rotate(45deg);
+}
+.rChkcontainer .rCheckmark:after{
+    background: #32a41b;
+    left: 2px;
+    top: 2px;
+    width: 7px;
+    border-radius: 50%;
+    height: 7px;
+}
+/******** Custom check box style ends ********/
+.partialCheck{
+    position: absolute;
+    height: 9px;
+    width: 9px;
+    background: #32a41b;
+    top: 2px;
+    left: 2px;
+}
+
+/**** Tree nav style****/
+
+.treeRightContentHead{
+	margin-bottom:5px;
+}
+.treeRightContent, .subTtab, .delCol{
+	display:none;
+}
+.subTtab{
+	position:absolute;
+	height:100%;
+	width:100%;
+}
+.sqlQuerySec{
+	height:100%;
+}
+.delCol{
+    padding-left: 5px;
+}
+.setFolder>.delCol{
+	top:0;
+	line-height:16px;
+	right:10px;
+}
+.folderUl>li .delCol{
+	top:0;
+	line-height:16px;
+}
+.folderUl>li>label>.collapseUl{
+	position: relative;
+    top: 1px;
+}
+.treeRightContent:first-child, .subTtab:first-child{
+	display:block;
+}
+.treeRightContentNav{
+	margin-bottom:5px;
+	padding:0;
+}
+.treeRightContentHead .blueHead14{
+	margin-top:10px;
+	display:inline-block;
+	margin-right:15px;
+	color:#23a0ce;
+	padding-left:0px !important;
+}
+.treeMainNav{
+    border-bottom: 2px solid #62b1df;
+}
+.treeMainNav li{
+	display:inline-block;
+	margin-bottom:2px;
+}
+.treItm, .r2TreeTabsItm{
+	display:inline-block;
+	padding:4px 10px;
+	color:#999;
+	font-size:12px;
+	cursor:pointer;
+}
+.treItm{
+    background: #EFF0F2;
+    padding: 7px 12px;
+}
+
+.actSubTtab{
+    color: #62b1df;
+    border: 1px solid #999;
+    border-bottom: none;
+    background: #fff;
+    padding-bottom: 4px;
+    position: relative;
+    top: 1px;
+}
+.treItm.actTreItm {
+    color: #fff;
+    background-color: #62b1df;
+}
+.mb15{
+	margin-bottom:15px;
+}
+.mr15{
+	margin-right:15px;
+}
+
+/**** Manual Query sectio0n design starts ****/
+.queryValidate {
+    position: relative;
+    padding: 0 10px;
+    height: 100%;
+    overflow: auto;
+    padding-left: 0;
+    width: 98%;
+    
+}
+
+.getManualQuery{
+	display:block;
+	clear:both;
+    width: 95%;
+    position: absolute;
+    height: 100%;
+    padding:0;
+    margin:0;
+    /* height: 70px; 
+    margin-top: 10px;
+    margin-bottom: 8px;*/
+}
+.queryTree{
+	width:49%;
+	float:left;
+	position:relative;
+	padding: 0 10px;
+    padding-right: 0;
+}
+
+.sqlValidate{
+	display:block;
+	clear:both;
+	margin:0 auto;
+}
+.sqlValidate{
+	display:inline-block;
+}
+.sqlValidate{
+	margin-top: 10px;
+}
+#clsManualSqlQuery{
+	position:relative;
+	/* max-height:269px; */
+}
+
+ /**** Ajax loading design****/
+ .ajxLoading{
+	position:absolute;
+	height:100%;
+	width:100%;
+	background:#000;
+	opacity:0.4;	
+ }
+ 
+ /*CHECKING */
+ .VcBodyLeft{
+ 	background-color: #FFF;
+ 	border-radius: 5px;
+ 	box-shadow: 0px 3px 10px 3px #ccc;
+ }
+ .VcBodyLeft>#accordion>h3.blueHead13 {
+ 	padding:0;
+ }
+ .plusIcon.showR1 img{
+ 	display:inline-block;
+ 	height:16px;
+ 	width:16px;
+ }
+ .selDataSourceList li:last-child{
+ 	border-bottom:0;
+ }
+ .selDataSourceList a{
+     margin-left: 15px;
+     color: #eee;
+ }
+ .left-menu{
+ 	display: inline-block; 
+ 	position: relative; 
+ 	top: -4px; 
+ 	padding-left:5px;
+ }
+/*  .VcBodyLeft > div{
+     border-bottom: 1px solid #23a0cd;
+ } */
+ #mainDiv{
+ 	background-color: #FFF;
+ }
+ #VcHeader{
+ 	margin-top:10px;
+	margin-bottom:10px;
+    border-radius: 5px;
+    width:100%;
+    padding:0px !important;
+}
+#VcMainScreen{
+ padding: 0px 10px 10px 10px;
+}
+.VcheaderLbl{
+	padding: 5px 5px 5px 5px;	
+}
+#rightContSec, #rightPropSec{
+    background-color: #FFF;
+    border-radius: 5px;
+    box-shadow: 0px 3px 10px 3px #ccc;
+}
+.VcBodyRight {
+	width:79.5%;	
+}
+.VcRight2{
+    padding:10px 10px 0px 10px !important;
+    background-color:#FFF;
+    margin:10px;
+    width: 46%;
+    border-radius:5px;
+    box-shadow: 0px 3px 10px 3px #ccc;
+}
+.createDataSrcHld{
+	display:inline-block;
+	transform: translate(-50%, -48%);
+    top: 20%;
+    left: 50%;
+    position: relative;
+    width:100%;
+    background-color: #A5E2D6;
+} 
+.borderHalfSizeSep{
+	height: 50%;
+    position: absolute;
+    top: 25%;
+    border-left: 2px solid #29ABE1;
+    width: 2px;
+    display: inline-block;
+}
+h3#blueHead13Sep{
+	font-size: 12px;
+    text-align: center;
+    color: #455B72;
+    font-weight: bold;
+    padding-top:5px;
+}
+#dbScriptTableIDMain{
+	font-size:10px;
+	font-weight:bold;
+	margin-top:10px;
+}
+.VcRight2Foot{
+	padding-bottom:10px;
+}
+.VcRight2Body {
+    overflow: auto;
+    border: 1px solid #999;
+}
+/* .fa-eye,.fa-trash-o{
+	color: #23a0cf;
+} */
+.fa-check-square{
+	color: #A6D450;
+}
+.VcheaderLbl .fa-plus-square{
+	color:#23a0cd;
+}
+.treeScreen{
+	margin:10px;
+}
+.x-panel-body{
+	background-color: #FFF;
+}
+.tabcontent{
+	position:relative;
+	border: 1px solid #29abe1;
+	padding:0px 10px 10px 10px;
+	/* max-height:381px; */
+}
+#tabs3{
+	border:none;
+}
+ul.x-tab-strip{
+	border-right: 2px solid #29abe1 !important;
+}
+.x-tab-panel-header, .x-tab-panel-footer{
+	background:linear-gradient(rgba(99, 158, 189, 1), #dfeef1) repeat scroll 0% 0% transparent !important;
+}
+.x-tab-panel-header{
+	border:1px solid #29abe1 !important;
+}
+ul.x-tab-strip-top, .x-tab-panel-header{
+	border-bottom: 0px !important;
+}
+.x-tab-strip-active span.x-tab-strip-text{
+	color:#000 !important;
+}
+#selData{
+	font-size:16px;
+	color:#CCC;
+	text-align: center;
+	position: relative;
+	left: 0%;
+	top: 50%;
+    transform: translateY(-50%);
+    -webkit-transform: translateY(-50%);
+    -moz-transform: translateY(-50%);
+}	 
+#searchSource{
+	width: 175px;
+}	
+.SapplyBtn, .TapplyBtn{
+	margin:0 auto !important;
+}
+#dbScriptTableID{
+	vertical-align: middle;
+	margin:0 auto;
+	font-weight:bold;
+}
+#clsStagingQuery1{
+	overflow:auto;
+}
+#tdIDSec{
+	padding-top: 10px;
+	padding-left: 10px;
+}
+.blueHeadData{
+    color: #23a0ce;
+    font-size:12px;
+}
+li.dataSrc {
+    border-bottom: 1px solid #ddd;
+}
+#tabs3 textarea{
+	border:none;
+	width:96.5%;
+	outline:none;
+	box-shadow:none;
+}
+#treeFoot{
+	text-align: center;
+}
+.manualQueryTreeApply{
+	width:13px;
+	height:13px;
+	position:relative;
+	top:3px;
+}
+.smallGrey{
+	color:#CCC;
+}
+.manualQueryTreeHld{
+	padding:4px 0px;
+}
+.seperator{
+    width: 2px;
+    position: relative;
+    height: 70%;
+    background: #23a0ce;
+    top: 50%;
+    transform: translateY(-50%);
+    -webkit-transform: translateY(-50%);
+    float: left;
+}
+.manualQueryUl .subList{
+	overflow:auto;
+}
+.addManualQuery{
+	margin-left:0;
+}
+#clsManualQuery{
+	min-height:235px;
+	/* max-height:338px; */
+}
+#VcHeader .checkmark, #VcHeader .rChkcontainer{
+	top:3px;
+}
+.dbNme{
+    position: relative;
+    top: -2px;
+}
+.treeSource .chkcontainer, .viewSource .chkcontainer{
+	margin-bottom:0px;
+}
+
+/**** Style override ****/
+.x-tab-panel-header{
+    width: auto !important;
+}
+.x-panel.x-panel-noborder, .x-panel-body.x-panel-body-noheader.x-panel-body-noborder {
+	width:100% !important;
+}
+.folderUl li{
+	position:relative;
+	padding:3px;
+}
+.hashBody{
+	padding:10px;
+}
+.hashBody.VcRight1Body, .relationshipHld.VcRight1Body{
+	margin:10px;
+}
+.hashLi{
+    border-bottom: 1px solid #ddd;
+}
+li.hashLi a {
+    padding: 6px 10px 5px 10px;
+    padding-left: 0;
+    font-size: 10px;
+    color: #000;
+    display: block;
+    margin-left: 15px;
+}
+.hashIcon{
+	font-size: 14px;
+    font-weight: bold;
+    color: #5f5959;
+    display: inline-block;
+}
+.hashVarNme{
+	display: inline-block;
+    padding-left: 5px;
+}
+
+/******** 03-06-2018 ********/
+ .plusIcon.addHashSrc.showR1 img{
+	height:12px;
+	width:12px ;
+}
+.folderName{
+	text-transform:uppercase;
+}
+
+::-webkit-input-placeholder { /* Chrome/Opera/Safari */
+  text-transform:initial;
+}
+::-moz-placeholder { /* Firefox 19+ */
+  text-transform:initial;
+}
+:-ms-input-placeholder { /* IE 10+ */
+  text-transform:initial;
+}
+:-moz-placeholder { /* Firefox 18- */
+  text-transform:initial;
+}
+.chosen-select{
+	min-width:100px;
+}
+.relationshipHld td, .hashBody td{
+	font-weight:bold;
+}
+.addColumn{
+	cursor:pointer;
+	height:11px;
+}
+.getColNameHld{
+	display:inline-block;
+    width: 172px;
+    position: relative;
+    top: 10px;
+    z-index: 100000000000;
+    border: 1px solid #9cc4d6;
+    padding: 5px;
+    background: #9cc4d6;
+}
+.getColNameHld:after {
+    display: inline-block;
+    clear: both;
+    content: "";
+    height: 11px;
+    width: 15px;
+    position: absolute;
+    right: 64px;
+    top: -13px;
+    width: 0;
+    height: 0;
+    border-left: 7px solid transparent;
+    border-right: 7px solid transparent;
+    border-bottom: 12px solid #9cc4d6;
+}
+#getColName{
+	width: 140px;
+	display:inline-block;
+	border: 1px solid #9cc4d6;
+	text-transform: uppercase;
+}
+.addNewColumn{
+ 	display: inline-block !important;
+    border: 1px solid;
+    border-radius: 4px;
+    background: #fff;
+    color: #9cc4d6 !important;
+    font-size: 14px;
+    font-weight: bold;
+    padding: 0;
+    padding: 3px 0;
+    width: 20px;
+    text-align: center;
+    margin: 0;
+    margin-left: 5px;
+    position: relative;
+    top: 1px;
+}
+/* #dialog{
+	background:url(../images/ajax-loader.gif) 0px 0px no-repeat;
+} */
+.addRestriction {
+    cursor: pointer;
+    height: 11px;
+}

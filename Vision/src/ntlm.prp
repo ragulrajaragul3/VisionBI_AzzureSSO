@@ -1,0 +1,49 @@
+provider.classname = jespa.ntlm.NtlmSecurityProvider
+http.parameter.username.name = username
+http.parameter.password.name = password
+http.parameter.logout.name = logout
+http.parameter.anonymous.name = anon
+fallback.location = UserLogin.jsp
+excludes = *.gif, *.swf, error.jsp,UserLogin.jsp, *.png, *.JPG, *.ico, *.css, *.pdf,*.js, *.PNG, *.GIF
+#groups.allowed = W\\Domain Admins
+#
+# NtlmSecurityProvider properties
+#
+jespa.log.path = jespa.log
+jespa.log.level = 1
+jespa.account.canonicalForm = 3
+jespa.bindstr = ke.sbicdirectory.com
+jespa.dns.servers = 10.10.10.10
+jespa.dns.site = Default-First-Site-Name
+jespa.service.acctname = Vision$@
+jespa.service.password = Vision
+skipAuth=false
+appName=/Vision
+ldapAuth = true
+#adServers = sunoida.com
+adServers = skip
+ssoFlag = false
+ssoFallBackUrl = http://login.octodemo.com/#/login
+ssoBiAppUrl = http://visionbi.octodemo.com:8080/Vision
+ssoProductUrl=http://login.octodemo.com/#/product
+ssoSelfbiUrl=http://ssbi.octodemo.com:5000
+ssoMdmUrl=http://mdm.octodemo.com:4000
+ssoTokenUrl =http://10.16.1.2:8083/VisionSSO/oauth/token
+ssoDomain=.octodemo.com
+ssoAuth = true
+acsUrl=http://localhost:8060/Vision/welcome.htm
+#acsUrl=http://localhost:8080/Vision
+entityId=http://localhost:8060/Vision
+#ssoLoginUrl=https://login.microsoftonline.com/14c2c1e1-b21e-4d87-aabf-775f961aaa15/saml2/
+#ssoLoginUrl=https://launcher.myapps.microsoft.com/api/signin/92b061d7-542d-4d75-be5e-5ce7baf8d09c?tenantId=14c2c1e1-b21e-4d87-aabf-775f961aaa15
+#ssoLogoutUrl=https://login.microsoftonline.com/14c2c1e1-b21e-4d87-aabf-775f961aaa15/oauth2/logout?client_id=63526474-75bf-4ba7-ad05-4993097afacd
+#ssoLoginUrl=https://launcher.myapps.microsoft.com/api/signin/92b061d7-542d-4d75-be5e-5ce7baf8d09c?tenantId=14c2c1e1-b21e-4d87-aabf-775f961aaa15test
+#ssoLogoutUrl=https://login.microsoftonline.com/14c2c1e1-b21e-4d87-aabf-775f961aaa15/oauth2/logout?client_id=63526474-75bf-4ba7-ad05-4993097afacdtest
+
+#ssoLoginUrl=https://launcher.myapps.microsoft.com/api/signin/92b061d7-542d-4d75-be5e-5ce7baf8d09c?tenantId=14c2c1e1-b21e-4d87-aabf-775f961aaa15
+#ssoLogoutUrl=https://login.microsoftonline.com/14c2c1e1-b21e-4d87-aabf-775f961aaa15/oauth2/logout?client_id=63526474-75bf-4ba7-ad05-4993097afacd
+
+ssoLoginUrl=https://launcher.myapps.microsoft.com/api/signin/a971d167-fd68-473d-b04a-ed1629d4042f?tenantId=ad327a7f-7ed4-418b-988a-8c9a78166c5b
+ssoLogoutUrl=https://login.microsoftonline.com/ad327a7f-7ed4-418b-988a-8c9a78166c5b/oauth2/logout?client_id=a971d167-fd68-473d-b04a-ed1629d4042f
+
+

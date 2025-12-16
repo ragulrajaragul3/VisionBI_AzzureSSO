@@ -1,0 +1,776 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<!DOCTYPE tiles-definitions PUBLIC
+       "-//Apache Software Foundation//DTD Tiles Configuration 3.0//EN"
+       "webapps/VisionBI_NEW/WEB-INF/lib/tiles-config_3_0.dtd">
+<tiles-definitions>
+
+  <definition name="baseLayout" template="/WEB-INF/tiles/baseLayout.jsp">
+      <put-attribute name="title"  value="Template"/>
+      <put-attribute name="header" value="/WEB-INF/tiles/header.jsp"/>
+      <put-attribute name="footer"   value="/WEB-INF/tiles/footer.jsp"/>
+      <put-attribute name="menu"   value="/WEB-INF/tiles/menu.jsp"/>
+      <put-attribute name="body"   value="/WEB-INF/tiles/body.jsp"/>
+  </definition>
+  
+  <definition name="baseLayout1" template="/WEB-INF/tiles/baseLayout1.jsp">
+      <put-attribute name="title"  value="Template"/>
+      <put-attribute name="header" value="/WEB-INF/tiles/header.jsp"/>
+      <put-attribute name="footer"   value="/WEB-INF/tiles/footer.jsp"/>
+      <put-attribute name="menu"   value="/WEB-INF/tiles/menu.jsp"/>
+      <put-attribute name="body"   value="/WEB-INF/tiles/body.jsp"/>
+  </definition>
+  
+  <definition name="welcome" extends="baseLayout1">
+      <put-attribute name="title"  value="Welcome"/>
+      <put-attribute name="body"   value="/WEB-INF/jsp/welcome.jsp"/>      
+  </definition>
+  
+  <definition name="VisionMenu" extends="baseLayout">
+      <put-attribute name="title"  value="Vision Menu"/>
+      <put-attribute name="body"   value="/VisionMenu.jsp"/>      
+  </definition>
+  
+  <definition name="VisionTables" extends="baseLayout">
+      <put-attribute name="title"  value="Vision Tables"/>
+      <put-attribute name="body"   value="/VisionTables.jsp"/>      
+  </definition>
+  
+  <definition name="VisionVariables" extends="baseLayout">
+      <put-attribute name="title"  value="Vision Variables"/>
+      <put-attribute name="body"   value="/VisionVariables.jsp"/>      
+  </definition>
+  
+    <definition name="ErrorCodes" extends="baseLayout">
+      <put-attribute name="title"  value="Error Codes"/>
+      <put-attribute name="body"   value="/ErrorCodes.jsp"/>      
+  </definition>
+  
+     <definition name="ProductRemaps" extends="baseLayout">
+      <put-attribute name="title"  value="Product Remaps"/>
+      <put-attribute name="body"   value="/ProductRemaps.jsp"/>      
+  </definition>
+  
+  <definition name="GLEnrichIds" extends="baseLayout">
+      <put-attribute name="title"  value="GL EnrichIds"/>
+      <put-attribute name="body"   value="/GLEnrichIds.jsp"/>      
+  </definition>
+  
+  <definition name="ProfilePrivileges" extends="baseLayout">
+      <put-attribute name="title"  value="Vision Tables"/>
+      <put-attribute name="body"   value="/ProfilePrivileges.jsp"/>      
+  </definition>
+  
+  <definition name="NumAlphaTab" extends="baseLayout">
+      <put-attribute name="title"  value="Vision Tables"/>
+      <put-attribute name="body"   value="/NumAlphaTab.jsp"/>      
+  </definition> 
+   
+  <definition name="JobCodes" extends="baseLayout">
+      <put-attribute name="title"  value="Job Codes"/>
+      <put-attribute name="body"   value="/JobCodes.jsp"/>      
+  </definition>
+  
+ <definition name="VisionUsers" extends="baseLayout">
+      <put-attribute name="title"  value="Vision Users"/>
+      <put-attribute name="body"   value="/VisionUsers.jsp"/>      
+  </definition>  
+    
+<definition name="Countries" extends="baseLayout">
+      <put-attribute name="title"  value="Countries"/>
+      <put-attribute name="body"   value="/Countries.jsp"/>      
+  </definition>
+  <definition name="Currencies" extends="baseLayout">
+      <put-attribute name="title"  value="Currencies"/>
+      <put-attribute name="body"   value="/Currencies.jsp"/>      
+  </definition>
+ <definition name="CustomerAttributes" extends="baseLayout">
+      <put-attribute name="title"  value="Customer Attributes"/>
+      <put-attribute name="body"   value="/CustomerAttributes.jsp"/>      
+ </definition>
+ <definition name="AccountsGL" extends="baseLayout">
+      <put-attribute name="title"  value="AccountsGL"/>
+      <put-attribute name="body"   value="/AccountsGL.jsp"/>      
+</definition>
+ <definition name="Accounts" extends="baseLayout">
+      <put-attribute name="title"  value="Accounts"/>
+      <put-attribute name="body"   value="/Accounts.jsp"/>  
+ </definition> 
+    <definition name="CustomerAttributes" extends="baseLayout">
+      <put-attribute name="title"  value="Customer Attributes"/>
+      <put-attribute name="body"   value="/CustomerAttributes.jsp"/>      
+  </definition>
+  <definition name="NAICSCodes" extends="baseLayout">
+      <put-attribute name="title"  value="NAICS Codes"/>
+      <put-attribute name="body"   value="/NAICSCodes.jsp"/>      
+    </definition>
+  <definition name="PoolCodes" extends="baseLayout">
+      <put-attribute name="title"  value="Pool Codes"/>
+      <put-attribute name="body"   value="/PoolCodes.jsp"/>      
+    </definition>
+  <definition name="AccountsDlyGL" extends="baseLayout">
+      <put-attribute name="title"  value="AccountsDlyGL"/>
+      <put-attribute name="body"   value="/AccountsDlyGL.jsp"/>      
+ </definition>
+ <definition name="AccountsDly" extends="baseLayout">
+      <put-attribute name="title"  value="AccountsDly"/>
+      <put-attribute name="body"   value="/AccountsDly.jsp"/>      
+ </definition>
+ <definition name="AccountOfficers" extends="baseLayout">
+      <put-attribute name="title"  value="AccountOfficers"/>
+      <put-attribute name="body"   value="/AccountOfficers.jsp"/>      
+ </definition>
+ <definition name="CustomerAttributes" extends="baseLayout">
+      <put-attribute name="title"  value="Customer Attributes"/>
+      <put-attribute name="body"   value="/CustomerAttributes.jsp"/>      
+  </definition>
+ <definition name="LeBookVariables" extends="baseLayout">
+      <put-attribute name="title"  value="LE Book Variables"/>
+      <put-attribute name="body"   value="/LeBookVariables.jsp"/>      
+  </definition>
+  <definition name="TenorBuckets" extends="baseLayout">
+      <put-attribute name="title"  value="Tenor Buckets"/>
+      <put-attribute name="body"   value="/TenorBuckets.jsp"/>      
+  </definition>
+  <definition name="AccountBuckets" extends="baseLayout">
+      <put-attribute name="title"  value="Account Buckets"/>
+      <put-attribute name="body"   value="/AccountBuckets.jsp"/>      
+  </definition>  
+  <definition name="CurrencyConversion" extends="baseLayout">
+      <put-attribute name="title"  value="Currency Conversion"/>
+      <put-attribute name="body"   value="/CurrencyConversion.jsp"/>
+        </definition>  
+   <definition name="GLCodes" extends="baseLayout">
+      <put-attribute name="title"  value="GL Codes"/>
+      <put-attribute name="body"   value="/GLCodes.jsp"/>      
+  </definition>  
+  
+  <definition name="CurrencyPairings" extends="baseLayout">
+      <put-attribute name="title"  value="Currency Pairings"/>
+      <put-attribute name="body"   value="/CurrencyPairings.jsp"/>      
+  </definition>
+  <definition name="MergeTable" extends="baseLayout">
+      <put-attribute name="title"  value="Merge Table"/>
+      <put-attribute name="body"   value="/MergeTable.jsp"/>      
+  </definition>
+  <definition name="GLEnrichIds" extends="baseLayout">
+      <put-attribute name="title"  value="GL EnrichIds"/>
+      <put-attribute name="body"   value="/GLEnrichIds.jsp"/>      
+  </definition>
+  <definition name="GLTranslation" extends="baseLayout">
+      <put-attribute name="title"  value="GLTranslation"/>
+      <put-attribute name="body"   value="/GLTranslation.jsp"/>      
+  </definition>
+  <definition name="CGLTranslation" extends="baseLayout">
+      <put-attribute name="title"  value="CGLTranslation"/>
+      <put-attribute name="body"   value="/CGLTranslation.jsp"/>      
+  </definition>  
+  <definition name="SchemeCodeProductMap" extends="baseLayout">
+      <put-attribute name="title"  value="SchemeCodeProductMap"/>
+      <put-attribute name="body"   value="/SchemeCodeProductMap.jsp"/>      
+  </definition>
+  <definition name="GLMappings" extends="baseLayout">
+      <put-attribute name="title"  value="GLMappings"/>
+      <put-attribute name="body"   value="/GLMappings.jsp"/>      
+  </definition>
+   <definition name="CustomerIdRemappings" extends="baseLayout">
+      <put-attribute name="title"  value="Customer Id Remappings"/>
+      <put-attribute name="body"   value="/CustomerIdRemappings.jsp"/>      
+  </definition> 
+    <definition name="CustomerEnrichMappings" extends="baseLayout">
+      <put-attribute name="title"  value="Customer Enrich Mappings"/>
+      <put-attribute name="body"   value="/CustomerEnrichMappings.jsp"/>      
+  </definition> 
+  <definition name="TransactionCode" extends="baseLayout">
+      <put-attribute name="title"  value="Transaction Code"/>
+      <put-attribute name="body"   value="/TransactionCode.jsp"/>      
+  </definition>
+  <definition name="CurrencyRatesMonthly" extends="baseLayout">
+      <put-attribute name="title"  value="Currency RatesMonthly"/>
+      <put-attribute name="body"   value="/CurrencyRatesMonthly.jsp"/>      
+  </definition>
+  <definition name="LegalVehicleRates" extends="baseLayout">
+      <put-attribute name="title"  value="Legal Vehicle Rates"/>
+      <put-attribute name="body"   value="/LegalVehicleRates.jsp"/>      
+  </definition>
+  <definition name="MrlTolerance" extends="baseLayout">
+      <put-attribute name="title"  value="Mrl Tolerance"/>
+      <put-attribute name="body"   value="/MrlTolerance.jsp"/>      
+  </definition>
+ <definition name="PoolRates" extends="baseLayout">
+      <put-attribute name="title"  value="Pool Rates"/>
+      <put-attribute name="body"   value="/PoolRates.jsp"/>      
+  </definition>  
+ <definition name="PoolRatesSbu" extends="baseLayout">
+      <put-attribute name="title"  value="Pool Rates SBU"/>
+      <put-attribute name="body"   value="/PoolRatesSbu.jsp"/>      
+  </definition>
+  <definition name="AccountsMapping" extends="baseLayout">
+      <put-attribute name="title"  value="AccountMapping"/>
+      <put-attribute name="body"   value="/AccountsMapping.jsp"/>      
+  </definition>
+  <definition name="CustomersDly" extends="baseLayout">
+      <put-attribute name="title"  value="CustomersDly"/>
+      <put-attribute name="body"   value="/CustomersDly.jsp"/>      
+  </definition>
+  <definition name="Customers" extends="baseLayout">
+      <put-attribute name="title"  value="Customers"/>
+      <put-attribute name="body"   value="/Customers.jsp"/>      
+  </definition>
+  <definition name="ReportSuiteConfig" extends="baseLayout">
+      <put-attribute name="title"  value="ReportSuiteConfig"/>
+      <put-attribute name="body"   value="/ReportSuiteConfig.jsp"/>      
+  </definition>
+<definition name="TransactionCodeMappings" extends="baseLayout">
+      <put-attribute name="title"  value="Transaction Code Mappings"/>
+      <put-attribute name="body"   value="/TransactionCodeMappings.jsp"/>      
+  </definition> 
+  
+  <definition name="TransactionIdMappings" extends="baseLayout">
+      <put-attribute name="title"  value="Transaction Id Mappings"/>
+      <put-attribute name="body"   value="/TransactionIdMappings.jsp"/>      
+  </definition> 
+  
+  <definition name="PeriodControls" extends="baseLayout">
+      <put-attribute name="title"  value="Period Controls"/>
+      <put-attribute name="body"   value="/PeriodControls.jsp"/>      
+  </definition>
+  <definition name="TransactionCodeGroup" extends="baseLayout">
+      <put-attribute name="title"  value="Transaction Code Groups"/>
+      <put-attribute name="body"   value="/TransactionCodeGroup.jsp"/>      
+  </definition>
+  <definition name="FinMthBalances" extends="baseLayout">
+      <put-attribute name="title"  value="Fin MthBalances"/>
+      <put-attribute name="body"   value="/FinMthBalances.jsp"/>      
+  </definition>
+  <definition name="SurveyDefinitions" extends="baseLayout">
+      <put-attribute name="title"  value="Survey Definitions"/>
+      <put-attribute name="body"   value="/SurveyDefinitions.jsp"/>      
+  </definition> 
+  <definition name="AuditTrail" extends="baseLayout">
+      <put-attribute name="title"  value="Audit Trail"/>
+      <put-attribute name="body"   value="/AuditTrail.jsp"/>      
+  </definition>
+  <definition name="AllocationFrequency" extends="baseLayout">
+      <put-attribute name="title"  value="Allocation Frequency"/>
+      <put-attribute name="body"   value="/AllocationFrequency.jsp"/>      
+  </definition>
+  <definition name="AllocationRemaps" extends="baseLayout">
+      <put-attribute name="title"  value="Allocation Remaps"/>
+      <put-attribute name="body"   value="/AllocationRemaps.jsp"/>      
+  </definition>  
+  <definition name="FinDlyTransCount" extends="baseLayout">
+      <put-attribute name="title"  value="Fin Dly Trans Count"/>
+      <put-attribute name="body"   value="/FinDlyTransCount.jsp"/>      
+  </definition>
+  <definition name="KpiVersions" extends="baseLayout">
+      <put-attribute name="title"  value="KPI Versions"/>
+      <put-attribute name="body"   value="/KpiVersions.jsp"/>      
+  </definition>
+  <definition name="KpiDefinitions" extends="baseLayout">
+      <put-attribute name="title"  value="Kpi Definitions"/>
+      <put-attribute name="body"   value="/KpiDefinitions.jsp"/>      
+  </definition>
+  <definition name="BuildControls" extends="baseLayout">
+      <put-attribute name="title"  value="Build Controls"/>
+      <put-attribute name="body"   value="/BuildControls.jsp"/>      
+  </definition>
+  <definition name="BuildControlsData" extends="baseLayout">
+      <put-attribute name="title"  value="Build Controls Data"/>
+      <put-attribute name="body"   value="/BuildControlsData.jsp"/>      
+  </definition>
+  <definition name="BuildControlsStats" extends="baseLayout">
+      <put-attribute name="title"  value="Build Controls Stats"/>
+      <put-attribute name="body"   value="/BuildControlsStats.jsp"/>      
+  </definition>
+  <definition name="HeadCountMappings" extends="baseLayout">
+      <put-attribute name="title"  value="Head Count Mappings"/>
+      <put-attribute name="body"   value="/HeadCountMappings.jsp"/>      
+  </definition>
+  <definition name="BuildDependencies" extends="baseLayout">
+      <put-attribute name="title"  value="Build Dependencies"/>
+      <put-attribute name="body"   value="/BuildDependencies.jsp"/>      
+  </definition>
+  <definition name="VisionLocking" extends="baseLayout">
+      <put-attribute name="title"  value="Vision Locking"/>
+      <put-attribute name="body"   value="/VisionLocking.jsp"/>      
+  </definition>
+  <definition name="HeadCount" extends="baseLayout">
+      <put-attribute name="title"  value="Head Count"/>
+      <put-attribute name="body"   value="/HeadCount.jsp"/>      
+  </definition>
+  <definition name="PartialBaseLine" extends="baseLayout">
+      <put-attribute name="title"  value="Partial BaseLine"/>
+      <put-attribute name="body"   value="/PartialBaseLine.jsp"/>      
+  </definition>
+  <definition name="ForecastInputControls" extends="baseLayout">
+      <put-attribute name="title"  value="Forecast Input Controls"/>
+      <put-attribute name="body"   value="/ForecastInputControls.jsp"/>      
+  </definition>
+  <definition name="ForecastDelete" extends="baseLayout">
+      <put-attribute name="title"  value="Forecast Delete"/>
+      <put-attribute name="body"   value="/ForecastDelete.jsp"/>      
+  </definition>  
+  <definition name="RsAccess" extends="baseLayout">
+      <put-attribute name="title"  value="Report Suite Access"/>
+      <put-attribute name="body"   value="/RsAccess.jsp"/>      
+  </definition>
+  <definition name="LegalVehicles" extends="baseLayout">
+      <put-attribute name="title"  value="Legal Vehicles"/>
+      <put-attribute name="body"   value="/LegalVehicles.jsp"/>      
+  </definition>
+  <definition name="FinAdjOffsets" extends="baseLayout">
+      <put-attribute name="title"  value="Financial Offsets"/>
+      <put-attribute name="body"   value="/FinAdjOffsets.jsp"/>      
+  </definition>
+  <definition name="ProductAttributeLevels" extends="baseLayout">
+      <put-attribute name="title"  value="Product Attribute Levels"/>
+      <put-attribute name="body"   value="/ProductAttributeLevels.jsp"/>      
+  </definition>  
+  <definition name="FinDlyHeaders" extends="baseLayout">
+      <put-attribute name="title"  value="FinDlyHeaders"/>
+      <put-attribute name="body"   value="/FinDlyHeaders.jsp"/>      
+  </definition>
+  <definition name="OucAttributeLevels" extends="baseLayout">
+      <put-attribute name="title"  value="OUC Attribute Levels"/>
+      <put-attribute name="body"   value="/OucAttributeLevels.jsp"/>      
+  </definition>
+   <definition name="TransactionCode" extends="baseLayout">
+      <put-attribute name="title"  value="Transaction Code"/>
+      <put-attribute name="body"   value="/TransactionCode.jsp"/>      
+  </definition>
+   <definition name="ProductBusinessRemaps" extends="baseLayout">
+      <put-attribute name="title"  value="Product Business Remaps"/>
+      <put-attribute name="body"   value="/ProductBusinessRemaps.jsp"/>      
+  </definition>
+   <definition name="StaffId" extends="baseLayout">
+      <put-attribute name="title"  value="Staff Id"/>
+      <put-attribute name="body"   value="/StaffId.jsp"/>      
+  </definition> 
+   <definition name="CurrencyRatesDaily" extends="baseLayout">
+      <put-attribute name="title"  value="Currency Rates Daily"/>
+      <put-attribute name="body"   value="/CurrencyRatesDaily.jsp"/>      
+  </definition>
+  <definition name="LeBook" extends="baseLayout">
+      <put-attribute name="title"  value="LE Book"/>
+      <put-attribute name="body"   value="/LeBook.jsp"/>      
+  </definition>
+  <definition name="FinDlyGroups" extends="baseLayout">
+      <put-attribute name="title"  value="Fin Dly Groups"/>
+      <put-attribute name="body"   value="/FinDlyGroups.jsp"/>      
+  </definition>
+  <definition name="MrlProductMapping" extends="baseLayout">
+      <put-attribute name="title"  value="Mrl Product Mapping"/>
+      <put-attribute name="body"   value="/MrlProductMapping.jsp"/>      
+  </definition>
+  <definition name="FinAdjRemaps" extends="baseLayout">
+      <put-attribute name="title"  value="Financial Remaps"/>
+      <put-attribute name="body"   value="/FinAdjRemaps.jsp"/>      
+  </definition>
+  <definition name="KpiRatingTemplate" extends="baseLayout">
+      <put-attribute name="title"  value="KPI Rating Template"/>
+      <put-attribute name="body"   value="/KpiRatingTemplate.jsp"/>      
+  </definition>
+  <definition name="AllocationFunction" extends="baseLayout">
+      <put-attribute name="title"  value="Allocation Function"/>
+      <put-attribute name="body"   value="/AllocationFunction.jsp"/>      
+  </definition>
+  
+  <definition name="ProductLevels" extends="baseLayout">
+      <put-attribute name="title"  value="Product Levels"/>
+      <put-attribute name="body"   value="/ProductLevels.jsp"/>      
+  </definition>
+  <definition name="MrlAttributeLevels" extends="baseLayout">
+      <put-attribute name="title"  value="Mrl Attribute Levels"/>
+      <put-attribute name="body"   value="/MrlAttributeLevels.jsp"/>      
+  </definition>
+  <definition name="MgtRemaps" extends="baseLayout">
+      <put-attribute name="title"  value="Mgmt Remaps"/>
+      <put-attribute name="body"   value="/MgtRemaps.jsp"/>      
+  </definition>
+  <definition name="FrlMemoMappings" extends="baseLayout">
+      <put-attribute name="title"  value="FRL Memo Mappings"/>
+      <put-attribute name="body"   value="/FrlMemoMappings.jsp"/>      
+  </definition>
+  <definition name="VisionUsersStaff" extends="baseLayout">
+      <put-attribute name="title"  value="Vision Users"/>
+      <put-attribute name="body"   value="/VisionUsersStaff.jsp"/>      
+  </definition>
+  <definition name="SelfAppraisalReview" extends="baseLayout">
+      <put-attribute name="title"  value="Self Appraisal Review"/>
+      <put-attribute name="body"   value="/SelfAppraisalReview.jsp"/>      
+  </definition> 
+   <definition name="OucLevels" extends="baseLayout">
+      <put-attribute name="title"  value="Ouc Levels"/>
+      <put-attribute name="body"   value="/OucLevels.jsp"/>      
+  </definition>
+  <definition name="ReportWriter" extends="baseLayout">
+      <put-attribute name="title"  value="Report Suite"/>
+      <put-attribute name="body"   value="/ReportWriter.jsp"/>      
+  </definition>
+ <definition name="DBPAccounts" extends="baseLayout">
+      <put-attribute name="title"  value="DBP Accounts"/>
+      <put-attribute name="body"   value="/DBPAccounts.jsp"/>      
+  </definition>
+   <definition name="BankGrades" extends="baseLayout">
+      <put-attribute name="title"  value="Bank Grades"/>
+      <put-attribute name="body"   value="/BankGrades.jsp"/>      
+  </definition>
+   <definition name="MrlLines" extends="baseLayout">
+      <put-attribute name="title"  value="Mrl Lines"/>
+      <put-attribute name="body"   value="/MrlLines.jsp"/>      
+  </definition>
+  <definition name="MgtLines" extends="baseLayout">
+      <put-attribute name="title"  value="Mgt Lines"/>
+      <put-attribute name="body"   value="/MgtLines.jsp"/>      
+  </definition>
+  <definition name="MgtLineLevels" extends="baseLayout">
+      <put-attribute name="title"  value="Mgt Line Levels"/>
+      <put-attribute name="body"   value="/MgtLineLevels.jsp"/>      
+  </definition>
+  <definition name="OUCCodes" extends="baseLayout">
+      <put-attribute name="title"  value="OUC Codes"/>
+      <put-attribute name="body"   value="/OUCCodes.jsp"/>      
+  </definition>
+  <definition name="FrlAttributeLevels" extends="baseLayout">
+      <put-attribute name="title"  value="Frl Attribute Levels"/>
+      <put-attribute name="body"   value="/FrlAttributeLevels.jsp"/>      
+  </definition>  
+  <definition name="ProductCodes" extends="baseLayout">
+      <put-attribute name="title"  value="Product Codes"/>
+      <put-attribute name="body"   value="/ProductCodes.jsp"/>      
+  </definition>
+   <definition name="KPIFunctions" extends="baseLayout">
+      <put-attribute name="title"  value="KPI Functions"/>
+      <put-attribute name="body"   value="/KpiFunctions.jsp"/>      
+  </definition>
+  <definition name="AppraisalStatusReport" extends="baseLayout">
+      <put-attribute name="title"  value="Appraisal Status Report"/>
+      <put-attribute name="body"   value="/AppraisalStatusReport.jsp"/>      
+  </definition>
+    <definition name="SurveyStatusReport" extends="baseLayout">
+      <put-attribute name="title"  value="Survey Status Report"/>
+      <put-attribute name="body"   value="/SurveyStatusReport.jsp"/>      
+  </definition>
+   <definition name="FrlLines" extends="baseLayout">
+      <put-attribute name="title"  value="Frl Lines"/>
+      <put-attribute name="body"   value="/FrlLines.jsp"/>      
+  </definition>
+    <definition name="FinAdjHeaders" extends="baseLayout">
+      <put-attribute name="title"  value="Data Correction"/>
+      <put-attribute name="body"   value="/FinAdjHeaders.jsp"/>      
+  </definition>
+  <definition name="KpiProcessDefinition" extends="baseLayout">
+      <put-attribute name="title"  value="KPI Process"/>
+      <put-attribute name="body"   value="/KpiProcessDefinition.jsp"/>      
+  </definition>
+  <definition name="MgtHeaders" extends="baseLayout">
+      <put-attribute name="title"  value="MGT Headers"/>
+      <put-attribute name="body"   value="/MgtHeaders.jsp"/>      
+  </definition>
+  <definition name="MisFunctions" extends="baseLayout">
+      <put-attribute name="title"  value="MIS Functions"/>
+      <put-attribute name="body"   value="/MisFunctions.jsp"/>      
+  </definition>
+  <definition name="AllocationControls" extends="baseLayout">
+      <put-attribute name="title"  value="Allocation Controls"/>
+      <put-attribute name="body"   value="/AllocationControls.jsp"/>      
+  </definition>
+  <definition name="VisionPlanningConfiguration" extends="baseLayout">
+      <put-attribute name="title"  value="Planning Configuration"/>
+      <put-attribute name="body"   value="/VisionPlanningConfiguration.jsp"/>      
+  </definition>
+   <definition name="SurveyTaskList" extends="baseLayout">
+      <put-attribute name="title"  value="Survey Task List"/>
+      <put-attribute name="body"   value="/SurveyTaskList.jsp"/>      
+  </definition>
+    <definition name="SurveyFormDefinitions" extends="baseLayout">
+      <put-attribute name="title"  value="Survey Form Definitions"/>
+      <put-attribute name="body"   value="/SurveyFormDefinitions.jsp"/>      
+  </definition>
+     <definition name="FinDlyEnrichments" extends="baseLayout">
+      <put-attribute name="title"  value="Fin Dly Enrichments"/>
+      <put-attribute name="body"   value="/FinDlyEnrichments.jsp"/>      
+  </definition>  
+  <definition name="FinDlyEnrichmentAdj" extends="baseLayout">
+      <put-attribute name="title"  value="Fin Dly Enrichment Adj"/>
+      <put-attribute name="body"   value="/FinDlyEnrichmentAdj.jsp"/>      
+  </definition>   
+  <definition name="Catalog" extends="baseLayout">
+      <put-attribute name="title"  value="Catalog"/>
+      <put-attribute name="body"   value="/Catalog.jsp"/>      
+  </definition>
+  <definition name="VisionUpload" extends="baseLayout">
+      <put-attribute name="title"  value="Vision Upload"/>
+      <put-attribute name="body"   value="/VisionUpload.jsp"/>      
+  </definition>
+  <definition name="BuildSchedules" extends="baseLayout">
+      <put-attribute name="title"  value="Build Schedules"/>
+      <put-attribute name="body"   value="/BuildSchedules.jsp"/>      
+  </definition>
+ 
+  <definition name="RelationshipPortfolio" extends="baseLayout">
+      <put-attribute name="title"  value="Customer 360"/>
+      <put-attribute name="body"   value="/RelationshipPortfolio.jsp"/>      
+  </definition>
+   <definition name="DBPGlMappings" extends="baseLayout">
+      <put-attribute name="title"  value="DBP GlMappings"/>
+      <put-attribute name="body"   value="/DBPGlMappings.jsp"/>      
+  </definition>
+     <definition name="Contracts" extends="baseLayout">
+      <put-attribute name="title"  value="Contracts"/>
+      <put-attribute name="body"   value="/Contracts.jsp"/>      
+  </definition>
+  <definition name="RelationshipOverview" extends="baseLayout">
+      <put-attribute name="title"  value="RelationshipOverview"/>
+      <put-attribute name="body"   value="/RelationshipOverview.jsp"/>      
+  </definition>  
+  <definition name="PMTaskList" extends="baseLayout">
+      <put-attribute name="title"  value="Contracts"/>
+      <put-attribute name="body"   value="/PMTaskList.jsp"/>      
+  </definition>
+  <definition name="DBPMergeTable" extends="baseLayout">
+      <put-attribute name="title"  value="DBPMergeTable"/>
+      <put-attribute name="body"   value="/DBPMergeTable.jsp"/>      
+  </definition>
+  <definition name="DBPFrlMemoMappings" extends="baseLayout">
+      <put-attribute name="title"  value="DBPFrlMemoMappings"/>
+      <put-attribute name="body"   value="/DBPFrlMemoMappings.jsp"/>      
+  </definition>
+  <definition name="DBPTransactionCodeMappings" extends="baseLayout">
+      <put-attribute name="title"  value="DBPTransactionCodeMappings"/>
+      <put-attribute name="body"   value="/DBPTransactionCodeMappings.jsp"/>      
+  </definition>
+ <definition name="DBPAccountsDly" extends="baseLayout">
+      <put-attribute name="title"  value="DBP AccountsDly"/>
+      <put-attribute name="body"   value="/DBPAccountsDly.jsp"/>
+  </definition>
+ <definition name="DBPContracts" extends="baseLayout">
+      <put-attribute name="title"  value="DBP Contracts"/>
+      <put-attribute name="body"   value="/DBPContracts.jsp"/>      
+  </definition>
+ <definition name="DBPContractsExtras" extends="baseLayout">
+      <put-attribute name="title"  value="DBP Contracts Extras"/>
+      <put-attribute name="body"   value="/DBPContractsExtras.jsp"/>      
+  </definition>
+ <definition name="DBPContractIssues" extends="baseLayout">
+      <put-attribute name="title"  value="DBP Contract Issues"/>
+      <put-attribute name="body"   value="/DBPContractIssues.jsp"/>      
+  </definition>
+ <definition name="DBPContractsLegs" extends="baseLayout">
+      <put-attribute name="title"  value="DBP Contract Legs"/>
+      <put-attribute name="body"   value="/DBPContractsLegs.jsp"/>      
+  </definition>
+ <definition name="DBPHeadCount" extends="baseLayout">
+      <put-attribute name="title"  value="DBP HeadCount"/>
+      <put-attribute name="body"   value="/DBPHeadCount.jsp"/>      
+  </definition>  
+  <definition name="ElegantBI" extends="baseLayout">
+      <put-attribute name="title"  value="ElegantBI"/>
+      <put-attribute name="body"   value="/ElegantBI.jsp"/>      
+  </definition>
+  <definition name="DBPCustomers" extends="baseLayout">
+      <put-attribute name="title"  value="DBP Customers"/>
+      <put-attribute name="body"   value="/DBPCustomers.jsp"/>
+  </definition>
+  <definition name="DBPCustomersDly" extends="baseLayout">
+      <put-attribute name="title"  value="DBP Customers Dly"/>
+      <put-attribute name="body"   value="/DBPCustomersDly.jsp"/>
+  </definition>
+  <definition name="DBPFinMthBalances" extends="baseLayout">
+      <put-attribute name="title"  value="DBP Fin Mth Balances"/>
+      <put-attribute name="body"   value="/DBPFinMthBalances.jsp"/>
+  </definition>
+  <definition name="DBPCustomerEnrichMappings" extends="baseLayout">
+      <put-attribute name="title"  value="DBP Customer Enrich Mappings"/>
+      <put-attribute name="body"   value="/DBPCustomerEnrichMappings.jsp"/>
+  </definition>
+  <definition name="DBPHeadCountMappings" extends="baseLayout">
+      <put-attribute name="title"  value="DBP HeadCount Mappings"/>
+      <put-attribute name="body"   value="/DBPHeadCountMappings.jsp"/>
+  </definition>
+  <definition name="DBPProductRemaps" extends="baseLayout">
+      <put-attribute name="title"  value="DBP Product Remaps"/>
+      <put-attribute name="body"   value="/DBPProductRemaps.jsp"/>
+  </definition> 
+  <definition name="DBPProductBusinessRemaps" extends="baseLayout">
+      <put-attribute name="title"  value="DBP Product Business Remaps"/>
+      <put-attribute name="body"   value="/DBPProductBusinessRemaps.jsp"/>
+  </definition> 
+  <definition name="DBPFinDlyHeaders" extends="baseLayout">
+      <put-attribute name="title"  value="DBP FinDlyHeaders"/>
+      <put-attribute name="body"   value="/DBPFinDlyHeaders.jsp"/>      
+  </definition>
+  <definition name="DBPFinDlyTransCount" extends="baseLayout">
+      <put-attribute name="title"  value="DBP Fin Dly Trans Count"/>
+      <put-attribute name="body"   value="/DBPFinDlyTransCount.jsp"/>      
+  </definition>
+  <definition name="DBPCurrencyRatesDly" extends="baseLayout">
+      <put-attribute name="title"  value="DBP Currency Rates Dly"/>
+      <put-attribute name="body"   value="/DBPCurrencyRatesDly.jsp"/>      
+  </definition>
+  <definition name="CEODashboard1" extends="baseLayout">
+      <put-attribute name="title"  value="CEO Dashboard 1"/>
+      <put-attribute name="body"   value="/CEODashboard1.jsp"/>      
+  </definition>  
+  <definition name="BudgetForecast" extends="baseLayout">
+      <put-attribute name="title"  value="BudgetForecast"/>
+      <put-attribute name="body"   value="/BudgetForecast.jsp"/>      
+  </definition>
+  <definition name="CEODashboard2" extends="baseLayout">
+      <put-attribute name="title"  value="CEO Dashboard 2"/>
+      <put-attribute name="body"   value="/CEODashboard2.jsp"/>      
+  </definition>
+  <definition name="CEODashboard3" extends="baseLayout">
+      <put-attribute name="title"  value="CEO Dashboard 3"/>
+      <put-attribute name="body"   value="/CEODashboard3.jsp"/>      
+  </definition>
+  <definition name="LossEventCategory" extends="baseLayout">
+      <put-attribute name="title"  value="Loss Event Category"/>
+      <put-attribute name="body"   value="/LossEventCategory.jsp"/>      
+ </definition>
+ <definition name="LossEventSubCategory" extends="baseLayout">
+      <put-attribute name="title"  value="Loss Event Sub Category"/>
+      <put-attribute name="body"   value="/LossEventSubCategory.jsp"/>      
+ </definition>
+ <definition name="LossEventDetails" extends="baseLayout">
+      <put-attribute name="title"  value="Loss Event Details"/>
+      <put-attribute name="body"   value="/LossEventDetails.jsp"/>      
+ </definition>
+  <definition name="KriDefinitions" extends="baseLayout">
+      <put-attribute name="title"  value="KRI Definitions"/>
+      <put-attribute name="body"   value="/KriDefinitions.jsp"/>
+  </definition>
+  <definition name="FeesConfiguration" extends="baseLayout">
+      <put-attribute name="title"  value="Fees Configuration"/>
+      <put-attribute name="body"   value="/FeesConfiguration.jsp"/>
+  </definition>
+  <definition name="TransTypeConfig" extends="baseLayout">
+      <put-attribute name="title"  value="Trans Type Config"/>
+      <put-attribute name="body"   value="/TransTypeConfig.jsp"/>
+  </definition>
+  <definition name="AccountsProduct" extends="baseLayout">
+      <put-attribute name="title"  value="Accounts Product"/>
+	  <put-attribute name="body"   value="/AccountsProduct.jsp"/>      
+  </definition>  
+  <definition name="DepositProduct" extends="baseLayout">
+  	  <put-attribute name="title"  value="Deposit Product"/>
+      <put-attribute name="body"   value="/DepositProduct.jsp"/>      
+  </definition>
+  <definition name="CreditCardChargesConfig" extends="baseLayout">
+      <put-attribute name="title"  value="Credit Card Charges Config"/>
+      <put-attribute name="body"   value="/CreditCardChargesConfig.jsp"/>      
+  </definition>
+  <definition name="CreditProduct" extends="baseLayout">
+      	<put-attribute name="title"  value="Credit Product"/>
+      	<put-attribute name="body"   value="/CreditProduct.jsp"/>      
+  </definition>
+  <definition name="LoansProductCharges" extends="baseLayout">
+      	<put-attribute name="title"  value="Loans Product Charges"/>
+      	<put-attribute name="body"   value="/LoansProductCharges.jsp"/>      
+  </definition>
+  <definition name="ConsistencyRating" extends="baseLayout">
+      <put-attribute name="title"  value="Consistency Rating"/>
+      <put-attribute name="body"   value="/ConsistencyRating.jsp"/>      
+   </definition>
+  <definition name="LineBusinessConfig" extends="baseLayout">
+      <put-attribute name="title"  value="Line Business Config"/>
+      <put-attribute name="body"   value="/LineBusinessConfig.jsp"/>      
+   </definition>
+  <definition name="CustomersDlyCHB" extends="baseLayout">
+      <put-attribute name="title"  value="CustomersDlyCHB"/>
+      <put-attribute name="body"   value="/CustomersDlyCHB.jsp"/>      
+  </definition>
+  <definition name="CustomersCHB" extends="baseLayout">
+      <put-attribute name="title"  value="CustomersCHB"/>
+      <put-attribute name="body"   value="/CustomersCHB.jsp"/>      
+  </definition>
+  <definition name="WidgetConfiguration" extends="baseLayout">
+      <put-attribute name="title"  value="WidgetConfiguration"/>
+      <put-attribute name="body"   value="/WidgetConfiguration.jsp"/>      
+  </definition>
+  <definition name="CEODashboardBSMGT" extends="baseLayout">
+      <put-attribute name="title"  value="CEODashboardBSMGT"/>
+      <put-attribute name="body"   value="/CEODashboardBSMGT.jsp"/>      
+  </definition>
+  <definition name="AssetType" extends="baseLayout">
+      <put-attribute name="title"  value="AssetType"/>
+      <put-attribute name="body"   value="/AssetType.jsp"/>      
+  </definition>
+  <definition name="NplIndividualCustomer" extends="baseLayout">
+      <put-attribute name="title"  value="NPL Individual Customer"/>
+      <put-attribute name="body"   value="/NplIndividualCustomer.jsp"/>      
+  </definition>
+  <definition name="BudgetGrowthRates" extends="baseLayout">
+      <put-attribute name="title"  value="Budget Growth Rates"/>
+      <put-attribute name="body"   value="/BudgetGrowthRates.jsp"/>
+ </definition>
+    <definition name="ADFDependencies" extends="baseLayout">
+      <put-attribute name="title"  value="ADF Dependencies"/>
+      <put-attribute name="body"   value="/ADFDependencies.jsp"/>      
+  </definition>
+    <definition name="TemplateNames" extends="baseLayout">
+      <put-attribute name="title"  value="TemplateNames"/>
+      <put-attribute name="body"   value="/TemplateNames.jsp"/>      
+  </definition>
+   <definition name="BurstFlag" extends="baseLayout">
+      <put-attribute name="title"  value="Burst Flag"/>
+      <put-attribute name="body"   value="/BurstFlag.jsp"/>      
+  </definition>
+  <definition name="VisionDynamicHashVariables" extends="baseLayout">
+      <put-attribute name="title"  value="Vision Dynamic Hash Variables"/>
+      <put-attribute name="body"   value="/VisionDynamicHashVariables.jsp"/>      
+  </definition> 
+   <definition name="VisionBusinessDay" extends="baseLayout">
+      <put-attribute name="title"  value="Vision Business Day"/>
+      <put-attribute name="body"   value="/VisionBusinessDay.jsp"/>      
+  </definition> 
+  <definition name="DataAcquTimeslots" extends="baseLayout">
+      <put-attribute name="title"  value="Data Acqu Times lots"/>
+      <put-attribute name="body"   value="/DataAcquTimeslots.jsp"/>      
+  </definition>
+  <definition name="DataAcquisitionsAlertControl" extends="baseLayout">
+      <put-attribute name="title"  value="Data Acquisitions Alert Control"/>
+      <put-attribute name="body"   value="/DataAcquisitionsAlertControl.jsp"/>      
+  </definition> 
+     <definition name="DataAcqProcessCont" extends="baseLayout">
+      <put-attribute name="title"  value="Data Acq Process Cont"/>
+      <put-attribute name="body"   value="/DataAcqProcessCont.jsp"/>      
+  </definition>
+    <definition name="DataAcquisitionDynamic" extends="baseLayout">
+      <put-attribute name="title"  value="Data Acquisition Dynamic"/>
+      <put-attribute name="body"   value="/DataAcquisitionDynamic.jsp"/>      
+  </definition>
+  <definition name="GenricBuildsMapping" extends="baseLayout">
+      <put-attribute name="title"  value="Genric Builds Mapping"/>
+      <put-attribute name="body"   value="/GenricBuildsMapping.jsp"/>      
+  </definition>
+  <definition name="GenericMappingDesign" extends="baseLayout">
+      <put-attribute name="title"  value="Generic Mapping Design"/>
+      <put-attribute name="body"   value="/GenericMappingDesign.jsp"/>      
+  </definition>
+  <definition name="FTPRates" extends="baseLayout">
+      <put-attribute name="title"  value="Pool Rates"/>
+      <put-attribute name="body"   value="/FTPRates.jsp"/>      
+  </definition>  
+  <definition name="AdfSchedules" extends="baseLayout">
+      <put-attribute name="title"  value="Adf Schedules"/>
+      <put-attribute name="body"   value="/AdfSchedules.jsp"/> 
+  </definition> 
+    <definition name="RsAccessNew" extends="baseLayout">
+      <put-attribute name="title"  value="Report Suite Access New"/>
+      <put-attribute name="body"   value="/RsAccessNew.jsp"/>      
+</definition>
+<definition name="FrlMemoMappingsNew" extends="baseLayout">
+      <put-attribute name="title"  value="FRL Memo Mappings"/>
+      <put-attribute name="body"   value="/FrlMemoMappingsNew.jsp"/>      
+ </definition>
+<definition name="FinAdjOffsetsNew" extends="baseLayout">
+      <put-attribute name="title"  value="Fin Adj Offsets "/>
+      <put-attribute name="body"   value="/FinAdjOffsetsNew.jsp"/>      
+ </definition>
+<definition name="AlcoReport" extends="baseLayout">
+      <put-attribute name="title"  value="ALCO Report"/>
+      <put-attribute name="body"   value="/AlcoReport.jsp"/>      
+ </definition>  
+ </tiles-definitions> 

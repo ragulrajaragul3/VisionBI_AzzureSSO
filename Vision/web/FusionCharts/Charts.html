@@ -1,0 +1,100 @@
+<HTML>
+<HEAD>
+	<TITLE>FusionCharts Free - Client Side Chart Plotting</TITLE>	
+	<style type="text/css">
+	<!--
+	body {
+		font-family: Arial, Helvetica, sans-serif;
+		font-size: 12px;
+	}
+	-->
+	</style>
+	<SCRIPT LANGUAGE="Javascript" SRC="FusionCharts.js"></SCRIPT>
+	
+	<SCRIPT LANGUAGE="JavaScript">
+		var data = new Array();
+		//Data for each product
+		data[0] = new Array("Product A",659400,465400,764500,650500);
+		data[1] = new Array("Product B",546300,436500,546500,332500);
+		data[2] = new Array("Product C",657600,564600,348600,436600);
+		data[3] = new Array("Product D",436500,765700,453900,326400);
+
+		var colors=new Array("AFD8F8", "F6BD0F", "8BBA00", "FF8E46");
+		function updateChart(domId){			
+				//Update it's XML - set animate Flag from AnimateChart checkbox in form
+				//using updateChartXML method defined in FusionCharts.js
+				updateChartXML(domId,generateXML(this.document.productSelector.AnimateChart.checked));
+		}
+		function generateXML(animate){			
+			var strXML="";
+			strXML = "<graph numberPrefix='$' decimalPrecision='0' animation='" + ((animate==true)?"1":"0") + "' " + ((this.document.productSelector.ShowValues.checked==true)?("showValues='1' rotateValues='1'"):(" showValues='0' ")) + "yaxismaxvalue='800000'>";
+
+			strXML = strXML + "<categories><category name='Quarter 1' /><category name='Quarter 2' /><category name='Quarter 3' /><category name='Quarter 4' /></categories>";
+
+			strXML = (this.document.productSelector.ProductA.checked==true)?(strXML + getProductXML(0)):(strXML);
+			strXML = (this.document.productSelector.ProductB.checked==true)?(strXML + getProductXML(1)):(strXML);
+			strXML = (this.document.productSelector.ProductC.checked==true)?(strXML + getProductXML(2)):(strXML);
+			strXML = (this.document.productSelector.ProductD.checked==true)?(strXML + getProductXML(3)):(strXML);			
+
+			strXML = strXML + "</graph>";
+			return strXML;
+		}
+		
+		/**
+		 * getProductXML method returns the <dataset> and <set> elements XML for
+		 * a particular product index (in data array). 
+		 *	@param	productIndex	Product index (in data array)
+		 *	@return					XML Data for the product.
+		*/
+		function getProductXML(productIndex){		
+			var productXML;
+			//Create <dataset> element taking data from 'data' array and color vaules from 'colors' array defined above
+			productXML = "<dataset seriesName='" + data[productIndex][0] + "' color='"+ colors[productIndex]  +"' >";			
+			//Create set elements
+			for (var i=1; i<=4; i++){
+				productXML = productXML + "<set value='" + data[productIndex][i] + "' />";
+			}
+			//Close <dataset> element
+			productXML = productXML + "</dataset>";
+			//Return dataset data
+			return productXML;			
+		}
+		
+	</SCRIPT>
+</HEAD>
+<BODY>
+	<CENTER>
+		<h2>FusionCharts Free - Client Side JavaScript Charting</h2>
+
+		<!-- Embed a chart -->
+		
+		<!-- Create the form for selecting products -->
+		<FORM NAME='productSelector' Id='productSelector' action='Index.html' method='POST' >
+			<h4>Please select the products for which you want to plot the chart:</h4>
+			<INPUT TYPE='Checkbox' name='ProductA' onClick="JavaScript:updateChart('chart1Id');" checked />&nbsp;Product A&nbsp;&nbsp;
+			<INPUT TYPE='Checkbox' name='ProductB' onClick="JavaScript:updateChart('chart1Id');" checked />&nbsp;Product B&nbsp;&nbsp;
+			<INPUT TYPE='Checkbox' name='ProductC' onClick="JavaScript:updateChart('chart1Id');" checked />&nbsp;Product C&nbsp;&nbsp;
+			<INPUT TYPE='Checkbox' name='ProductD' onClick="JavaScript:updateChart('chart1Id');" checked />&nbsp;Product D&nbsp;&nbsp;
+			
+			<BR /><BR />
+			<B>Chart Configuration:</B>
+			<INPUT TYPE='Checkbox' name='AnimateChart' />Animate chart while changing data?&nbsp;&nbsp;
+			<INPUT TYPE='Checkbox' name='ShowValues' onClick="JavaScript:updateChart('chart1Id');" checked />Show Data Values?&nbsp;&nbsp;
+		</FORM>
+		
+		<div id="chart1div">
+			FusionCharts
+		</div>
+		
+		<script language="JavaScript">					
+			var chart1 = new FusionCharts("FCF_MSColumn3D.swf", "chart1Id", "600", "400");		   
+			//Initialize graph with chart data returned by generateXML() function. [ note: the parameter 'this.document.productSelector.AnimateChart.checked' is passed to set animation property of the chart]
+			//loading XML data into variable strXML 
+			var strXML=generateXML(this.document.productSelector.AnimateChart.checked);
+			chart1.setDataXML(strXML);
+			chart1.render("chart1div");
+		</script>
+		<BR />
+	</CENTER>
+</BODY>
+</HTML>

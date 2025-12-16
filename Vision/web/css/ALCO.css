@@ -1,0 +1,443 @@
+.pageTitleSmall {
+    font-size: 18px;
+    display: block;
+    color: #d42e12;
+    padding-left: 5px;
+}
+.GaugeChart{
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    vertical-align: middle;
+    margin: 0 auto;
+    border: solid 1px blue;
+    margin-top: -10 px;
+    padding-top:1px;
+}
+p {
+    display: block;
+    margin-block-start: 1em;
+    margin-block-end: 1em;
+    margin-inline-start: 0px;
+    margin-inline-end: 0px;
+}
+.ui-state-defaultNew {
+	color: white;
+	background: #29ABE1 !important;
+	height: 20px;
+	text-align: center;
+}
+
+#div1d {
+	float: left;
+	height: 110px;
+	width: 100%;
+}
+
+#div1e {
+	float: left;
+	height: 120px;
+	width: 100%;
+}
+
+#div1c1, #div1c2, #div1c3 {
+	/* width: 33%; */
+	height: 100%;
+	border: 1px solid #29ABE1 !important;
+	float: left;
+	margin: 2px
+}
+
+.captionLabel {
+	width: 25%;
+}
+
+#div1a, #div2a, #div3a, #div4a, #div2c, #div3c, #div4c {
+	height: 190px;
+	width: 100%;
+	margin-top: 2px;
+}
+
+#div1c {
+	height: 200px;
+	width: 100%;
+	margin-top: 2px;
+}
+
+.rowA {
+	background: #ccf5f5;
+	height: 18px;
+	color: black;
+	font-weight: bold;
+}
+
+.rowB {
+	background: white;
+	height: 18px;
+	color: black;
+	font-weight: bold;
+}
+
+.msgButtonNew {
+	text-align: center;
+	cursor: pointer;
+	font-family: Arial !important;
+	background-color: #1a73e8;
+	border: none;
+	border-radius: 3px;
+	color: #ffffff !important;
+	cursor: pointer;
+	font-size: 10px;
+	font-weight: bold;
+	margin: 2px;
+	padding: 6px 15px;
+}
+
+.msgButtonNewLink {
+	text-align: center;
+	cursor: pointer;
+	font-family: Arial !important;
+	background-color: darkCyan;
+	border: none;
+	border-radius: 3px;
+	color: #ffffff !important;
+	cursor: pointer;
+	font-size: 10px;
+	font-weight: bold;
+	margin: 2px;
+	padding: 6px 15px;
+}
+
+.tab1GHeader {
+	background: darkturquoise;
+	height: 18px;
+	color: black;
+	font-family: Arial !important
+}
+
+#txtCap {
+	color: black;
+}
+
+.tabDivb {
+	width: 100%;
+	height: 48%;
+}
+
+#tabDivc1 {
+	width: 49%;
+}
+
+.tabDiva {
+	width: 100%;
+	height: auto;
+}
+
+.productBox {
+	height: 80px;
+	width: 100px;
+	margin: 7px;
+	background-color: darkcyan;
+	float: left;
+	/* box-shadow: 0px 1px 2px 2px #CCC;
+    border-radius: 5px */
+}
+
+#productDet {
+	text-align: right;
+}
+
+#titles {
+	font-weight: bold;
+	font-size: 13px;
+	margin-left: 4px;
+	padding-top: 4px;
+	/* color:#29ABE1 !important; */
+	color: darkorange !important;
+}
+
+#dashboardTitle {
+	font-weight: bold;
+	font-size: 18px;
+	margin-left: 4px;
+	padding-top: 4px;
+	color: #29ABE1 !important;
+}
+
+.innerDiv {
+	overflow: auto;
+	cursor: default;
+}
+#resultLabel {
+	font-weight: normal;
+	padding-left:4px;
+}
+
+.grid2HeaderTD {
+	text-align: right;
+	border-left: 2px double #8DAACB;
+}
+
+.grid2HeaderTD1 {
+	text-align: right;
+	border-left: 2px double #BBE1F9;
+	background-color: #BBE1F9;
+}
+
+.quartersLables {
+	text-align: center;
+	border-radius: 5px;
+	min-width: 50px;
+	max-width: 50px;
+	vertical-align: middle;
+	height: 20px;
+	background-color: #0099FF;
+	cursor: pointer;
+	color: white;
+	font-weight: bold;
+}
+
+.grid2HeaderTD2 {
+	text-align: center;
+	border-left: 2px double #8DAACB;
+}
+
+.promptPopupWindow {
+	width: 80%;
+}
+
+.productTxt {
+	color: white;
+	font-weight: bold;
+	text-align: center;
+	margin-top: 7%;
+}
+
+.productTxtValue {
+	color: white;
+	font-weight: bold;
+	text-align: center;
+	font-size: 9px;
+}
+
+.chartDataDiv {
+	width: 98%;
+	height: 90%;
+	position: absolute;
+}
+
+.tabAdivIn {
+	width: 33%;
+	height: 100%;
+	float: left;
+	position: relative;
+	box-shadow: 0px 0px 1px 0px #CCC;
+	margin: 2px;
+}
+
+.tabADiv {
+	margin-top: 2px;
+}
+
+.tabBdivIn {
+	width: 33%;
+	height: 100%;
+	float: left;
+	position: relative;
+	margin: 1px;
+}
+
+.drillDiv {
+	text-align: center;
+	background: #29ABE1;
+	border: 1px solid darkblue;
+	height: 35px;
+	width: 80%;
+	margin-left: 10%;
+	font-size: 15px;
+	color: white;
+	padding-top: 10px;
+	margin-bottom: 10px;
+	cursor: pointer;
+}
+</style>
+<style type="text/css">
+#topDiv {
+	padding-top: 2px;
+	padding-left: 2px;
+	height: 50px;
+}
+
+.headingLabel {
+	font-weight: bold;
+	font-size: 15px;
+	/*width: 25%; */
+	display: inline-block;
+	float: left;
+}
+
+.selectRegion {
+	/*display:inline-block;*/
+	float: left;
+	width: 100%;
+}
+/* #lstOption{
+	width:160px; height:22px; margin-right:10px;
+} */
+#lstBranchOption {
+	width: 160px;
+	height: 22px;
+	margin-right: 10px;
+}
+
+.clearfix::after {
+	content: "";
+	clear: both;
+	display: table;
+}
+
+#txtOptionName {
+	display: inline-block;
+	float: left;
+	margin-left: 10px;
+}
+
+#lstOption_chosen {
+	float: left;
+}
+
+.oucDiv {
+	/* width: 5%;
+    display: inline-block; */
+	float: left;
+	border-right: 2px solid #CD9835;
+	text-align: left;
+	padding: 0 10px 0 4px;
+}
+
+.oucDiv:last-child {
+	border-right: 0px !important;
+}
+
+.headerCap {
+	font-weight: bold;
+	color: #29ABE1;
+	/* margin:10px; */
+}
+
+.headerCapTitle {
+	font-weight: bold;
+	/* padding:10px; */
+}
+
+.topDivRight {
+	/*display: inline-block;*/
+	float: right;
+}
+
+.clear {
+	clear: both;
+}
+
+#regTit {
+	float: left;
+	font-weight: bold;
+	text-align: center;
+	vertical-align: middle;
+	padding-right: 50px;
+	font-size: 14px;
+	color: #29ABE1 !important;
+	font-family: Arial !important;
+}
+
+.white_overlaycontentreviewDashboard {
+	border-radius: 12px;
+	box-shadow: 0px 0px 8px 2px #CCC;
+	z-index: 1001;
+}
+
+.white_overlaycontentreviewDashboarPop {
+	border-radius: 12px;
+	box-shadow: 0px 0px 8px 2px #CCC;
+}
+
+#lightcontentreviewPop {
+	background-color: #FFFFFF;
+	display: none;
+	position: absolute;
+	z-index: 99;
+	width: 45%;
+	left: 25%;
+	height: 300px;
+	border-radius: 5px;
+	top: 20%;
+	box-shadow: 0px 0px 3px 2px #bfbfbf;
+}
+
+ul.x-tab-strip-top {
+	background-image: none !important;
+	background-color: #FFFFFF !important;
+	border-bottom: 0px solid #8db2e3;
+}
+
+.x-tab-panel-header {
+	border: none !important;
+}
+
+
+div.chartDataDiv>span, div.chartDataDiv>span>svg {
+	height: 100% !important;
+}
+
+.subVal {
+	font-weight: bold;
+	font-size: 11px;
+	font-family: Arial !important;
+}
+
+.white_overlaycontentPop {
+	z-index: 22 !important;
+	background-color: #FFFFFF;
+	border-top: none;
+	display: none;
+	left: 0;
+	position: absolute;
+	right: 0;
+	top: 5%;
+	width: 375px;
+	height: 140px;
+	border-radius: 5px
+}
+
+.link {
+	color: blue;
+	margin-right: 20px;
+}
+.textFontText{
+	font-family: Calibri;
+	padding-left: 5px;
+}
+.textFont{
+	font-family: Calibri;
+	text-align: right;
+	padding-right: 5px;
+}
+#partitle > .x-panel-bwrap > .x-panel-body{
+overflow:hidden !important;
+}
+.dataTables_scrollHead{
+	width: 100% !important;
+}
+.dataTables_scrollHeadInner{
+	padding-left: 0px !important;
+}
+.rptPromtLabelPrompts {
+    float: left;
+    padding-right: 10px;
+    padding-top: 3px;
+    padding-bottom : 5px;
+    text-align: right;
+}
+.divDivide{
+	height: 10px;
+}

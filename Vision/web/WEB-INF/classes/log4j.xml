@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE log4j:configuration PUBLIC "-//LOGGER" "http://logging.apache.org/log4j/1.2/apidocs/org/apache/log4j/xml/doc-files/log4j.dtd">
+<log4j:configuration>
+    <appender name="CONSOLE" class="org.apache.log4j.ConsoleAppender">
+          <layout class="org.apache.log4j.PatternLayout">
+               <param name="ConversionPattern" value="[%d{dd-MM-yyyy hh:mm:ss:sss z}] %5p %c{2} %x: %m%n" />
+          </layout>
+    </appender>
+    <appender name="ASYNC" class="org.apache.log4j.AsyncAppender">
+      <appender-ref ref="CONSOLE"/>
+      <appender-ref ref="FILE"/>
+    </appender>
+    <appender name="FILE" class="org.apache.log4j.RollingFileAppender">
+            <param name="File" value="application.log"/>
+            <param name="MaxFileSize" value="5MB"/>
+            <param name="MaxBackupIndex" value="100"/>
+            <layout class="org.apache.log4j.PatternLayout">
+                 <param name="ConversionPattern" value="[%d{dd/MM/yy hh:mm:ss:sss z}] %5p %c{2} %x: %m%n" />
+            </layout>
+    </appender>
+    <logger name="com.vision">
+    	<level value="INFO"/>
+      	<appender-ref ref="ASYNC"/>
+	</logger>
+    <root>
+        <priority value="ERROR"/>
+        <appender-ref ref="ASYNC"/>
+    </root>
+</log4j:configuration>
